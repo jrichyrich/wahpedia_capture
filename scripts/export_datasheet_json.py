@@ -4,6 +4,7 @@ import copy
 import json
 import re
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -846,6 +847,8 @@ def parse_datasheet_from_soup(
 
 
 _READER_DATASHEETS_CACHE: dict[str, str] = {}
+_READER_DATASHEETS_LOCKS: dict[str, threading.Lock] = {}
+_READER_DATASHEETS_LOCKS_GUARD = threading.Lock()
 
 
 def datasheets_url_for_faction(faction_slug: str) -> str:
@@ -883,9 +886,19 @@ def reader_block_headings(markdown_text: str) -> list[tuple[str, int]]:
 
 
 def reader_markdown_for_faction(faction_slug: str) -> str:
-    if faction_slug not in _READER_DATASHEETS_CACHE:
-        _, markdown_text = reader_fetch_markdown(datasheets_url_for_faction(faction_slug))
-        _READER_DATASHEETS_CACHE[faction_slug] = markdown_text
+    if faction_slug in _READER_DATASHEETS_CACHE:
+        return _READER_DATASHEETS_CACHE[faction_slug]
+    with _READER_DATASHEETS_LOCKS_GUARD:
+        faction_lock = _READER_DATASHEETS_LOCKS.setdefault(
+            faction_slug,
+            threading.Lock(),
+        )
+    with faction_lock:
+        if faction_slug not in _READER_DATASHEETS_CACHE:
+            _, markdown_text = reader_fetch_markdown(
+                datasheets_url_for_faction(faction_slug)
+            )
+            _READER_DATASHEETS_CACHE[faction_slug] = markdown_text
     return _READER_DATASHEETS_CACHE[faction_slug]
 
 

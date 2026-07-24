@@ -5,7 +5,7 @@ This backlog tracks the next improvements for the static army builder in this re
 Current baseline:
 
 - Builder catalogs are generated from canonical faction JSON.
-- Builder data health is currently clean: `0` missing-stat units and `0` manual-selection units.
+- Builder data currently has `0` missing-stat units, `1` manual-selection unit, and `6` manual-wargear units.
 - Static builder supports faction browse/search, roster totals, printable cards, browser persistence, and JSON import/export.
 
 Use this file as the working queue. The intended approach is to take one item at a time from top to bottom unless priorities change.

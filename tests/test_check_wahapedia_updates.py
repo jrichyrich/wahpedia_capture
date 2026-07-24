@@ -228,6 +228,180 @@ class WahapediaUpdateCheckTests(unittest.TestCase):
 
         self.assertEqual(exit_code, 1)
 
+    def test_inventory_discovery_uses_export_bundles_without_source_manifests(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            source_dir = root / "out" / "source"
+            json_root = root / "out" / "json"
+            source_dir.mkdir(parents=True)
+            faction_dir = json_root / "death-guard"
+            faction_dir.mkdir(parents=True)
+            faction_dir.joinpath("index.json").write_text(
+                json.dumps([payload(output_slug="death-guard")]),
+                encoding="utf-8",
+            )
+
+            slugs = check_wahapedia_updates.discover_output_slugs(
+                source_dir,
+                [],
+                json_root=json_root,
+            )
+            items, inventory_source = check_wahapedia_updates.load_local_manifest(
+                "death-guard",
+                source_dir,
+                json_root,
+            )
+
+        self.assertEqual(slugs, ["death-guard"])
+        self.assertEqual(inventory_source, "export-bundle")
+        self.assertEqual(len(items), 1)
+        self.assertIn("Avatar-of-Khaine", items[0]["href"])
+
+    def test_duplicate_source_urls_are_fetched_once_across_output_slugs(self):
+        local_payload = payload()
+        subset_payload = payload(output_slug="aeldari-subset")
+        records = [
+            datasheet_schema.export_manifest_record(local_payload),
+            datasheet_schema.export_manifest_record(subset_payload),
+        ]
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            source_dir = root / "out" / "source"
+            json_root = root / "out" / "json"
+            source_dir.mkdir(parents=True)
+            json_root.mkdir(parents=True)
+            for output_slug in ("aeldari", "aeldari-subset"):
+                source_dir.joinpath(f"{output_slug}-links.json").write_text(
+                    json.dumps([manifest_item("Avatar-of-Khaine")]),
+                    encoding="utf-8",
+                )
+            json_root.joinpath("export-manifest.json").write_text(
+                json.dumps({"records": records}),
+                encoding="utf-8",
+            )
+
+            with mock.patch.object(
+                check_wahapedia_updates,
+                "parse_datasheet",
+                return_value=local_payload,
+            ) as parse_datasheet:
+                report = check_wahapedia_updates.build_report(
+                    output_slugs=["aeldari", "aeldari-subset"],
+                    source_dir=source_dir,
+                    json_root=json_root,
+                    live_manifests={
+                        "aeldari": [manifest_item("Avatar-of-Khaine")],
+                        "aeldari-subset": [manifest_item("Avatar-of-Khaine")],
+                    },
+                    content=True,
+                    fetch_backend="requests",
+                )
+
+        parse_datasheet.assert_called_once()
+        self.assertEqual(report["totals"]["unchanged"], 2)
+        self.assertEqual(report["inventory"]["uniqueLiveUrlCount"], 1)
+        self.assertEqual(report["reportSchemaVersion"], 2)
+        self.assertTrue(report["reportId"])
+
+    def test_removed_only_is_retained_warning_not_refreshable_work(self):
+        record = datasheet_schema.export_manifest_record(payload(datasheet_slug="Old-Unit"))
+        with tempfile.TemporaryDirectory() as tmpdir:
+            source_dir, json_root = self.write_local_state(
+                tmpdir,
+                [manifest_item("Old-Unit")],
+                [record],
+            )
+            report = self.build_report(source_dir, json_root, [], content=False)
+
+        self.assertTrue(report["hasUpdates"])
+        self.assertFalse(report["hasRefreshableUpdates"])
+        self.assertTrue(report["hasWarnings"])
+        self.assertEqual(check_wahapedia_updates.report_exit_code(report), 0)
+
+    def test_filtered_subset_reports_parent_candidates_without_auto_refreshing_them(self):
+        local_payload = payload(output_slug="craftworld-subset")
+        record = datasheet_schema.export_manifest_record(local_payload)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            source_dir = root / "out" / "source"
+            json_root = root / "out" / "json"
+            source_dir.mkdir(parents=True)
+            json_root.mkdir(parents=True)
+            source_dir.joinpath("craftworld-subset-links.json").write_text(
+                json.dumps([manifest_item("Avatar-of-Khaine")]),
+                encoding="utf-8",
+            )
+            json_root.joinpath("export-manifest.json").write_text(
+                json.dumps({"records": [record]}),
+                encoding="utf-8",
+            )
+            report = check_wahapedia_updates.build_report(
+                output_slugs=["craftworld-subset"],
+                source_dir=source_dir,
+                json_root=json_root,
+                live_manifests={
+                    "aeldari": [
+                        manifest_item("Avatar-of-Khaine"),
+                        manifest_item("New-Parent-Unit"),
+                    ]
+                },
+                content=False,
+                fetch_backend="requests",
+            )
+
+        faction = report["factions"][0]
+        self.assertEqual(faction["counts"]["candidateAdditions"], 1)
+        self.assertEqual(
+            faction["candidateAdditions"][0]["datasheetSlug"],
+            "New-Parent-Unit",
+        )
+        self.assertEqual(report["refreshableRecords"], [])
+
+    def test_generic_space_marines_catalog_is_treated_as_filtered(self):
+        local_payload = payload(output_slug="space-marines")
+        local_payload["source"]["url"] = local_payload["source"]["url"].replace(
+            "/aeldari/",
+            "/space-marines/",
+        )
+        local_payload["source"]["normalizedUrl"] = local_payload["source"]["url"]
+        record = datasheet_schema.export_manifest_record(local_payload)
+        local_item = {
+            "name": "",
+            "href": local_payload["source"]["url"],
+        }
+        chapter_item = {
+            "name": "",
+            "href": "http://wahapedia.ru/wh40k10ed/factions/space-marines/Chapter-Hero",
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            source_dir = root / "out" / "source"
+            json_root = root / "out" / "json"
+            source_dir.mkdir(parents=True)
+            json_root.mkdir(parents=True)
+            source_dir.joinpath("space-marines-links.json").write_text(
+                json.dumps([local_item]),
+                encoding="utf-8",
+            )
+            json_root.joinpath("export-manifest.json").write_text(
+                json.dumps({"records": [record]}),
+                encoding="utf-8",
+            )
+            report = check_wahapedia_updates.build_report(
+                output_slugs=["space-marines"],
+                source_dir=source_dir,
+                json_root=json_root,
+                live_manifests={"space-marines": [local_item, chapter_item]},
+                content=False,
+                fetch_backend="requests",
+            )
+
+        faction = report["factions"][0]
+        self.assertEqual(faction["counts"]["added"], 0)
+        self.assertEqual(faction["counts"]["candidateAdditions"], 1)
+        self.assertEqual(report["refreshableRecords"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

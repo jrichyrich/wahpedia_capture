@@ -1,8 +1,11 @@
 import argparse
+import concurrent.futures
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     from datasheet_schema import (
@@ -27,6 +30,15 @@ except ModuleNotFoundError:
 
 DEFAULT_SITEMAP_URL = "https://wahapedia.ru/wh40k10ed/SiteMap.xml"
 DEFAULT_REPORT_PATH = "out/validation/wahapedia-update-report.json"
+REPORT_SCHEMA_VERSION = 2
+FILTERED_OUTPUT_SLUGS = {
+    "blood-angels",
+    "dark-angels",
+    "officio-assassinorum",
+    "space-marines",
+    "space-wolves",
+    "ultramarines",
+}
 
 
 def utc_now() -> str:
@@ -41,13 +53,19 @@ def parse_args() -> argparse.Namespace:
         "--output-slug",
         action="append",
         default=[],
-        help="Faction output slug to check. Repeat as needed. Defaults to all local manifests.",
+        help="Faction output slug to check. Repeat as needed. Defaults to every out/json bundle.",
     )
     parser.add_argument(
         "--fetch-backend",
         choices=("auto", "requests", "browser"),
         default="auto",
         help="Fetch backend for live datasheet content.",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=8,
+        help="Concurrent live datasheet requests. Browser mode always uses one worker.",
     )
     parser.add_argument(
         "--content",
@@ -94,10 +112,24 @@ def normalized_urls(items: list[dict[str, str]]) -> set[str]:
     return urls
 
 
-def discover_output_slugs(source_dir: Path, requested_slugs: list[str]) -> list[str]:
+def discover_output_slugs(
+    source_dir: Path,
+    requested_slugs: list[str],
+    json_root: Path | None = None,
+) -> list[str]:
     cleaned = sorted({slug.strip() for slug in requested_slugs if slug.strip()})
     if cleaned:
         return cleaned
+
+    if json_root is not None and json_root.exists():
+        bundle_slugs = sorted(
+            path.name
+            for path in json_root.iterdir()
+            if path.is_dir() and (path / "index.json").exists()
+        )
+        if bundle_slugs:
+            return bundle_slugs
+
     return sorted(
         path.name[: -len("-links.json")]
         for path in source_dir.glob("*-links.json")
@@ -105,16 +137,63 @@ def discover_output_slugs(source_dir: Path, requested_slugs: list[str]) -> list[
     )
 
 
+def manifest_items_from_bundle(bundle_path: Path) -> list[dict[str, str]]:
+    cards = json.loads(bundle_path.read_text(encoding="utf-8"))
+    if not isinstance(cards, list):
+        raise ValueError(f"Bundle must be a JSON list: {bundle_path}")
+
+    items: list[dict[str, str]] = []
+    for card in cards:
+        if not isinstance(card, dict):
+            continue
+        source = card.get("source", {})
+        source = source if isinstance(source, dict) else {}
+        url = normalize_source_url(str(source.get("normalizedUrl") or source.get("url") or ""))
+        if url:
+            items.append({"name": str(card.get("name") or ""), "href": url})
+    return sorted(items, key=lambda item: item["href"])
+
+
+def load_local_manifest(
+    output_slug: str,
+    source_dir: Path,
+    json_root: Path,
+) -> tuple[list[dict[str, str]], str]:
+    manifest_path = source_dir / f"{output_slug}-links.json"
+    if manifest_path.exists():
+        return load_manifest(manifest_path), "source-manifest"
+
+    bundle_path = json_root / output_slug / "index.json"
+    if not bundle_path.exists():
+        raise FileNotFoundError(
+            f"Neither source manifest nor export bundle exists for {output_slug}"
+        )
+    items = manifest_items_from_bundle(bundle_path)
+    if not items:
+        raise ValueError(f"No source URLs found in bundle: {bundle_path}")
+    return items, "export-bundle"
+
+
 def load_export_records(json_root: Path) -> dict[tuple[str, str], dict[str, object]]:
     manifest_path = json_root / "export-manifest.json"
-    if not manifest_path.exists():
-        return {}
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    records = manifest.get("records", []) if isinstance(manifest, dict) else []
+    records: list[dict[str, object]] = []
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        raw_records = manifest.get("records", []) if isinstance(manifest, dict) else []
+        records = [record for record in raw_records if isinstance(record, dict)]
+    else:
+        for faction_dir in sorted(path for path in json_root.iterdir() if path.is_dir()):
+            for path in sorted(faction_dir.glob("*.json")):
+                if path.name == "index.json":
+                    continue
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(payload, dict):
+                    continue
+                payload.setdefault("source", {}).setdefault("output_slug", faction_dir.name)
+                records.append(export_manifest_record(payload))
+
     result = {}
     for record in records:
-        if not isinstance(record, dict):
-            continue
         output_slug = str(record.get("outputSlug") or "").strip()
         datasheet_slug = str(record.get("datasheetSlug") or "").strip()
         if output_slug and datasheet_slug:
@@ -131,11 +210,22 @@ def compare_manifest_urls(
     live_urls = normalized_urls(live_items)
     return {
         "added": [
-            {"datasheetSlug": slug_from_url(url), "url": url}
+            {
+                "status": "added",
+                "outputSlug": output_slug,
+                "datasheetSlug": slug_from_url(url),
+                "url": url,
+            }
             for url in sorted(live_urls - local_urls)
         ],
         "removed": [
-            {"datasheetSlug": slug_from_url(url), "url": url}
+            {
+                "status": "removed",
+                "outputSlug": output_slug,
+                "datasheetSlug": slug_from_url(url),
+                "url": url,
+                "action": "keep-and-flag",
+            }
             for url in sorted(local_urls - live_urls)
         ],
         "common": [
@@ -149,34 +239,145 @@ def compare_manifest_urls(
     }
 
 
+def source_faction_slugs(items: list[dict[str, str]]) -> set[str]:
+    slugs: set[str] = set()
+    for url in normalized_urls(items):
+        parts = [part for part in urlsplit(url).path.split("/") if part]
+        if "factions" not in parts:
+            continue
+        index = parts.index("factions")
+        if index + 1 < len(parts):
+            slugs.add(parts[index + 1])
+    return slugs
+
+
+def subset_candidate_additions(
+    output_slug: str,
+    local_items: list[dict[str, str]],
+    live_manifests: dict[str, list[dict[str, str]]],
+) -> list[dict[str, str]]:
+    source_slugs = source_faction_slugs(local_items)
+    if len(source_slugs) != 1:
+        return []
+    parent_slug = next(iter(source_slugs))
+    parent_items = live_manifests.get(parent_slug)
+    if parent_items is None:
+        return []
+    candidate_urls = normalized_urls(parent_items) - normalized_urls(local_items)
+    return [
+        {
+            "status": "subset-candidate",
+            "outputSlug": output_slug,
+            "parentOutputSlug": parent_slug,
+            "datasheetSlug": slug_from_url(url),
+            "url": url,
+            "action": "regenerate-filtered-manifest",
+        }
+        for url in sorted(candidate_urls)
+    ]
+
+
+def _fetch_live_record(
+    url: str,
+    fetch_backend: str,
+    live_cache: dict[str, tuple[dict[str, object] | None, str | None]],
+) -> tuple[dict[str, object] | None, str | None]:
+    normalized_url = normalize_source_url(url)
+    if normalized_url not in live_cache:
+        try:
+            live_payload = parse_datasheet(normalized_url, fetch_backend=fetch_backend)
+            live_cache[normalized_url] = (export_manifest_record(live_payload), None)
+        except Exception as error:
+            live_cache[normalized_url] = (None, str(error))
+    return live_cache[normalized_url]
+
+
+def prefetch_live_records(
+    urls: set[str],
+    fetch_backend: str,
+    workers: int,
+) -> dict[str, tuple[dict[str, object] | None, str | None]]:
+    normalized_urls_to_fetch = sorted(
+        {normalize_source_url(url) for url in urls if normalize_source_url(url)}
+    )
+    cache: dict[str, tuple[dict[str, object] | None, str | None]] = {}
+    if not normalized_urls_to_fetch:
+        return cache
+
+    effective_workers = 1 if fetch_backend == "browser" else max(1, workers)
+    progress_every = max(1, min(25, len(normalized_urls_to_fetch) // 20 or 1))
+
+    def fetch_one(url: str) -> tuple[str, dict[str, object] | None, str | None]:
+        try:
+            payload = parse_datasheet(url, fetch_backend=fetch_backend)
+            return url, export_manifest_record(payload), None
+        except Exception as error:
+            return url, None, str(error)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=effective_workers) as executor:
+        futures = {
+            executor.submit(fetch_one, url): url
+            for url in normalized_urls_to_fetch
+        }
+        for index, future in enumerate(concurrent.futures.as_completed(futures), start=1):
+            url, record, error = future.result()
+            cache[url] = (record, error)
+            if (
+                index == 1
+                or index == len(normalized_urls_to_fetch)
+                or index % progress_every == 0
+                or error
+            ):
+                status = "failed" if error else "ok"
+                print(
+                    f"[audit {index}/{len(normalized_urls_to_fetch)}] {status} {slug_from_url(url)}",
+                    flush=True,
+                )
+    return cache
+
+
 def compare_live_content(
     output_slug: str,
     common_items: list[dict[str, str]],
     export_records: dict[tuple[str, str], dict[str, object]],
     fetch_backend: str,
-) -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
+    live_cache: dict[str, tuple[dict[str, object] | None, str | None]] | None = None,
+) -> tuple[
+    list[dict[str, object]],
+    list[dict[str, object]],
+    list[dict[str, object]],
+    list[dict[str, object]],
+]:
     changed = []
     unchanged = []
     missing_local_export = []
     fetch_failures = []
+    cache = live_cache if live_cache is not None else {}
 
     for item in common_items:
         datasheet_slug = str(item["datasheetSlug"])
-        url = str(item["url"])
+        url = normalize_source_url(str(item["url"]))
         local_record = export_records.get((output_slug, datasheet_slug))
         if local_record is None:
-            missing_local_export.append({"datasheetSlug": datasheet_slug, "url": url})
-            continue
-
-        try:
-            live_payload = parse_datasheet(url, fetch_backend=fetch_backend)
-            live_record = export_manifest_record(live_payload)
-        except Exception as error:
-            fetch_failures.append(
+            missing_local_export.append(
                 {
+                    "status": "missing-local-export",
+                    "outputSlug": output_slug,
                     "datasheetSlug": datasheet_slug,
                     "url": url,
-                    "error": str(error),
+                }
+            )
+            continue
+
+        live_record, error = _fetch_live_record(url, fetch_backend, cache)
+        if error or live_record is None:
+            fetch_failures.append(
+                {
+                    "status": "fetch-failure",
+                    "outputSlug": output_slug,
+                    "datasheetSlug": datasheet_slug,
+                    "url": url,
+                    "error": error or "Live record was not produced",
                 }
             )
             continue
@@ -184,23 +385,59 @@ def compare_live_content(
         local_hash = str(local_record.get("sharedCoreHash") or "")
         live_hash = str(live_record.get("sharedCoreHash") or "")
         record = {
+            "status": "changed" if live_hash != local_hash else "unchanged",
+            "outputSlug": output_slug,
             "datasheetSlug": datasheet_slug,
+            "canonicalSourceId": str(
+                local_record.get("canonicalSourceId")
+                or live_record.get("canonicalSourceId")
+                or ""
+            ),
             "url": url,
             "localSharedCoreHash": local_hash,
             "liveSharedCoreHash": live_hash,
+            "liveSourceContentHash": str(live_record.get("sourceContentHash") or ""),
         }
         if live_hash != local_hash:
             changed.append(record)
         else:
-            unchanged.append(
-                {
-                    "datasheetSlug": datasheet_slug,
-                    "url": url,
-                    "sharedCoreHash": live_hash,
-                }
-            )
+            unchanged.append(record)
 
     return changed, unchanged, missing_local_export, fetch_failures
+
+
+def enrich_added_records(
+    records: list[dict[str, object]],
+    fetch_backend: str,
+    live_cache: dict[str, tuple[dict[str, object] | None, str | None]],
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    added: list[dict[str, object]] = []
+    failures: list[dict[str, object]] = []
+    for record in records:
+        live_record, error = _fetch_live_record(str(record["url"]), fetch_backend, live_cache)
+        if error or live_record is None:
+            failures.append(
+                {
+                    **record,
+                    "status": "fetch-failure",
+                    "error": error or "Live record was not produced",
+                }
+            )
+            continue
+        added.append(
+            {
+                **record,
+                "canonicalSourceId": str(live_record.get("canonicalSourceId") or ""),
+                "liveSharedCoreHash": str(live_record.get("sharedCoreHash") or ""),
+                "liveSourceContentHash": str(live_record.get("sourceContentHash") or ""),
+            }
+        )
+    return added, failures
+
+
+def _report_id(report: dict[str, object]) -> str:
+    encoded = json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()[:20]
 
 
 def build_report(
@@ -211,32 +448,71 @@ def build_report(
     live_manifests: dict[str, list[dict[str, str]]],
     content: bool,
     fetch_backend: str,
+    workers: int = 1,
 ) -> dict[str, object]:
     export_records = load_export_records(json_root) if content else {}
+    faction_contexts: list[dict[str, object]] = []
+    urls_to_fetch: set[str] = set()
     factions = []
 
     for output_slug in output_slugs:
-        local_manifest_path = source_dir / f"{output_slug}-links.json"
-        if not local_manifest_path.exists():
-            raise FileNotFoundError(f"Local manifest not found: {local_manifest_path}")
-        local_items = load_manifest(local_manifest_path)
-        manifest_source = "sitemap"
-        live_items = live_manifests.get(output_slug)
-        if live_items is None:
-            # Filtered subset manifests such as space-wolves are not canonical
-            # sitemap factions. They can still be checked for content drift.
-            manifest_source = "local-fallback"
-            live_items = local_items
-
-        comparison = compare_manifest_urls(
+        local_items, local_inventory_source = load_local_manifest(
             output_slug,
-            local_items,
-            live_items,
+            source_dir,
+            json_root,
         )
+        live_items = live_manifests.get(output_slug)
+        candidate_additions: list[dict[str, str]] = []
+        if live_items is None or output_slug in FILTERED_OUTPUT_SLUGS:
+            manifest_source = "filtered-subset-local-baseline"
+            live_items = local_items
+            candidate_additions = subset_candidate_additions(
+                output_slug,
+                local_items,
+                live_manifests,
+            )
+        else:
+            manifest_source = "sitemap"
+
+        comparison = compare_manifest_urls(output_slug, local_items, live_items)
+        faction_contexts.append(
+            {
+                "outputSlug": output_slug,
+                "localInventorySource": local_inventory_source,
+                "manifestSource": manifest_source,
+                "candidateAdditions": candidate_additions,
+                "comparison": comparison,
+            }
+        )
+        if content:
+            urls_to_fetch.update(
+                str(item["url"])
+                for item in comparison["common"]
+                if (
+                    output_slug,
+                    str(item["datasheetSlug"]),
+                )
+                in export_records
+            )
+            urls_to_fetch.update(str(item["url"]) for item in comparison["added"])
+
+    live_cache = (
+        prefetch_live_records(urls_to_fetch, fetch_backend, workers)
+        if content
+        else {}
+    )
+
+    for context in faction_contexts:
+        output_slug = str(context["outputSlug"])
+        local_inventory_source = str(context["localInventorySource"])
+        manifest_source = str(context["manifestSource"])
+        candidate_additions = list(context["candidateAdditions"])
+        comparison = context["comparison"]
         changed: list[dict[str, object]] = []
         unchanged: list[dict[str, object]] = []
         missing_local_export: list[dict[str, object]] = []
         fetch_failures: list[dict[str, object]] = []
+        added: list[dict[str, object]] = list(comparison["added"])
 
         if content:
             (
@@ -249,55 +525,93 @@ def build_report(
                 comparison["common"],
                 export_records,
                 fetch_backend,
+                live_cache,
             )
+            added, added_failures = enrich_added_records(
+                list(comparison["added"]),
+                fetch_backend,
+                live_cache,
+            )
+            fetch_failures.extend(added_failures)
 
         counts = {
-            "added": len(comparison["added"]),
+            "added": len(added),
             "removed": len(comparison["removed"]),
             "changed": len(changed),
             "unchanged": len(unchanged),
             "missingLocalExport": len(missing_local_export),
             "fetchFailures": len(fetch_failures),
+            "candidateAdditions": len(candidate_additions),
         }
         factions.append(
             {
                 "outputSlug": output_slug,
+                "localInventorySource": local_inventory_source,
                 "manifestSource": manifest_source,
+                "membershipDiscovery": (
+                    "canonical-sitemap"
+                    if manifest_source == "sitemap"
+                    else "content-only-filtered-subset"
+                ),
                 "counts": counts,
-                "added": comparison["added"],
+                "added": added,
                 "removed": comparison["removed"],
                 "changed": changed,
                 "unchanged": unchanged,
                 "missingLocalExport": missing_local_export,
                 "fetchFailures": fetch_failures,
+                "candidateAdditions": candidate_additions,
             }
         )
 
-    totals = {
-        key: sum(faction["counts"][key] for faction in factions)
-        for key in (
-            "added",
-            "removed",
-            "changed",
-            "unchanged",
-            "missingLocalExport",
-            "fetchFailures",
-        )
-    }
-    has_updates = any(
-        totals[key] > 0
-        for key in ("added", "removed", "changed", "missingLocalExport", "fetchFailures")
+    total_keys = (
+        "added",
+        "removed",
+        "changed",
+        "unchanged",
+        "missingLocalExport",
+        "fetchFailures",
+        "candidateAdditions",
     )
-    return {
-        "generatedAt": utc_now(),
+    totals = {
+        key: sum(int(faction["counts"][key]) for faction in factions)
+        for key in total_keys
+    }
+    refreshable_records = [
+        record
+        for faction in factions
+        for key in ("added", "changed")
+        for record in faction[key]
+    ]
+    generated_at = utc_now()
+    has_refreshable_updates = bool(refreshable_records)
+    has_warnings = any(
+        totals[key] > 0 for key in ("removed", "missingLocalExport", "fetchFailures")
+    )
+    report: dict[str, object] = {
+        "reportSchemaVersion": REPORT_SCHEMA_VERSION,
+        "generatedAt": generated_at,
         "exportSchemaVersion": EXPORT_SCHEMA_VERSION,
         "parserVersion": PARSER_VERSION,
         "contentCompared": content,
         "fetchBackend": fetch_backend,
+        "inventory": {
+            "sourceOfTruth": "out/json/*/index.json",
+            "outputSlugs": output_slugs,
+            "outputSlugCount": len(output_slugs),
+            "uniqueLiveUrlCount": len(live_cache),
+            "workers": 1 if fetch_backend == "browser" else max(1, workers),
+        },
         "totals": totals,
-        "hasUpdates": has_updates,
+        "hasRefreshableUpdates": has_refreshable_updates,
+        "hasWarnings": has_warnings,
+        # Backward-compatible broad drift flag. Use hasRefreshableUpdates for apply/exit behavior.
+        "hasUpdates": has_refreshable_updates or has_warnings,
+        "refreshableRecords": refreshable_records,
         "factions": factions,
     }
+    report["reportId"] = _report_id(report)
+    return report
 
 
 def write_report(report: dict[str, object], report_path: Path) -> None:
@@ -309,12 +623,14 @@ def print_summary(report: dict[str, object], report_path: Path) -> None:
     totals = report["totals"]
     print("Wahapedia update check")
     print(f"Report: {report_path}")
+    print(f"Report ID: {report.get('reportId', 'legacy')}")
     print(
         "Totals: "
         f"added={totals['added']} removed={totals['removed']} "
         f"changed={totals['changed']} unchanged={totals['unchanged']} "
         f"missingLocalExport={totals['missingLocalExport']} "
-        f"fetchFailures={totals['fetchFailures']}"
+        f"fetchFailures={totals['fetchFailures']} "
+        f"candidateAdditions={totals['candidateAdditions']}"
     )
     for faction in report["factions"]:
         counts = faction["counts"]
@@ -323,8 +639,18 @@ def print_summary(report: dict[str, object], report_path: Path) -> None:
             f"added={counts['added']} removed={counts['removed']} "
             f"changed={counts['changed']} unchanged={counts['unchanged']} "
             f"missingLocalExport={counts['missingLocalExport']} "
-            f"fetchFailures={counts['fetchFailures']}"
+            f"fetchFailures={counts['fetchFailures']} "
+            f"candidateAdditions={counts['candidateAdditions']}"
         )
+
+
+def report_exit_code(report: dict[str, object]) -> int:
+    totals = report.get("totals", {})
+    if int(totals.get("fetchFailures", 0)) or int(
+        totals.get("missingLocalExport", 0)
+    ):
+        return 2
+    return 1 if report.get("hasRefreshableUpdates") else 0
 
 
 def main() -> int:
@@ -332,21 +658,27 @@ def main() -> int:
     report_path = Path(args.report_path)
     try:
         source_dir = Path(args.source_dir)
-        output_slugs = discover_output_slugs(source_dir, args.output_slug)
+        json_root = Path(args.json_root)
+        output_slugs = discover_output_slugs(
+            source_dir,
+            args.output_slug,
+            json_root=json_root,
+        )
         if not output_slugs:
-            raise ValueError(f"No local source manifests found in {source_dir}")
+            raise ValueError(f"No local export bundles found in {json_root}")
         live_manifests = manifests_from_sitemap(fetch_sitemap_xml(args.sitemap_url))
         report = build_report(
             output_slugs=output_slugs,
             source_dir=source_dir,
-            json_root=Path(args.json_root),
+            json_root=json_root,
             live_manifests=live_manifests,
             content=args.content,
             fetch_backend=args.fetch_backend,
+            workers=max(1, int(getattr(args, "workers", 1))),
         )
         write_report(report, report_path)
         print_summary(report, report_path)
-        return 1 if report["hasUpdates"] else 0
+        return report_exit_code(report)
     except Exception as error:
         print(f"Wahapedia update check failed: {error}", file=sys.stderr)
         return 2

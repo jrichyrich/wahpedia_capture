@@ -148,6 +148,42 @@ python scripts/validate_datasheet_exports.py --workers 6
 
 That writes a report to `out/validation/datasheet-export-report.json` with per-faction failures and warning records.
 
+#### Checking For Updated Datacards
+
+Audit every locally exported datacard against live Wahapedia:
+
+```bash
+python scripts/refresh_wahapedia_cards.py check \
+  --report-path out/validation/wahapedia-update-report.json
+```
+
+The check treats `out/json/*/index.json` as the complete local inventory, including
+factions whose link manifest is missing. It fetches each unique Wahapedia source
+once, compares normalized `sharedCoreHash` values, and reports added, changed,
+removed, missing, and failed records. Exit code `0` means there is nothing
+refreshable, `1` means added or changed cards need review, and `2` means the
+audit was incomplete.
+
+After reviewing the report, stage and apply every approved added or changed card:
+
+```bash
+python scripts/refresh_wahapedia_cards.py apply \
+  --report-path out/validation/wahapedia-update-report.json
+```
+
+Exclude individual records when needed:
+
+```bash
+python scripts/refresh_wahapedia_cards.py apply \
+  --report-path out/validation/wahapedia-update-report.json \
+  --exclude space-marines:Example-Datasheet
+```
+
+Apply revalidates the report and current live hash, stages JSON and source PNGs,
+runs export and builder validation, and promotes the result only after every
+selected card succeeds. Cards removed upstream remain preserved and visible in
+future reports. Failed staging diagnostics remain under `out/refresh-staging/`.
+
 #### Builder Catalogs And Static App
 
 The repo can also derive roster-oriented builder catalogs from the exported datasheet JSON and serve a static army builder UI from `docs/builder/`.
@@ -254,18 +290,18 @@ Saved rosters only store roster metadata plus unit/config references; they do no
 
 The generated builder report now tracks both end-user support coverage and parser warning buckets. The current generated manifest reports:
 
-- `1287` ready units
-- `78` partial units
+- `1431` ready units
+- `85` partial units
 - `78` configured-only preview units because a source datasheet image is missing
 - `0` units with missing exported stats
-- `0` units with manual selection labels
-- `0` units whose wargear still requires manual interpretation
+- `1` unit with manual selection labels
+- `6` units whose wargear still requires manual interpretation
 
 `python scripts/check_builder_regressions.py` currently expects:
 
 - `0` missing-stat units
-- `0` manual-selection units
-- `0` manual-wargear units
+- `1` manual-selection unit
+- `6` manual-wargear units
 
 Missing source images are treated as preview-quality gaps rather than roster-blocking failures.
 
