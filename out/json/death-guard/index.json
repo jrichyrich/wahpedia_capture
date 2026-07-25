@@ -384,8 +384,8 @@
       "canonicalSourceId": "wahapedia:bc5e552bf32048ecdea7b0a77fc5ea4e3f8def22",
       "faction_slug": "death-guard",
       "datasheet_slug": "Blightlord-Terminators",
-      "fetchedAt": "2026-03-21T03:50:26+00:00",
-      "contentHash": "1a4ddf0cd3803bcd6c8be37329e71662dd40237bfe2f60aa13c0a13b1dde0a3a",
+      "fetchedAt": "2026-07-24T21:56:12+00:00",
+      "contentHash": "8eb4b334330753878f397e83824188416a2c9902539ab6a8f871971a71868678",
       "output_slug": "death-guard"
     },
     "name": "Blightlord Terminators",
@@ -415,7 +415,7 @@
           "d": "2"
         },
         {
-          "name": "\u0421ombi-bolter",
+          "name": "Combi-bolter",
           "abilities": [
             "lethal hits",
             "rapid fire 2"
@@ -4680,17 +4680,17 @@
       "canonicalSourceId": "wahapedia:b684a1ad1e3ffa64fce3dd5d349db41589dddb4e",
       "faction_slug": "death-guard",
       "datasheet_slug": "Defiler",
-      "fetchedAt": "2026-03-21T03:50:32+00:00",
-      "contentHash": "0aef33edf3f76ce2a22854896ce91adca72f4e9de7dad64afd08c063e574e1b2",
+      "fetchedAt": "2026-07-24T21:56:16+00:00",
+      "contentHash": "5f309ccd982295427236ff62ab6c4af629ebc34f03d5c6603b9b4ad5da2dd6fa",
       "output_slug": "death-guard"
     },
     "name": "Defiler",
     "base_size": "\u2300160mm",
     "characteristics": {
-      "M": "8\"",
+      "M": "12\"",
       "T": "11",
       "Sv": "3+",
-      "W": "14",
+      "W": "18",
       "Ld": "6+",
       "OC": "5",
       "Invulnerable Save": "5+"
@@ -4698,7 +4698,32 @@
     "weapons": {
       "ranged_weapons": [
         {
-          "name": "Battle cannon",
+          "name": "Ectoplasma destructor",
+          "abilities": [
+            "blast",
+            "lethal hits"
+          ],
+          "range": "36\"",
+          "a": "D6",
+          "bs": "3+",
+          "s": "12",
+          "ap": "-3",
+          "d": "3"
+        },
+        {
+          "name": "Excruciator cannon",
+          "abilities": [
+            "lethal hits"
+          ],
+          "range": "36\"",
+          "a": "6",
+          "bs": "3+",
+          "s": "6",
+          "ap": "-1",
+          "d": "2"
+        },
+        {
+          "name": "Hades battle cannon",
           "abilities": [
             "blast",
             "lethal hits"
@@ -4711,102 +4736,102 @@
           "d": "3"
         },
         {
-          "name": "Combi-bolter",
+          "name": "Hades lascannon",
           "abilities": [
-            "lethal hits",
-            "rapid fire 2"
+            "lethal hits"
           ],
-          "range": "24\"",
+          "range": "48\"",
           "a": "2",
-          "bs": "3+",
-          "s": "4",
-          "ap": "0",
-          "d": "1"
-        },
-        {
-          "name": "Combi-weapon",
-          "abilities": [
-            "anti-infantry 4+",
-            "devastating wounds",
-            "rapid fire 1"
-          ],
-          "range": "24\"",
-          "a": "1",
-          "bs": "4+",
-          "s": "4",
-          "ap": "0",
-          "d": "1"
-        },
-        {
-          "name": "Havoc launcher",
-          "abilities": [
-            "blast"
-          ],
-          "range": "48\"",
-          "a": "D6",
-          "bs": "3+",
-          "s": "5",
-          "ap": "0",
-          "d": "1"
-        },
-        {
-          "name": "Reaper autocannon",
-          "abilities": [
-            "devastating wounds",
-            "sustained hits 1"
-          ],
-          "range": "36\"",
-          "a": "4",
-          "bs": "3+",
-          "s": "7",
-          "ap": "-1",
-          "d": "1"
-        },
-        {
-          "name": "Twin heavy bolter",
-          "abilities": [
-            "lethal hits",
-            "sustained hits 1",
-            "twin-linked"
-          ],
-          "range": "36\"",
-          "a": "3",
-          "bs": "3+",
-          "s": "5",
-          "ap": "-1",
-          "d": "2"
-        },
-        {
-          "name": "Twin heavy flamer",
-          "abilities": [
-            "ignores cover",
-            "torrent",
-            "twin-linked"
-          ],
-          "range": "12\"",
-          "a": "D6",
-          "bs": "N/A",
-          "s": "5",
-          "ap": "-1",
-          "d": "1"
-        },
-        {
-          "name": "Twin lascannon",
-          "abilities": [
-            "twin-linked"
-          ],
-          "range": "48\"",
-          "a": "1",
           "bs": "3+",
           "s": "12",
           "ap": "-3",
           "d": "D6+1"
+        },
+        {
+          "name": "Heavy baleflamer",
+          "abilities": [
+            "ignores cover",
+            "torrent"
+          ],
+          "range": "12\"",
+          "a": "D6+3",
+          "bs": "N/A",
+          "s": "7",
+          "ap": "-2",
+          "d": "2"
+        },
+        {
+          "name": "Heavy missile launcher \u2013 krak",
+          "abilities": [
+            "lethal hits"
+          ],
+          "range": "48\"",
+          "a": "2",
+          "bs": "3+",
+          "s": "10",
+          "ap": "-2",
+          "d": "D6+1"
+        },
+        {
+          "name": "Heavy missile launcher \u2013 frag",
+          "abilities": [
+            "blast",
+            "lethal hits"
+          ],
+          "range": "48\"",
+          "a": "2D6",
+          "bs": "3+",
+          "s": "5",
+          "ap": "-1",
+          "d": "1"
+        },
+        {
+          "name": "Heavy reaper autocannon",
+          "abilities": [
+            "devastating wounds",
+            "lethal hits",
+            "sustained hits 1"
+          ],
+          "range": "48\"",
+          "a": "4",
+          "bs": "3+",
+          "s": "9",
+          "ap": "-1",
+          "d": "3"
+        },
+        {
+          "name": "Magma cutters",
+          "abilities": [
+            "lethal hits",
+            "melta 2"
+          ],
+          "range": "12\"",
+          "a": "2",
+          "bs": "3+",
+          "s": "9",
+          "ap": "-4",
+          "d": "D6"
         }
       ],
       "melee_weapons": [
         {
-          "name": "Defiler claws",
-          "abilities": [],
+          "name": "Electroscourge",
+          "abilities": [
+            "extra attacks",
+            "sustained hits 2"
+          ],
+          "range": "Melee",
+          "a": "5",
+          "ws": "3+",
+          "s": "12",
+          "ap": "-2",
+          "d": "2"
+        },
+        {
+          "name": "Shearing claws \u2013 strike",
+          "abilities": [
+            "lethal hits"
+          ],
           "range": "Melee",
           "a": "5",
           "ws": "3+",
@@ -4815,22 +4840,22 @@
           "d": "D6+1"
         },
         {
-          "name": "Defiler scourge",
+          "name": "Shearing claws \u2013 sweep",
           "abilities": [
-            "extra attacks"
+            "lethal hits"
           ],
           "range": "Melee",
-          "a": "3",
+          "a": "10",
           "ws": "3+",
-          "s": "12",
-          "ap": "-1",
-          "d": "2"
+          "s": "6",
+          "ap": "-2",
+          "d": "1"
         }
       ]
     },
     "abilities": {
       "core": [
-        "Deadly Demise D3"
+        "Deadly Demise D6"
       ],
       "faction": [
         "Nurgle\u2019s Gift (Aura)"
@@ -4838,7 +4863,7 @@
       "datasheet": [
         {
           "type": "rule",
-          "text": "Each time this model makes a Normal , Advance or Fall Back move , it can move through friendly MONSTER and VEHICLE models and terrain features that are 4\" or less in height.",
+          "text": "Each time this unit makes a Normal , Advance or Fall Back move , it can move through models (excluding TITANIC models) and terrain features . When doing so, it can move within Engagement Range of enemy models, but cannot end that move within Engagement Range of them, and any Desperate Escape test is automatically passed.",
           "name": "Scuttling Walker"
         },
         {
@@ -4858,7 +4883,7 @@
       },
       {
         "type": "statement",
-        "text": "battle cannon; reaper autocannon; twin heavy flamer; Defiler claws.",
+        "text": "1 Hades battle cannon; 2 excruciator cannons; 1 heavy missile launcher; 1 heavy baleflamer; 1 shearing claws",
         "label": "This model is equipped with"
       },
       {
@@ -4866,7 +4891,7 @@
         "rows": [
           {
             "label": "1 model",
-            "points": "165"
+            "points": "250"
           }
         ]
       }
@@ -4874,7 +4899,6 @@
     "keywords": [
       "VEHICLE",
       "WALKER",
-      "SMOKE",
       "CHAOS",
       "NURGLE",
       "DAEMON",
@@ -4889,26 +4913,30 @@
         "entries": [
           {
             "type": "option_group",
-            "label": "This model\u2019s twin heavy flamer can be replaced with one of the following:",
+            "label": "This model\u2019s Hades battle cannon can be replaced with 1 ectoplasma destructor.",
+            "items": []
+          },
+          {
+            "type": "option_group",
+            "label": "This model\u2019s excruciator cannons can be replaced with 2 magma cutters",
+            "items": []
+          },
+          {
+            "type": "option_group",
+            "label": "This model\u2019s heavy baleflamer can be replaced with one of the following:",
             "items": [
-              "1 Defiler scourge",
-              "1 havoc launcher"
+              "1 Hades lascannon",
+              "1 heavy reaper autocannon",
+              "1 electroscourge (a model cannot be equipped with more than one electroscourge)"
             ]
           },
           {
             "type": "option_group",
-            "label": "This model\u2019s reaper autocannon can be replaced with one of the following:",
+            "label": "This model\u2019s heavy missile launcher can be replaced with one of the following:",
             "items": [
-              "1 twin heavy bolter",
-              "1 twin lascannon"
-            ]
-          },
-          {
-            "type": "option_group",
-            "label": "This model can be equipped with one of the following:",
-            "items": [
-              "1 combi-bolter",
-              "1 combi-weapon"
+              "1 Hades lascannon",
+              "1 heavy reaper autocannon",
+              "1 electroscourge (a model cannot be equipped with more than one electroscourge)"
             ]
           }
         ]
@@ -4920,7 +4948,7 @@
             "type": "tagged_list",
             "label": "CORE",
             "items": [
-              "Deadly Demise D3"
+              "Deadly Demise D6"
             ]
           },
           {
@@ -4932,7 +4960,7 @@
           },
           {
             "type": "rule",
-            "text": "Each time this model makes a Normal , Advance or Fall Back move , it can move through friendly MONSTER and VEHICLE models and terrain features that are 4\" or less in height.",
+            "text": "Each time this unit makes a Normal , Advance or Fall Back move , it can move through models (excluding TITANIC models) and terrain features . When doing so, it can move within Engagement Range of enemy models, but cannot end that move within Engagement Range of them, and any Desperate Escape test is automatically passed.",
             "name": "Scuttling Walker"
           },
           {
@@ -4953,7 +4981,7 @@
           },
           {
             "type": "statement",
-            "text": "battle cannon; reaper autocannon; twin heavy flamer; Defiler claws.",
+            "text": "1 Hades battle cannon; 2 excruciator cannons; 1 heavy missile launcher; 1 heavy baleflamer; 1 shearing claws",
             "label": "This model is equipped with"
           },
           {
@@ -4961,18 +4989,18 @@
             "rows": [
               {
                 "label": "1 model",
-                "points": "165"
+                "points": "250"
               }
             ]
           }
         ]
       },
       {
-        "title": "DAMAGED: 1-5 WOUNDS REMAINING",
+        "title": "DAMAGED: 1-6 WOUNDS REMAINING",
         "entries": [
           {
             "type": "text",
-            "text": "While this model has 1-5 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll ."
+            "text": "While this model has 1-6 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll ."
           }
         ]
       }
@@ -4982,13 +5010,13 @@
         "WARGEAR OPTIONS",
         "ABILITIES",
         "UNIT COMPOSITION",
-        "DAMAGED: 1-5 WOUNDS REMAINING"
+        "DAMAGED: 1-6 WOUNDS REMAINING"
       ],
       "exportedSectionTitles": [
         "WARGEAR OPTIONS",
         "ABILITIES",
         "UNIT COMPOSITION",
-        "DAMAGED: 1-5 WOUNDS REMAINING"
+        "DAMAGED: 1-6 WOUNDS REMAINING"
       ],
       "missingExpectedSections": [],
       "warnings": [],

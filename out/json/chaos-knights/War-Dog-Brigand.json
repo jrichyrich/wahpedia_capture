@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:a56b3ed1f4658f7c0e8b4f2d38471b3fd08a5453",
     "faction_slug": "chaos-knights",
     "datasheet_slug": "War-Dog-Brigand",
-    "fetchedAt": "2026-05-27T18:15:33+00:00",
-    "contentHash": "cc7a35ddaa322b45fa88d42ee01f75dab0039a6f193bfb153baed65d98f306ce",
+    "fetchedAt": "2026-07-24T21:55:44+00:00",
+    "contentHash": "7478082f68f6ce33d8463207b1c0a1b5bca4dde4565be8335ee1c179f8bbe739",
     "output_slug": "chaos-knights"
   },
   "name": "War Dog Brigand",
@@ -37,8 +37,7 @@
       {
         "name": "Daemonbreath spear",
         "abilities": [
-          "melta",
-          "4"
+          "melta 4"
         ],
         "range": "18\"",
         "a": "2",
@@ -50,9 +49,7 @@
       {
         "name": "Diabolus heavy stubber",
         "abilities": [
-          "rapid",
-          "fire",
-          "3"
+          "rapid fire 3"
         ],
         "range": "36\"",
         "a": "3",
@@ -65,8 +62,7 @@
         "name": "Havoc multi-launcher",
         "abilities": [
           "blast",
-          "indirect",
-          "fire"
+          "indirect fire"
         ],
         "range": "48\"",
         "a": "D6",
@@ -99,8 +95,8 @@
     "datasheet": [
       {
         "type": "rule",
-        "name": "Brigand",
-        "text": "Each time this model makes a ranged attack that targets a unit that is within range of one or more objective markers, that attack has the [IGNORES COVER] ability."
+        "text": "Each time this model makes a ranged attack that targets a unit that is within range of one or more objective markers , that attack has the [IGNORES COVER] ability.",
+        "name": "Brigand"
       }
     ],
     "other": []
@@ -114,8 +110,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "avenger chaincannon; daemonbreath spear; diabolus heavy stubber; armoured feet."
+      "text": "avenger chaincannon; daemonbreath spear; diabolus heavy stubber; armoured feet.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -142,8 +138,9 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
-          "type": "text",
-          "text": "This model\u2019s diabolus heavy stubber can be replaced with 1 havoc multi-launcher."
+          "type": "option_group",
+          "label": "This model\u2019s diabolus heavy stubber can be replaced with 1 havoc multi-launcher.",
+          "items": []
         }
       ]
     },
@@ -166,8 +163,8 @@
         },
         {
           "type": "rule",
-          "name": "Brigand",
-          "text": "Each time this model makes a ranged attack that targets a unit that is within range of one or more objective markers, that attack has the [IGNORES COVER] ability."
+          "text": "Each time this model makes a ranged attack that targets a unit that is within range of one or more objective markers , that attack has the [IGNORES COVER] ability.",
+          "name": "Brigand"
         }
       ]
     },
@@ -182,8 +179,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "avenger chaincannon; daemonbreath spear; diabolus heavy stubber; armoured feet."
+          "text": "avenger chaincannon; daemonbreath spear; diabolus heavy stubber; armoured feet.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -197,11 +194,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-5 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1-5 wounds remaining, subtract 3 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1-5 wounds remaining, subtract 3 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -211,18 +208,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-5 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-5 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }

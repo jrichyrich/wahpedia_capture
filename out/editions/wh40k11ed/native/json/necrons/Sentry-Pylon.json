@@ -1,0 +1,217 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Sentry-Pylon",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Sentry-Pylon",
+    "canonicalSourceId": "wahapedia:53c6648efb997ec88b99da99fe88e92fa2d110c9",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Sentry-Pylon",
+    "fetchedAt": "2026-07-25T01:20:27+00:00",
+    "contentHash": "8d7e3a74e6ef1d3e6e1cf430b461bdd70ab9c375f6b2ee977064dded04ef4d63",
+    "output_slug": "necrons"
+  },
+  "name": "Sentry Pylon",
+  "base_size": "\u2300Use model",
+  "characteristics": {
+    "M": "-",
+    "T": "8",
+    "Sv": "3+",
+    "W": "10",
+    "Ld": "7+",
+    "OC": "0"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Focused death ray",
+        "abilities": [
+          "sustained hits 2"
+        ],
+        "range": "36\"",
+        "a": "6",
+        "bs": "4+",
+        "s": "8",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Gauss exterminator",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "48\"",
+        "a": "1",
+        "bs": "4+",
+        "s": "14",
+        "ap": "-3",
+        "d": "6"
+      },
+      {
+        "name": "Heat cannon",
+        "abilities": [
+          "melta 4"
+        ],
+        "range": "36\"",
+        "a": "2",
+        "bs": "4+",
+        "s": "9",
+        "ap": "-4",
+        "d": "D6"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D3"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Once per battle, at the end of your opponent\u2019s turn, if this FORTIFICATION is not within Engagement Range of one or more enemy units, you can remove it from the battlefield. In the Reinforcements step of your next Movement phase , set it up anywhere on the battlefield that is more than 9\" horizontally away from all enemy models. If the battle ends and this FORTIFICATION is not on the battlefield, it is destroyed.",
+        "name": "Teleportation Matrix"
+      },
+      {
+        "type": "rule",
+        "text": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this FORTIFICATION , that model has the Benefit of Cover against that attack.",
+        "name": "Phase-shifted Cover"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Sentry Pylon"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "gauss exterminator.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "120"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "FORTIFICATION",
+    "VEHICLE",
+    "SENTRY PYLON"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s gauss exterminator can be replaced with one of the following:",
+          "items": [
+            "1 focused death ray",
+            "1 heat cannon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "FORTIFICATION",
+      "entries": [
+        {
+          "type": "text",
+          "text": "While an enemy unit is only within Engagement Range of one or more FORTIFICATIONS from your army:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol , subtract 1 from the Hit roll .",
+            "Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked , except for those that will move over enemy models when doing so."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D3"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Once per battle, at the end of your opponent\u2019s turn, if this FORTIFICATION is not within Engagement Range of one or more enemy units, you can remove it from the battlefield. In the Reinforcements step of your next Movement phase , set it up anywhere on the battlefield that is more than 9\" horizontally away from all enemy models. If the battle ends and this FORTIFICATION is not on the battlefield, it is destroyed.",
+          "name": "Teleportation Matrix"
+        },
+        {
+          "type": "rule",
+          "text": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this FORTIFICATION , that model has the Benefit of Cover against that attack.",
+          "name": "Phase-shifted Cover"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Sentry Pylon"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "gauss exterminator.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "120"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "FORTIFICATION",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "FORTIFICATION",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

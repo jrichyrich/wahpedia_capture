@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:0850535bb2850e728b35b2269b687549e082d775",
     "faction_slug": "imperial-knights",
     "datasheet_slug": "Knight-Destrier",
-    "fetchedAt": "2026-05-27T17:55:38+00:00",
-    "contentHash": "fba1c529dbfdc2786548644003a2e665993dcd88d90449bdbcc01f544183dca2",
+    "fetchedAt": "2026-07-24T21:57:24+00:00",
+    "contentHash": "4cef5789e47afb0aa0fda968127226cbb697f64ec44b1c1247a4f7a77358d9f7",
     "output_slug": "imperial-knights"
   },
   "name": "Knight Destrier",
@@ -41,9 +41,7 @@
         "abilities": [
           "assault",
           "blast",
-          "rapid",
-          "fire",
-          "d6+3"
+          "rapid fire d6+3"
         ],
         "range": "24\"",
         "a": "D6+3",
@@ -56,9 +54,7 @@
         "name": "Questoris heavy stubber",
         "abilities": [
           "assault",
-          "rapid",
-          "fire",
-          "3"
+          "rapid fire 3"
         ],
         "range": "36\"",
         "a": "6",
@@ -130,24 +126,23 @@
       "Deadly Demise D6"
     ],
     "faction": [
-      "Code Chivalric",
-      "Super-heavy Walker"
+      "Code Chivalric , Super-heavy Walker"
     ],
     "datasheet": [
       {
         "type": "rule",
-        "name": "Ram Jets",
-        "text": "Each time this unit is selected to make a Normal or Advance move, until the end of the phase, add D3\" to the Move characteristic of this model."
+        "text": "Each time this unit is selected to make a Normal or Advance move , until the end of the phase, add D3\" to the Move characteristic of this model.",
+        "name": "Ram Jets"
       },
       {
         "type": "rule",
-        "name": "Thundercharge",
-        "text": "If this model is equipped with a thundershock spear and a bellatus reaper chainsword, add 2 to the Attacks characteristic of melee weapons equipped by this model."
+        "text": "If this model is equipped with a thundershock spear and a bellatus reaper chainsword, add 2 to the Attacks characteristic of melee weapons equipped by this model.",
+        "name": "Thundercharge"
       },
       {
         "type": "rule",
-        "name": "Saturation Fire",
-        "text": "Each time this model makes a ranged attack that targets a unit within range of one or more objective markers, that attack has the [IGNORES COVER] ability."
+        "text": "Each time this model makes a ranged attack that targets a unit within range of one or more objective markers , that attack has the [IGNORES COVER] ability.",
+        "name": "Saturation Fire"
       }
     ],
     "other": []
@@ -161,8 +156,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "1 chastiser gatling cannon;"
+      "text": "1 chastiser gatling cannon; 1 frag bombard; 1 Questoris heavy stubber; 1 titanic feet.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -192,8 +187,24 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
+          "type": "option_group",
+          "label": "This model\u2019s chastiser gatling cannon can be replaced with one of the following:",
+          "items": [
+            "1 bellatus reaper chainsword*",
+            "1 thundershock spear*"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "This model\u2019s frag bombard can be replaced with one of the following:",
+          "items": [
+            "1 bellatus reaper chainsword*",
+            "1 thundershock spear*"
+          ]
+        },
+        {
           "type": "text",
-          "text": "This model\u2019s chastiser gatling cannon can be replaced with one of the following: 1 bellatus reaper chainsword* 1 thundershock spear* This model\u2019s frag bombard can be replaced with one of the following: 1 bellatus reaper chainsword* 1 thundershock spear* * A model cannot be equipped with more than one bellatus reaper chainsword or more than one thundershock spear."
+          "text": "* A model cannot be equipped with more than one bellatus reaper chainsword or more than one thundershock spear."
         }
       ]
     },
@@ -211,24 +222,23 @@
           "type": "tagged_list",
           "label": "FACTION",
           "items": [
-            "Code Chivalric",
-            "Super-heavy Walker"
+            "Code Chivalric , Super-heavy Walker"
           ]
         },
         {
           "type": "rule",
-          "name": "Ram Jets",
-          "text": "Each time this unit is selected to make a Normal or Advance move, until the end of the phase, add D3\" to the Move characteristic of this model."
+          "text": "Each time this unit is selected to make a Normal or Advance move , until the end of the phase, add D3\" to the Move characteristic of this model.",
+          "name": "Ram Jets"
         },
         {
           "type": "rule",
-          "name": "Thundercharge",
-          "text": "If this model is equipped with a thundershock spear and a bellatus reaper chainsword, add 2 to the Attacks characteristic of melee weapons equipped by this model."
+          "text": "If this model is equipped with a thundershock spear and a bellatus reaper chainsword, add 2 to the Attacks characteristic of melee weapons equipped by this model.",
+          "name": "Thundercharge"
         },
         {
           "type": "rule",
-          "name": "Saturation Fire",
-          "text": "Each time this model makes a ranged attack that targets a unit within range of one or more objective markers, that attack has the [IGNORES COVER] ability."
+          "text": "Each time this model makes a ranged attack that targets a unit within range of one or more objective markers , that attack has the [IGNORES COVER] ability.",
+          "name": "Saturation Fire"
         }
       ]
     },
@@ -243,8 +253,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "1 chastiser gatling cannon;"
+          "text": "1 chastiser gatling cannon; 1 frag bombard; 1 Questoris heavy stubber; 1 titanic feet.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -258,11 +268,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-6 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1-6 wounds remaining, subtract 4 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1-6 wounds remaining, subtract 4 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -272,18 +282,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-6 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-6 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }

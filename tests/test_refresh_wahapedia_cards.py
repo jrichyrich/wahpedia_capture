@@ -86,6 +86,16 @@ def changed_record(local_payload, live_payload):
     }
 
 
+def target_edition_payload(payload):
+    updated = json.loads(json.dumps(payload))
+    source = updated["source"]
+    url = source["url"].replace("/wh40k10ed/", "/wh40k11ed/")
+    source["url"] = url
+    source["normalizedUrl"] = url
+    source["canonicalSourceId"] = refresh.canonical_source_id(url)
+    return updated
+
+
 def report_for(records):
     return {
         "reportSchemaVersion": refresh.update_checker.REPORT_SCHEMA_VERSION,
@@ -108,6 +118,233 @@ def report_for(records):
 
 
 class RefreshWahapediaCardsTests(unittest.TestCase):
+    def test_check_edition_command_defaults_to_10th_baseline_and_11th_target(self):
+        with mock.patch(
+            "sys.argv",
+            [
+                "refresh_wahapedia_cards.py",
+                "check-edition",
+                "--report-path",
+                "custom-report.json",
+            ],
+        ):
+            args = refresh.parse_args()
+
+        self.assertEqual(args.command, "check-edition")
+        self.assertEqual(args.baseline_edition, "wh40k10ed")
+        self.assertEqual(args.target_edition, "wh40k11ed")
+        self.assertEqual(args.report_path, "custom-report.json")
+
+    def test_apply_edition_command_uses_isolated_default_root(self):
+        with mock.patch(
+            "sys.argv",
+            [
+                "refresh_wahapedia_cards.py",
+                "apply-edition",
+                "--report-path",
+                "edition-report.json",
+            ],
+        ):
+            args = refresh.parse_args()
+
+        self.assertEqual(args.command, "apply-edition")
+        self.assertEqual(args.report_path, "edition-report.json")
+        self.assertEqual(args.edition_root, "out/editions/wh40k11ed")
+
+    def test_pull_edition_command_defaults_to_all_native_cards(self):
+        with mock.patch(
+            "sys.argv",
+            [
+                "refresh_wahapedia_cards.py",
+                "pull-edition",
+                "--resume",
+            ],
+        ):
+            args = refresh.parse_args()
+
+        self.assertEqual(args.command, "pull-edition")
+        self.assertEqual(args.target_edition, "wh40k11ed")
+        self.assertEqual(args.scope, "all")
+        self.assertEqual(args.output_root, "out/editions/wh40k11ed/native")
+        self.assertTrue(args.resume)
+
+    def test_native_sitemap_records_include_unmanaged_factions_and_skip_landings(self):
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://wahapedia.ru/wh40k11ed/factions/necrons/Imotekh-The-Stormlord</loc></url>
+          <url><loc>https://wahapedia.ru/wh40k11ed/factions/aeldari/Avatar-of-Khaine</loc></url>
+          <url><loc>https://wahapedia.ru/wh40k11ed/factions/aeldari/datasheets.html</loc></url>
+          <url><loc>https://wahapedia.ru/wh40k11ed/factions/aeldari/asuryani</loc></url>
+        </urlset>
+        """
+
+        records = refresh.native_sitemap_records(xml, "wh40k11ed")
+
+        self.assertEqual(
+            [
+                (record["outputSlug"], record["datasheetSlug"])
+                for record in records
+            ],
+            [
+                ("aeldari", "Avatar-of-Khaine"),
+                ("necrons", "Imotekh-The-Stormlord"),
+            ],
+        )
+
+    def test_native_json_resume_reuses_valid_checkpoint(self):
+        payload = target_edition_payload(card_payload(strength="16"))
+        record = {
+            "status": "native-target",
+            "outputSlug": "aeldari",
+            "sourceFactionSlug": "aeldari",
+            "datasheetSlug": "Avatar-of-Khaine",
+            "url": payload["source"]["url"],
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            json_path = refresh.native_json_path(root / "json", record)
+            json_path.parent.mkdir(parents=True)
+            json_path.write_text(json.dumps(payload), encoding="utf-8")
+            state = {
+                "completed": {
+                    record["url"]: {
+                        "sharedCoreHash": refresh.export_manifest_record(payload)[
+                            "sharedCoreHash"
+                        ]
+                    }
+                },
+                "failures": {},
+            }
+            with mock.patch.object(
+                refresh.edition_checker,
+                "fetch_target_datasheet",
+            ) as fetcher:
+                refresh.fetch_and_stage_native_payloads(
+                    [record],
+                    root / "json",
+                    root / "pull-state.json",
+                    state,
+                    fetch_backend="requests",
+                    workers=2,
+                    resume=True,
+                )
+
+        fetcher.assert_not_called()
+
+    def test_native_image_resume_skips_valid_png(self):
+        record = {
+            "outputSlug": "aeldari",
+            "datasheetSlug": "Avatar-of-Khaine",
+            "url": (
+                "http://wahapedia.ru/wh40k11ed/factions/"
+                "aeldari/Avatar-of-Khaine"
+            ),
+        }
+        driver_factory = mock.Mock()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            destination = (
+                root / "cards" / "aeldari" / "Avatar-of-Khaine.png"
+            )
+            destination.parent.mkdir(parents=True)
+            refresh.Image.new("RGB", (200, 200), "white").save(destination)
+            with mock.patch.object(
+                refresh,
+                "browser_capture_tools",
+                return_value=(driver_factory, mock.Mock()),
+            ):
+                refresh.capture_and_stage_pngs(
+                    [record],
+                    root / "cards",
+                    root / "raw",
+                    backend="browser",
+                    delay=0,
+                    timeout=1,
+                    attempts=1,
+                    skip_valid_existing=True,
+                )
+
+        driver_factory.assert_not_called()
+
+    def test_select_edition_records_expands_catalogs_and_keeps_candidate_separate(self):
+        report = {
+            "records": [
+                {
+                    "status": "target-changed",
+                    "identityKey": "wahapedia:space-marines:Shared-Unit",
+                    "sourceFactionSlug": "space-marines",
+                    "datasheetSlug": "Shared-Unit",
+                    "targetUrl": (
+                        "http://wahapedia.ru/wh40k11ed/factions/"
+                        "space-marines/Shared-Unit"
+                    ),
+                    "applicableOutputSlugs": ["space-marines", "ultramarines"],
+                },
+                {
+                    "status": "subset-candidate",
+                    "identityKey": "wahapedia:space-marines:Crusader-Squad",
+                    "sourceFactionSlug": "space-marines",
+                    "datasheetSlug": "Crusader-Squad",
+                    "targetUrl": (
+                        "http://wahapedia.ru/wh40k11ed/factions/"
+                        "space-marines/Crusader-Squad"
+                    ),
+                },
+            ]
+        }
+
+        direct, candidates = refresh.selected_edition_records(
+            report,
+            {("ultramarines", "Shared-Unit")},
+        )
+
+        self.assertEqual(
+            [(record["outputSlug"], record["datasheetSlug"]) for record in direct],
+            [("space-marines", "Shared-Unit")],
+        )
+        self.assertEqual(candidates[0]["outputSlug"], "candidates/space-marines")
+
+    def test_stage_edition_payload_revalidates_comparison_hash(self):
+        live = target_edition_payload(card_payload(strength="16"))
+        manifest_record = refresh.export_manifest_record(live)
+        record = {
+            "status": "target-changed",
+            "identityKey": "wahapedia:aeldari:Avatar-of-Khaine",
+            "sourceFactionSlug": "aeldari",
+            "outputSlug": "aeldari",
+            "datasheetSlug": "Avatar-of-Khaine",
+            "url": live["source"]["url"],
+            "targetCanonicalSourceId": manifest_record["canonicalSourceId"],
+            "targetSharedCoreHash": manifest_record["sharedCoreHash"],
+            "targetEditionComparisonHash": (
+                refresh.edition_checker.edition_comparison_hash(live)
+            ),
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir, mock.patch.object(
+            refresh,
+            "parse_datasheet",
+            return_value=live,
+        ):
+            root = Path(tmpdir)
+            refresh.fetch_and_stage_edition_payloads(
+                [record],
+                root / "json",
+                root / "candidates",
+                "requests",
+            )
+            staged = json.loads(
+                root.joinpath(
+                    "json",
+                    "aeldari",
+                    "Avatar-of-Khaine.json",
+                ).read_text(encoding="utf-8")
+            )
+
+        self.assertIn("/wh40k11ed/", staged["source"]["url"])
+        self.assertEqual(staged["source"]["output_slug"], "aeldari")
+
     def test_select_records_applies_report_with_exclusions(self):
         local = card_payload()
         live = card_payload(strength="16")
@@ -140,6 +377,15 @@ class RefreshWahapediaCardsTests(unittest.TestCase):
         report["contentCompared"] = True
         report["totals"]["fetchFailures"] = 1
         with self.assertRaisesRegex(refresh.RefreshError, "fetch failures"):
+            refresh.validate_report_compatibility(report)
+
+    def test_apply_rejects_cross_edition_discovery_report(self):
+        report = {
+            "reportKind": "wahapedia-edition-discovery",
+            "reportSchemaVersion": refresh.update_checker.REPORT_SCHEMA_VERSION,
+        }
+
+        with self.assertRaisesRegex(refresh.RefreshError, "audit-only"):
             refresh.validate_report_compatibility(report)
 
     def test_stale_local_hash_is_rejected(self):
@@ -225,6 +471,48 @@ class RefreshWahapediaCardsTests(unittest.TestCase):
             {Path(item["href"]).name for item in items},
             {"Old-Unit", "New-Unit"},
         )
+
+    def test_browser_capture_fetches_shared_card_once_and_stages_duplicates(self):
+        first = changed_record(card_payload(), card_payload(strength="16"))
+        second = {
+            **first,
+            "outputSlug": "craftworld-subset",
+        }
+        driver = mock.Mock()
+        wait = object()
+
+        def capture(_driver, _wait, _url, _slug, _filters, destination):
+            refresh.Image.new("RGB", (200, 200), "white").save(destination)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            with mock.patch.object(
+                refresh,
+                "browser_capture_tools",
+                return_value=(mock.Mock(return_value=(driver, wait)), capture),
+            ) as capture_tools:
+                refresh.capture_and_stage_pngs(
+                    [first, second],
+                    root / "cards",
+                    root / "raw",
+                    backend="browser",
+                    delay=0,
+                    timeout=1,
+                    attempts=1,
+                )
+
+            first_png = root / "cards" / "aeldari" / "Avatar-of-Khaine.png"
+            second_png = (
+                root
+                / "cards"
+                / "craftworld-subset"
+                / "Avatar-of-Khaine.png"
+            )
+            self.assertTrue(first_png.exists())
+            self.assertTrue(second_png.exists())
+
+        capture_tools.assert_called_once()
+        driver.quit.assert_called_once()
 
     def test_capture_failure_leaves_local_assets_unchanged_and_diagnostics(self):
         local = card_payload()

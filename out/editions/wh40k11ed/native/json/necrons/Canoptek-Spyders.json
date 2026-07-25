@@ -1,0 +1,211 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Spyders",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Spyders",
+    "canonicalSourceId": "wahapedia:ad3d4271e654d510be8c195a57ec7368d3d5d5b3",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Canoptek-Spyders",
+    "fetchedAt": "2026-07-25T01:20:10+00:00",
+    "contentHash": "475a2dad90080189537036dee74fcc9c6471c07f3462cd6268cbda2a84ae3154",
+    "output_slug": "necrons"
+  },
+  "name": "Canoptek Spyders",
+  "base_size": "\u230060mm flying base",
+  "characteristics": {
+    "M": "5\"",
+    "T": "7",
+    "Sv": "3+",
+    "W": "6",
+    "Ld": "8+",
+    "OC": "2"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Particle beamer",
+        "abilities": [
+          "blast",
+          "devastating wounds"
+        ],
+        "range": "18\"",
+        "a": "D6",
+        "bs": "3+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Automaton claws",
+        "abilities": [],
+        "range": "Melee",
+        "a": "5",
+        "ws": "4+",
+        "s": "8",
+        "ap": "-2",
+        "d": "2"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your Command phase , select one friendly CANOPTEK SCARAB SWARM unit within 6\" of this unit. One destroyed model is returned to that CANOPTEK SCARAB SWARM unit for each SPYDER model in this unit.",
+        "name": "Canoptek Swarm"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1-2 Canoptek Spyders"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "automaton claws.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "75"
+        },
+        {
+          "label": "2 models",
+          "points": "150"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "FLY",
+    "CANOPTEK",
+    "SPYDERS"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each be equipped with 2 particle beamers.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "Any number of models can each be equipped with 1 fabricator claw array.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "Any number of models can each be equipped with 1 gloom prism.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your Command phase , select one friendly CANOPTEK SCARAB SWARM unit within 6\" of this unit. One destroyed model is returned to that CANOPTEK SCARAB SWARM unit for each SPYDER model in this unit.",
+          "name": "Canoptek Swarm"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "While a friendly NECRONS VEHICLE unit is within 6\" of the bearer, that unit has the Feel No Pain 6+ ability.",
+          "label": "Fabricator Claw Array (Aura)"
+        },
+        {
+          "type": "statement",
+          "text": "While a friendly NECRONS unit is within 6\" of the bearer, models in that unit have the Feel No Pain 5+ ability against mortal wounds and Psychic Attacks .",
+          "label": "Gloom Prism (Aura)"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1-2 Canoptek Spyders"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "automaton claws.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "75"
+            },
+            {
+              "label": "2 models",
+              "points": "150"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

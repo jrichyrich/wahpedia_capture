@@ -1,0 +1,284 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Pink-Horrors",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Pink-Horrors",
+    "canonicalSourceId": "wahapedia:8c423dfda8aba417fc91b7e65f9f4afd99cb7b15",
+    "faction_slug": "chaos-daemons",
+    "datasheet_slug": "Pink-Horrors",
+    "fetchedAt": "2026-07-25T01:19:19+00:00",
+    "contentHash": "f19925904864dc0b9aecfbb51f6603ce0839cbd05ac6981bddb9ff1d7d7ce74c",
+    "output_slug": "chaos-daemons"
+  },
+  "name": "Pink Horrors",
+  "base_size": "",
+  "characteristics": {
+    "M": "6\"",
+    "T": "3",
+    "Sv": "7+",
+    "W": "1",
+    "Ld": "7+",
+    "OC": "2",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Coruscating Pink Flames",
+        "abilities": [
+          "pistol",
+          "psychic"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "3+",
+        "s": "4",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Coruscating Blue Flames",
+        "abilities": [
+          "pistol",
+          "psychic"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "4+",
+        "s": "3",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Coruscating Yellow Flames",
+        "abilities": [
+          "pistol",
+          "psychic"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "5+",
+        "s": "2",
+        "ap": "-1",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Pink claws",
+        "abilities": [],
+        "range": "Melee",
+        "a": "1",
+        "ws": "4+",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Blue claws",
+        "abilities": [],
+        "range": "Melee",
+        "a": "1",
+        "ws": "5+",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Yellow claws",
+        "abilities": [],
+        "range": "Melee",
+        "a": "2",
+        "ws": "5+",
+        "s": "2",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deep Strike"
+    ],
+    "faction": [
+      "The Shadow of Chaos"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR , add two BLUE HORROR models to this unit, and if it was a BLUE HORROR , add one BRIMSTONE HORROR model to this unit.",
+        "name": "Split"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "10 Pink Horrors"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "Coruscating Pink Flames; pink claws.",
+      "label": "Every Pink Horror is equipped with"
+    },
+    {
+      "type": "statement",
+      "text": "Coruscating Blue Flames; blue claws.",
+      "label": "Every Blue Horror added to this unit using the Split ability is equipped with"
+    },
+    {
+      "type": "statement",
+      "text": "Coruscating Yellow Flames; yellow claws.",
+      "label": "Every Brimstone Horror added to this unit using the Split ability is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "10 models",
+          "points": "140"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "KEYWORDS \u2013 ALL MODELS: INFANTRY",
+    "BATTLELINE",
+    "CHAOS",
+    "DAEMON",
+    "TZEENTCH",
+    "HORRORS PINK HORRORS: PINK BLUE HORRORS: BLUE BRIMSTONE HORRORS: BRIMSTONE : SHADOW LEGION"
+  ],
+  "faction_keywords": [
+    "LEGIONES DAEMONICA"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "1 Pink Horror that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "1 Pink Horror that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deep Strike"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "The Shadow of Chaos"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time a PINK HORROR or BLUE HORROR model in this unit is destroyed, after the attacking unit has finished making its attacks, if this unit is not destroyed, roll one D6 for that model. On a 4+, if it was a PINK HORROR , add two BLUE HORROR models to this unit, and if it was a BLUE HORROR , add one BRIMSTONE HORROR model to this unit.",
+          "name": "Split"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "Models in the bearer\u2019s unit have a Leadership characteristic of 6+.",
+          "label": "Daemonic Icon"
+        },
+        {
+          "type": "statement",
+          "text": "Add 1 to",
+          "label": "Instrument of Chaos"
+        },
+        {
+          "type": "statement",
+          "text": "made for the bearer\u2019s unit.",
+          "label": "Charge rolls"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "10 Pink Horrors"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "Coruscating Pink Flames; pink claws.",
+          "label": "Every Pink Horror is equipped with"
+        },
+        {
+          "type": "statement",
+          "text": "Coruscating Blue Flames; blue claws.",
+          "label": "Every Blue Horror added to this unit using the Split ability is equipped with"
+        },
+        {
+          "type": "statement",
+          "text": "Coruscating Yellow Flames; yellow claws.",
+          "label": "Every Brimstone Horror added to this unit using the Split ability is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "10 models",
+              "points": "140"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HORRORS ARE PINK. HORRORS ARE BLUE. WHEREONCE THERE WAS ONE, NOW THERE ARE TWO.",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "While this unit contains one or more PINK HORROR models, the Sullen Malevolence and Exploding Horrors abilities from the BLUE HORRORS datasheet do not apply to this unit.",
+          "label": "Designer\u2019s Note"
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION",
+      "HORRORS ARE PINK. HORRORS ARE BLUE. WHEREONCE THERE WAS ONE, NOW THERE ARE TWO."
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION",
+      "HORRORS ARE PINK. HORRORS ARE BLUE. WHEREONCE THERE WAS ONE, NOW THERE ARE TWO."
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

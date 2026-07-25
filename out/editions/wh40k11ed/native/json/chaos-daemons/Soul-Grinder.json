@@ -1,0 +1,310 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Soul-Grinder",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Soul-Grinder",
+    "canonicalSourceId": "wahapedia:aa07849c7bc56baa69e01fe038ad5f800ec68b4a",
+    "faction_slug": "chaos-daemons",
+    "datasheet_slug": "Soul-Grinder",
+    "fetchedAt": "2026-07-25T01:19:29+00:00",
+    "contentHash": "13a66e338553e4e5172108f7711902c793aee11b918ff8d4143581d494b174ef",
+    "output_slug": "chaos-daemons"
+  },
+  "name": "Soul Grinder",
+  "base_size": "\u2300160mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "11",
+    "Sv": "3+",
+    "W": "14",
+    "Ld": "7+",
+    "OC": "5",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Harvester cannon",
+        "abilities": [],
+        "range": "36\"",
+        "a": "3",
+        "bs": "3+",
+        "s": "10",
+        "ap": "-1",
+        "d": "3"
+      },
+      {
+        "name": "Torrent of burning blood",
+        "abilities": [
+          "ignores cover",
+          "torrent"
+        ],
+        "range": "12\"",
+        "a": "2D6",
+        "bs": "N/A",
+        "s": "5",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Phlegm bombardment",
+        "abilities": [
+          "blast",
+          "indirect fire",
+          "lethal hits"
+        ],
+        "range": "36\"",
+        "a": "D6+1",
+        "bs": "3+",
+        "s": "7",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Scream of despair",
+        "abilities": [
+          "devastating wounds",
+          "sustained hits 1"
+        ],
+        "range": "24\"",
+        "a": "6",
+        "bs": "3+",
+        "s": "9",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Warp gaze",
+        "abilities": [
+          "blast"
+        ],
+        "range": "48\"",
+        "a": "D3",
+        "bs": "3+",
+        "s": "12",
+        "ap": "-2",
+        "d": "D6+2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Iron claw",
+        "abilities": [],
+        "range": "Melee",
+        "a": "5",
+        "ws": "3+",
+        "s": "16",
+        "ap": "-3",
+        "d": "D6+2"
+      },
+      {
+        "name": "Warpclaw",
+        "abilities": [
+          "extra attacks"
+        ],
+        "range": "Melee",
+        "a": "6",
+        "ws": "3+",
+        "s": "8",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Warpsword",
+        "abilities": [
+          "extra attacks"
+        ],
+        "range": "Melee",
+        "a": "3",
+        "ws": "3+",
+        "s": "8",
+        "ap": "-2",
+        "d": "D6"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D3 , Deep Strike"
+    ],
+    "faction": [
+      "The Shadow of Chaos"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time this model makes a",
+        "name": "Scuttling Walker"
+      },
+      {
+        "type": "rule",
+        "text": "or",
+        "name": "Normal"
+      },
+      {
+        "type": "rule",
+        "text": "move, it can move over friendly MONSTER and VEHICLE models and terrain features that are 4\" or less in height as if they were not there.",
+        "name": "Advance"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Soul Grinder"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "harvester cannon; iron claw; warpsword.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "180"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "WALKER",
+    "CHAOS",
+    "DAEMON",
+    "SOUL GRINDER",
+    "SHADOW LEGION"
+  ],
+  "faction_keywords": [
+    "LEGIONES DAEMONICA"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s warpsword can be replaced with 1 warpclaw.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "DAEMONIC ALLEGIANCE",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "torrent of burning blood TZEENTCH \u2013",
+          "label": "This model is additionally equipped with"
+        },
+        {
+          "type": "statement",
+          "text": "warp gaze NURGLE \u2013",
+          "label": "This model is additionally equipped with"
+        },
+        {
+          "type": "statement",
+          "text": "phlegm bombardment SLAANESH \u2013",
+          "label": "This model is additionally equipped with"
+        },
+        {
+          "type": "statement",
+          "text": "scream of despair",
+          "label": "This model is additionally equipped with"
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D3 , Deep Strike"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "The Shadow of Chaos"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time this model makes a",
+          "name": "Scuttling Walker"
+        },
+        {
+          "type": "rule",
+          "text": "or",
+          "name": "Normal"
+        },
+        {
+          "type": "rule",
+          "text": "move, it can move over friendly MONSTER and VEHICLE models and terrain features that are 4\" or less in height as if they were not there.",
+          "name": "Advance"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Soul Grinder"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "harvester cannon; iron claw; warpsword.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "180"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DAMAGED: 1-5 WOUNDS REMAINING",
+      "entries": [
+        {
+          "type": "text",
+          "text": "While this model has 1-5 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll ."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "DAEMONIC ALLEGIANCE",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-5 WOUNDS REMAINING"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "DAEMONIC ALLEGIANCE",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-5 WOUNDS REMAINING"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Hybrid-Metamorphs",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Hybrid-Metamorphs",
+    "canonicalSourceId": "wahapedia:aef27a5cb2a406e513f9d56f556b23e3c4bb408a",
+    "faction_slug": "genestealer-cults",
+    "datasheet_slug": "Hybrid-Metamorphs",
+    "fetchedAt": "2026-07-25T01:19:47+00:00",
+    "contentHash": "485d667885a5ca321306e98b4b7edc38bfb74f7995981d477c018e3a529c63b9",
+    "output_slug": "genestealer-cults"
+  },
+  "name": "Hybrid Metamorphs",
+  "base_size": "\u230032mm",
+  "characteristics": {
+    "M": "6\"",
+    "T": "4",
+    "Sv": "5+",
+    "W": "1",
+    "Ld": "7+",
+    "OC": "1"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Autopistol",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "4+",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Hand flamer",
+        "abilities": [
+          "ignores cover",
+          "pistol",
+          "torrent"
+        ],
+        "range": "12\"",
+        "a": "D6",
+        "bs": "N/A",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Leader\u2019s bio-weapons",
+        "abilities": [],
+        "range": "Melee",
+        "a": "5",
+        "ws": "3+",
+        "s": "5",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Metamorph mutations \u2013 strike",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "3+",
+        "s": "5",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Metamorph mutations \u2013 sweep",
+        "abilities": [],
+        "range": "Melee",
+        "a": "5",
+        "ws": "3+",
+        "s": "4",
+        "ap": "-1",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deep Strike , Feel No Pain 5+ , SCOUTS 6\""
+    ],
+    "faction": [
+      "Cult Ambush"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your opponent\u2019s Shooting phase , when an enemy unit has shot , if a model in this unit was",
+        "name": "Brood Surge"
+      },
+      {
+        "type": "rule",
+        "text": "as a result of those attacks, this unit can make a",
+        "name": "destroyed"
+      },
+      {
+        "type": "rule",
+        "text": "of up to D6\".",
+        "name": "surge move"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Metamorph Leader"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "4-9 Hybrid Metamorphs"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "autopistol; Leader\u2019s bio-weapons.",
+      "label": "The Metamorph Leader is equipped with"
+    },
+    {
+      "type": "statement",
+      "text": "autopistol; Metamorph mutations.",
+      "label": "Every Hybrid Metamorph is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "5 models",
+          "points": "70"
+        },
+        {
+          "label": "10 models",
+          "points": "140"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "GRENADES",
+    "GREAT DEVOURER",
+    "HYBRID METAMORPHS"
+  ],
+  "faction_keywords": [
+    "GENESTEALER CULTS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their autopistol replaced with 1 hand flamer.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "One Hybrid Metamorph\u2019s autopistol can be replaced with 1 cult icon.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deep Strike , Feel No Pain 5+ , SCOUTS 6\""
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Cult Ambush"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your opponent\u2019s Shooting phase , when an enemy unit has shot , if a model in this unit was",
+          "name": "Brood Surge"
+        },
+        {
+          "type": "rule",
+          "text": "as a result of those attacks, this unit can make a",
+          "name": "destroyed"
+        },
+        {
+          "type": "rule",
+          "text": "of up to D6\".",
+          "name": "surge move"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "In your Command phase , you can return up to D3 destroyed models to the bearer\u2019s unit. If the bearer\u2019s unit is within range of an objective marker you control, you can return up to 3 destroyed models to that unit instead. This ability cannot be used to return destroyed CHARACTER models in Attached units and any [ONE SHOT] weapons equipped by returned models that were shot before they were destroyed are still considered to have been shot.",
+          "label": "Cult Icon"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Metamorph Leader"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "4-9 Hybrid Metamorphs"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "autopistol; Leader\u2019s bio-weapons.",
+          "label": "The Metamorph Leader is equipped with"
+        },
+        {
+          "type": "statement",
+          "text": "autopistol; Metamorph mutations.",
+          "label": "Every Hybrid Metamorph is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "5 models",
+              "points": "70"
+            },
+            {
+              "label": "10 models",
+              "points": "140"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

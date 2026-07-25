@@ -1,0 +1,214 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Wraiths",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Wraiths",
+    "canonicalSourceId": "wahapedia:b3e8efb7bd28349ddd22cb31599ae96a5bf8a677",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Canoptek-Wraiths",
+    "fetchedAt": "2026-07-25T01:20:09+00:00",
+    "contentHash": "caf8be9329c86f609bb53729c749da29502d43d1e98fd099a1edd1a039a0e62c",
+    "output_slug": "necrons"
+  },
+  "name": "Canoptek Wraiths",
+  "base_size": "\u230050mm",
+  "characteristics": {
+    "M": "10\"",
+    "T": "6",
+    "Sv": "3+",
+    "W": "4",
+    "Ld": "8+",
+    "OC": "2",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Particle caster",
+        "abilities": [
+          "devastating wounds",
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "3",
+        "bs": "4+",
+        "s": "5",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Transdimensional beamer",
+        "abilities": [],
+        "range": "12\"",
+        "a": "1",
+        "bs": "4+",
+        "s": "4",
+        "ap": "-2",
+        "d": "3"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Vicious claws",
+        "abilities": [],
+        "range": "Melee",
+        "a": "4",
+        "ws": "4+",
+        "s": "6",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Whip coils",
+        "abilities": [],
+        "range": "Melee",
+        "a": "8",
+        "ws": "4+",
+        "s": "5",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time this unit ends a",
+        "name": "Wraith Form"
+      },
+      {
+        "type": "rule",
+        "text": ", you can select one enemy unit it moved over during that move and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound .",
+        "name": "Normal move"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "3-6 Canoptek Wraiths"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "vicious claws.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "3 models",
+          "points": "110"
+        },
+        {
+          "label": "6 models",
+          "points": "220"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "BEASTS",
+    "FLY",
+    "CANOPTEK",
+    "WRAITHS"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each be equipped with one of the following:",
+          "items": [
+            "1 particle caster",
+            "1 transdimensional beamer"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their vicious claws replaced with whip coils.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time this unit ends a",
+          "name": "Wraith Form"
+        },
+        {
+          "type": "rule",
+          "text": ", you can select one enemy unit it moved over during that move and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound .",
+          "name": "Normal move"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "3-6 Canoptek Wraiths"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "vicious claws.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "3 models",
+              "points": "110"
+            },
+            {
+              "label": "6 models",
+              "points": "220"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

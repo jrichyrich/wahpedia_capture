@@ -251,18 +251,29 @@ def source_faction_slugs(items: list[dict[str, str]]) -> set[str]:
     return slugs
 
 
+def parent_manifest_for_subset(
+    local_items: list[dict[str, str]],
+    live_manifests: dict[str, list[dict[str, str]]],
+) -> tuple[str, list[dict[str, str]]] | None:
+    source_slugs = source_faction_slugs(local_items)
+    if len(source_slugs) != 1:
+        return None
+    parent_slug = next(iter(source_slugs))
+    parent_items = live_manifests.get(parent_slug)
+    if parent_items is None:
+        return None
+    return parent_slug, parent_items
+
+
 def subset_candidate_additions(
     output_slug: str,
     local_items: list[dict[str, str]],
     live_manifests: dict[str, list[dict[str, str]]],
 ) -> list[dict[str, str]]:
-    source_slugs = source_faction_slugs(local_items)
-    if len(source_slugs) != 1:
+    parent_manifest = parent_manifest_for_subset(local_items, live_manifests)
+    if parent_manifest is None:
         return []
-    parent_slug = next(iter(source_slugs))
-    parent_items = live_manifests.get(parent_slug)
-    if parent_items is None:
-        return []
+    parent_slug, parent_items = parent_manifest
     candidate_urls = normalized_urls(parent_items) - normalized_urls(local_items)
     return [
         {
@@ -464,17 +475,35 @@ def build_report(
         live_items = live_manifests.get(output_slug)
         candidate_additions: list[dict[str, str]] = []
         if live_items is None or output_slug in FILTERED_OUTPUT_SLUGS:
-            manifest_source = "filtered-subset-local-baseline"
-            live_items = local_items
-            candidate_additions = subset_candidate_additions(
-                output_slug,
-                local_items,
-                live_manifests,
-            )
+            parent_manifest = parent_manifest_for_subset(local_items, live_manifests)
+            if parent_manifest is None:
+                manifest_source = "filtered-subset-local-baseline"
+                comparison = compare_manifest_urls(
+                    output_slug,
+                    local_items,
+                    local_items,
+                )
+            else:
+                parent_slug, parent_items = parent_manifest
+                manifest_source = "filtered-subset-parent-sitemap"
+                comparison = compare_manifest_urls(
+                    output_slug,
+                    local_items,
+                    parent_items,
+                )
+                candidate_additions = [
+                    {
+                        **record,
+                        "status": "subset-candidate",
+                        "parentOutputSlug": parent_slug,
+                        "action": "regenerate-filtered-manifest",
+                    }
+                    for record in comparison["added"]
+                ]
+                comparison["added"] = []
         else:
             manifest_source = "sitemap"
-
-        comparison = compare_manifest_urls(output_slug, local_items, live_items)
+            comparison = compare_manifest_urls(output_slug, local_items, live_items)
         faction_contexts.append(
             {
                 "outputSlug": output_slug,
@@ -551,7 +580,11 @@ def build_report(
                 "membershipDiscovery": (
                     "canonical-sitemap"
                     if manifest_source == "sitemap"
-                    else "content-only-filtered-subset"
+                    else (
+                        "parent-sitemap-removals-with-filtered-additions"
+                        if manifest_source == "filtered-subset-parent-sitemap"
+                        else "content-only-filtered-subset"
+                    )
                 ),
                 "counts": counts,
                 "added": added,

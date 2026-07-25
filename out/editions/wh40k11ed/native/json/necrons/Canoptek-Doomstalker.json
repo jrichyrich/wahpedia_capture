@@ -1,0 +1,200 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Doomstalker",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Doomstalker",
+    "canonicalSourceId": "wahapedia:bc91ad18be394b0acc96ef813d931178594a1431",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Canoptek-Doomstalker",
+    "fetchedAt": "2026-07-25T01:20:02+00:00",
+    "contentHash": "ef49ddd423e806ce19814d421d37677f13e8d98a6243cbc73bb65bc7cd4cdb6d",
+    "output_slug": "necrons"
+  },
+  "name": "Canoptek Doomstalker",
+  "base_size": "\u230090mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "8",
+    "Sv": "3+",
+    "W": "12",
+    "Ld": "8+",
+    "OC": "4",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Doomsday blaster",
+        "abilities": [
+          "blast",
+          "heavy"
+        ],
+        "range": "48\"",
+        "a": "D6+1",
+        "bs": "4+",
+        "s": "14",
+        "ap": "-3",
+        "d": "3"
+      },
+      {
+        "name": "Twin gauss flayer",
+        "abilities": [
+          "lethal hits",
+          "rapid fire 1",
+          "twin-linked"
+        ],
+        "range": "24\"",
+        "a": "1",
+        "bs": "4+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Doomstalker limbs",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D3"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time you target this unit with the Fire Overwatch Stratagem, while resolving that Stratagem, hits are scored on unmodified",
+        "name": "Sentinel Construct"
+      },
+      {
+        "type": "rule",
+        "text": "of 5+.",
+        "name": "Hit rolls"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Canoptek Doomstalker"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "doomsday blaster; twin gauss flayer; Doomstalker limbs.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "140"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "WALKER",
+    "CANOPTEK",
+    "DOOMSTALKER"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D3"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time you target this unit with the Fire Overwatch Stratagem, while resolving that Stratagem, hits are scored on unmodified",
+          "name": "Sentinel Construct"
+        },
+        {
+          "type": "rule",
+          "text": "of 5+.",
+          "name": "Hit rolls"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Canoptek Doomstalker"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "doomsday blaster; twin gauss flayer; Doomstalker limbs.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "140"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DAMAGED: 1-4 WOUNDS REMAINING",
+      "entries": [
+        {
+          "type": "text",
+          "text": "While this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll ."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-4 WOUNDS REMAINING"
+    ],
+    "exportedSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-4 WOUNDS REMAINING"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

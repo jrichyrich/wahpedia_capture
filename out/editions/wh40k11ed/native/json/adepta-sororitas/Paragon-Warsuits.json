@@ -1,0 +1,265 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Paragon-Warsuits",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Paragon-Warsuits",
+    "canonicalSourceId": "wahapedia:893c08aa80acac90225a899e1917340c4b74d699",
+    "faction_slug": "adepta-sororitas",
+    "datasheet_slug": "Paragon-Warsuits",
+    "fetchedAt": "2026-07-25T01:18:12+00:00",
+    "contentHash": "fd83a7cbd77192b55ac9adae6ccd92b3a04c8218fd9585b72cfd92802bed2809",
+    "output_slug": "adepta-sororitas"
+  },
+  "name": "Paragon Warsuits",
+  "base_size": "\u230050mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "7",
+    "Sv": "2+",
+    "W": "4",
+    "Ld": "7+",
+    "OC": "2",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Bolt pistol",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Heavy bolter",
+        "abilities": [
+          "sustained hits 1"
+        ],
+        "range": "36\"",
+        "a": "3",
+        "bs": "3+",
+        "s": "5",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Ministorum heavy flamer",
+        "abilities": [
+          "ignores cover",
+          "torrent"
+        ],
+        "range": "12\"",
+        "a": "D6",
+        "bs": "N/A",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Multi-melta",
+        "abilities": [
+          "melta 2"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "3+",
+        "s": "9",
+        "ap": "-4",
+        "d": "D6"
+      },
+      {
+        "name": "Paragon grenade launchers",
+        "abilities": [
+          "twin-linked"
+        ],
+        "range": "24\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "9",
+        "ap": "-2",
+        "d": "D3"
+      },
+      {
+        "name": "Paragon storm bolters",
+        "abilities": [
+          "rapid fire 2",
+          "twin-linked"
+        ],
+        "range": "24\"",
+        "a": "2",
+        "bs": "3+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Paragon war blade",
+        "abilities": [],
+        "range": "Melee",
+        "a": "4",
+        "ws": "3+",
+        "s": "8",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Paragon war mace",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "3+",
+        "s": "12",
+        "ap": "-1",
+        "d": "3"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [],
+    "faction": [
+      "Acts of Faith"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time a model in this unit makes an attack that targets a MONSTER or VEHICLE unit, add 1 to the Hit roll and add 1 to the Wound roll .",
+        "name": "Righteous Paragons"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Paragon Superior"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "2 Paragons"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "bolt pistol; heavy bolter; Paragon storm bolters; Paragon war blade.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "3 models",
+          "points": "210"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "WALKER",
+    "GRENADES",
+    "IMPERIUM",
+    "PARAGON WARSUITS"
+  ],
+  "faction_keywords": [
+    "ADEPTA SORORITAS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their Paragon storm bolters replaced with 1 Paragon grenade launchers.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their Paragon war blade replaced with 1 Paragon war mace.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their heavy bolter replaced with one of the following:",
+          "items": [
+            "1 Ministorum heavy flamer",
+            "1 multi-melta"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Acts of Faith"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time a model in this unit makes an attack that targets a MONSTER or VEHICLE unit, add 1 to the Hit roll and add 1 to the Wound roll .",
+          "name": "Righteous Paragons"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Paragon Superior"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "2 Paragons"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "bolt pistol; heavy bolter; Paragon storm bolters; Paragon war blade.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "3 models",
+              "points": "210"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

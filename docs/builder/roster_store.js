@@ -7,7 +7,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
     "use strict";
 
-    const ROSTER_SCHEMA_VERSION = 7;
+    const ROSTER_SCHEMA_VERSION = 8;
     const STORAGE_NAMESPACE = "wahpediaCapture.builder.v1";
     const INDEX_KEY = `${STORAGE_NAMESPACE}.savedRosters`;
     const ACTIVE_KEY = `${STORAGE_NAMESPACE}.activeRosterId`;
@@ -77,9 +77,13 @@
             ? source.builderSchemaVersion
             : (Number.isInteger(source.builder_schema_version) ? source.builder_schema_version : null);
         const builderGeneratedAt = source.builderGeneratedAt || source.builder_generated_at;
+        const datasetId = source.datasetId || source.dataset_id;
+        const catalogFingerprint = source.catalogFingerprint || source.catalog_fingerprint;
         return {
             builderSchemaVersion,
             builderGeneratedAt: builderGeneratedAt ? String(builderGeneratedAt) : null,
+            datasetId: datasetId ? String(datasetId) : null,
+            catalogFingerprint: catalogFingerprint ? String(catalogFingerprint) : null,
         };
     }
 
@@ -211,6 +215,8 @@
             name: normalizeName(payload.name, factionSlug),
             builderSchemaVersion: builderMetadata.builderSchemaVersion,
             builderGeneratedAt: builderMetadata.builderGeneratedAt,
+            datasetId: builderMetadata.datasetId,
+            catalogFingerprint: builderMetadata.catalogFingerprint,
             army: normalizeArmyState(payload.army),
             entries,
         };
@@ -227,6 +233,8 @@
             name: options && options.name ? options.name : normalizeName("", factionSlug),
             builderSchemaVersion: options && Number.isInteger(options.builderSchemaVersion) ? options.builderSchemaVersion : null,
             builderGeneratedAt: options && options.builderGeneratedAt ? String(options.builderGeneratedAt) : null,
+            datasetId: options && options.datasetId ? String(options.datasetId) : null,
+            catalogFingerprint: options && options.catalogFingerprint ? String(options.catalogFingerprint) : null,
             army: normalizeArmyState(options && options.army),
             entries: [],
         });
@@ -275,6 +283,8 @@
             name: options.name,
             builderSchemaVersion: Number.isInteger(options.builderSchemaVersion) ? options.builderSchemaVersion : null,
             builderGeneratedAt: options.builderGeneratedAt ? String(options.builderGeneratedAt) : null,
+            datasetId: options.datasetId ? String(options.datasetId) : null,
+            catalogFingerprint: options.catalogFingerprint ? String(options.catalogFingerprint) : null,
             army: normalizeArmyState(options.army),
             entries: (options.entries || []).map(serializeRuntimeEntry),
         });
@@ -1067,6 +1077,8 @@
             savedAt: savedRoster.savedAt,
             builderSchemaVersion: savedRoster.builderSchemaVersion,
             builderGeneratedAt: savedRoster.builderGeneratedAt,
+            datasetId: savedRoster.datasetId,
+            catalogFingerprint: savedRoster.catalogFingerprint,
         });
         index.sort(compareSavedAtDescending);
         writeJson(adapter, INDEX_KEY, index);
@@ -1576,14 +1588,29 @@
             && catalog.generatedAt
             && String(roster.builderGeneratedAt) === String(catalog.generatedAt)
         );
-        const missingMetadata = roster.builderSchemaVersion === null || roster.builderGeneratedAt === null;
+        const fingerprintMatches = Boolean(
+            catalog
+            && roster.catalogFingerprint
+            && catalog.catalogFingerprint
+            && String(roster.catalogFingerprint) === String(catalog.catalogFingerprint)
+        );
+        const catalogDatasetId = catalog && catalog.dataset ? catalog.dataset.datasetId : null;
+        const datasetMatches = !roster.datasetId || !catalogDatasetId
+            || String(roster.datasetId) === String(catalogDatasetId);
+        const contentMatches = roster.catalogFingerprint && catalog && catalog.catalogFingerprint
+            ? fingerprintMatches
+            : generatedAtMatches;
+        const missingMetadata = roster.builderSchemaVersion === null
+            || (!roster.catalogFingerprint && roster.builderGeneratedAt === null);
         const incompatibleEntries = (Array.isArray(entries) ? entries : []).filter((entry) => entry && entry.support.supportLevel === "incompatible");
         return {
             compatibleFaction,
             schemaMatches,
             generatedAtMatches,
+            fingerprintMatches,
+            datasetMatches,
             missingMetadata,
-            needsReview: missingMetadata || !schemaMatches || !generatedAtMatches || incompatibleEntries.length > 0 || !compatibleFaction,
+            needsReview: missingMetadata || !schemaMatches || !contentMatches || !datasetMatches || incompatibleEntries.length > 0 || !compatibleFaction,
             incompatibleEntries,
         };
     }

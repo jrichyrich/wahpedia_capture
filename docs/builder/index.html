@@ -1869,6 +1869,13 @@
             </div>
 
             <div class="field-group">
+                <label class="field-label" for="dataset-select">Rules dataset</label>
+                <select id="dataset-select" disabled>
+                    <option>Loading datasets...</option>
+                </select>
+            </div>
+
+            <div class="field-group">
                 <label class="field-label" for="faction-select">Faction</label>
                 <select id="faction-select" disabled>
                     <option>Loading manifest...</option>
@@ -2130,6 +2137,9 @@
         const BuilderApp = window.WahBuilderApp;
         const escapeHtml = BuilderApp.escapeHtml;
         const state = {
+            datasets: [],
+            datasetId: "",
+            dataRoot: "./data",
             manifest: null,
             factionSlug: "",
             catalog: null,
@@ -2141,6 +2151,10 @@
             rosterNameDraft: "",
             savedRosterList: [],
             lastSavedAt: null,
+            rosterBuilderSchemaVersion: null,
+            rosterBuilderGeneratedAt: null,
+            rosterDatasetId: null,
+            rosterCatalogFingerprint: null,
             storageAvailable: false,
             saveTimer: null,
             previewRenderMode: "default",
@@ -2179,6 +2193,7 @@
             mobileSummaryCaption: document.getElementById("mobile-summary-caption"),
             mobileSummaryIssues: document.getElementById("mobile-summary-issues"),
             sidebar: document.getElementById("browse-panel"),
+            datasetSelect: document.getElementById("dataset-select"),
             factionSelect: document.getElementById("faction-select"),
             unitSearch: document.getElementById("unit-search"),
             supportFilter: document.getElementById("support-filter"),
@@ -2554,12 +2569,10 @@
                 appVersion: appVersion(),
                 factionSlug: state.rosterFactionSlug || state.factionSlug,
                 name: state.rosterNameDraft,
-                builderSchemaVersion: state.manifest && Number.isInteger(state.manifest.schemaVersion)
-                    ? state.manifest.schemaVersion
-                    : null,
-                builderGeneratedAt: state.manifest && state.manifest.generatedAt
-                    ? state.manifest.generatedAt
-                    : null,
+                builderSchemaVersion: state.rosterBuilderSchemaVersion,
+                builderGeneratedAt: state.rosterBuilderGeneratedAt,
+                datasetId: state.rosterDatasetId,
+                catalogFingerprint: state.rosterCatalogFingerprint,
                 army: state.army,
                 entries: state.roster,
             });
@@ -3113,10 +3126,12 @@
             }
             const schemaMatches = Number.isInteger(roster.builderSchemaVersion)
                 && roster.builderSchemaVersion === state.manifest.schemaVersion;
-            const generatedAtMatches = roster.builderGeneratedAt
-                && state.manifest.generatedAt
-                && roster.builderGeneratedAt === state.manifest.generatedAt;
-            return schemaMatches && generatedAtMatches ? "compatible" : "review";
+            const manifestEntry = (state.manifest.factions || []).find((entry) => entry.slug === roster.factionSlug);
+            const fingerprintMatches = roster.catalogFingerprint
+                && manifestEntry
+                && roster.catalogFingerprint === manifestEntry.catalogFingerprint;
+            const datasetMatches = !roster.datasetId || roster.datasetId === state.datasetId;
+            return schemaMatches && fingerprintMatches && datasetMatches ? "compatible" : "review";
         }
 
         function renderSavedRosterOptions() {
@@ -3286,6 +3301,12 @@
             const pills = [];
             const support = unitSupport(unit);
             pills.push(supportBadge(support.supportLevel));
+            const editionStatus = String(unit && unit.source && unit.source.editionStatus || "");
+            if (editionStatus === "native-target" || editionStatus === "native-added") {
+                pills.push(`<span class="pill">11th</span>`);
+            } else if (editionStatus === "carried-forward") {
+                pills.push(`<span class="pill pill-subtle">10th carried forward</span>`);
+            }
             const missing = missingStats(unit);
             const supportReasons = new Set(supportReasonSummary(unit));
             if (support.previewSupport === "configured-only") {
@@ -4117,11 +4138,22 @@
             if (catalog.build.missingStats.length) {
                 healthBits.push(`${catalog.build.missingStats.length} unit(s) still have missing exported stats`);
             }
+            const editionCounts = catalog.edition && catalog.edition.statusCounts
+                ? catalog.edition.statusCounts
+                : {};
+            const nativeCount = (editionCounts["native-target"] || 0) + (editionCounts["native-added"] || 0);
+            const carriedCount = editionCounts["carried-forward"] || 0;
+            const rulesStatus = catalog.edition && catalog.edition.rules
+                ? catalog.edition.rules.editionStatus
+                : "baseline";
 
             els.rosterTitle.textContent = state.activeRosterName || Store.normalizeName("", state.rosterFactionSlug || state.factionSlug);
             els.rosterSubtitle.textContent = [
                 factionLabel,
                 `${catalog.build.catalogUnitCount} units available`,
+                `${nativeCount} native 11th`,
+                `${carriedCount} carried-forward 10th`,
+                rulesStatus === "carried-forward" ? "Faction rules carried forward from 10th" : (rulesStatus === "unavailable" ? "Faction rules unavailable" : "Faction rules stable"),
                 `${supportSummary.readyUnitCount || 0} ready to use`,
                 `${supportSummary.partialUnitCount || 0} need review`,
                 healthBits.length ? `Catalog checks: ${healthBits.join(" | ")}` : "Catalog checks: clean",
@@ -4138,6 +4170,7 @@
                 `<strong>Catalog health</strong>`,
                 `${supportSummary.readyUnitCount || 0}/${catalog.build.catalogUnitCount} units are ready without known review flags.`,
                 `${supportSummary.partialUnitCount || 0} unit(s) still need review, and ${supportSummary.configuredOnlyPreviewCount || 0} print from builder-rendered cards because a source image is missing.`,
+                `${nativeCount} unit(s) use native 11th-edition cards; ${carriedCount} unit(s) use 10th-edition fallback cards.`,
                 `<button class="btn" type="button" data-action="focus-ready-units">Show ready units only</button>`,
             ].join("<br>");
         }
@@ -4148,7 +4181,17 @@
                 throw new Error(`Unknown faction: ${factionSlug}`);
             }
             if (!state.catalog || state.factionSlug !== factionSlug) {
-                state.catalog = await fetchJson(`./data/${manifestEntry.catalogFile}`);
+                state.catalog = await fetchJson(`${state.dataRoot}/${manifestEntry.catalogFile}`);
+                (state.catalog.units || []).forEach((unit) => {
+                    if (unit && unit.source && unit.source.outputSlug && unit.source.datasheetSlug) {
+                        const nativeCard = ["native-target", "native-added"].includes(unit.source.editionStatus);
+                        const cardRoot = nativeCard ? "./data-11-native-cards" : "./data/source-cards";
+                        const cardFaction = nativeCard
+                            ? (unit.source.sourceFactionSlug || unit.source.outputSlug)
+                            : unit.source.outputSlug;
+                        unit.source.cardUrl = `${cardRoot}/${encodeURIComponent(cardFaction)}/${encodeURIComponent(unit.source.datasheetSlug)}.png`;
+                    }
+                });
             }
             state.factionSlug = factionSlug;
             renderCatalogSummary();
@@ -4269,6 +4312,10 @@
             state.roster = [];
             state.army = Store.normalizeArmyState({});
             state.lastSavedAt = null;
+            state.rosterBuilderSchemaVersion = state.manifest && Number.isInteger(state.manifest.schemaVersion) ? state.manifest.schemaVersion : null;
+            state.rosterBuilderGeneratedAt = state.manifest ? state.manifest.generatedAt : null;
+            state.rosterDatasetId = state.datasetId || null;
+            state.rosterCatalogFingerprint = state.catalog ? state.catalog.catalogFingerprint : null;
             state.selectedCatalogUnitId = null;
             state.rosterActionsMenuOpen = false;
             state.activeEditorInstanceId = null;
@@ -4302,6 +4349,10 @@
             state.rosterNameDraft = savedRoster.name;
             state.rosterFactionSlug = savedRoster.factionSlug;
             state.lastSavedAt = savedRoster.savedAt;
+            state.rosterBuilderSchemaVersion = savedRoster.builderSchemaVersion;
+            state.rosterBuilderGeneratedAt = savedRoster.builderGeneratedAt;
+            state.rosterDatasetId = savedRoster.datasetId;
+            state.rosterCatalogFingerprint = savedRoster.catalogFingerprint;
             state.roster = Store.createRuntimeEntries(savedRoster.entries);
             state.army = Store.normalizeArmyState(savedRoster.army);
             state.selectedCatalogUnitId = null;
@@ -4350,6 +4401,12 @@
                 return null;
             }
 
+            if (options.announce && state.catalog) {
+                state.rosterBuilderSchemaVersion = state.manifest && Number.isInteger(state.manifest.schemaVersion) ? state.manifest.schemaVersion : null;
+                state.rosterBuilderGeneratedAt = state.manifest ? state.manifest.generatedAt : null;
+                state.rosterDatasetId = state.datasetId || null;
+                state.rosterCatalogFingerprint = state.catalog.catalogFingerprint || null;
+            }
             const result = Store.saveRosterToStorage(adapter, activeRosterDocument());
             if (!result.ok) {
                 if (options.announce) {
@@ -4830,7 +4887,8 @@
                 state.wasMobileViewport = isMobileViewport();
                 state.activeWorkspace = "browse";
                 state.storageAvailable = Boolean(storageAdapter());
-                await loadManifest();
+                await loadDatasetRegistry();
+                await loadManifest(state.datasetId);
                 await restoreInitialRoster();
                 if (!state.storageAvailable) {
                     setRosterStatus("Browser storage is unavailable. JSON import/export still works, but auto-save is disabled.", true);
@@ -4844,11 +4902,39 @@
             }
         }
 
-        async function loadManifest() {
-            const manifest = await fetchJson("./data/manifest.json");
+        async function loadDatasetRegistry() {
+            const registry = await fetchJson("./datasets.json");
+            state.datasets = Array.isArray(registry.datasets) ? registry.datasets : [];
+            const stored = window.localStorage ? window.localStorage.getItem("wahbuilder.datasetId") : null;
+            const selected = state.datasets.find((item) => item.id === stored)
+                || state.datasets.find((item) => item.id === registry.defaultDatasetId)
+                || state.datasets[0];
+            if (!selected) {
+                throw new Error("No builder datasets are configured.");
+            }
+            state.datasetId = selected.id;
+            state.dataRoot = selected.dataRoot;
+            els.datasetSelect.replaceChildren(
+                ...state.datasets.map((item) => optionNode(item.id, item.label, item.id === selected.id))
+            );
+            els.datasetSelect.disabled = false;
+        }
+
+        async function loadManifest(datasetId) {
+            const selected = state.datasets.find((item) => item.id === datasetId);
+            if (!selected) {
+                throw new Error(`Unknown dataset: ${datasetId}`);
+            }
+            state.datasetId = selected.id;
+            state.dataRoot = selected.dataRoot;
+            if (window.localStorage) {
+                window.localStorage.setItem("wahbuilder.datasetId", selected.id);
+            }
+            const manifest = await fetchJson(`${state.dataRoot}/manifest.json`);
             state.manifest = manifest;
+            state.catalog = null;
             try {
-                const reportPath = manifest && manifest.reportFile ? `./data/${manifest.reportFile}` : null;
+                const reportPath = manifest && manifest.reportFile ? `${state.dataRoot}/${manifest.reportFile}` : null;
                 const report = reportPath ? await fetchJson(reportPath) : null;
                 state.missingSourceCardLookup = BuilderApp.buildMissingSourceCardLookup(report);
             } catch (error) {
@@ -4856,6 +4942,34 @@
             }
             renderFactionOptions();
         }
+
+        els.datasetSelect.addEventListener("change", async (event) => {
+            try {
+                const previousFaction = state.rosterFactionSlug || state.factionSlug;
+                await loadManifest(event.target.value);
+                const factions = availableFactionSlugs();
+                const previousFactionAvailable = factions.includes(previousFaction);
+                const nextFaction = previousFactionAvailable ? previousFaction : factions[0];
+                if (nextFaction) {
+                    await setCatalog(nextFaction);
+                    if (!state.rosterFactionSlug) {
+                        state.rosterFactionSlug = nextFaction;
+                    }
+                }
+                renderSavedRosterState();
+                renderRoster();
+                renderPreview();
+                const datasetLabel = state.manifest && state.manifest.dataset
+                    ? state.manifest.dataset.datasetLabel
+                    : event.target.value;
+                const availabilityNote = previousFaction && !previousFactionAvailable
+                    ? ` ${slugToTitle(previousFaction)} is unavailable in this dataset; the roster was preserved for review.`
+                    : " Existing choices were revalidated.";
+                setRosterStatus(`Using ${datasetLabel}.${availabilityNote}`, false);
+            } catch (error) {
+                setStatus(error.message, true);
+            }
+        });
 
         els.factionSelect.addEventListener("change", async (event) => {
             try {

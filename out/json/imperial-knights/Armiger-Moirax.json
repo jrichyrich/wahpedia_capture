@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:e2080a7d553b475efd24da00fc0734382ea83380",
     "faction_slug": "imperial-knights",
     "datasheet_slug": "Armiger-Moirax",
-    "fetchedAt": "2026-05-27T17:55:38+00:00",
-    "contentHash": "c74bf67f9498b144cd8e2ffae93fed23347b184d4c2cfb4420503dc7ba862e83",
+    "fetchedAt": "2026-07-24T21:56:40+00:00",
+    "contentHash": "66f7ed16f38192a752e6334725550a8625f3e3c47c86d94caccbc251c7c25419",
     "output_slug": "imperial-knights"
   },
   "name": "Armiger Moirax",
@@ -25,12 +25,9 @@
   "weapons": {
     "ranged_weapons": [
       {
-        "name": "Conversion beam cannon",
+        "name": "Conversion beam cannon conversion",
         "abilities": [
-          "conversion",
-          "sustained",
-          "hits",
-          "d3"
+          "sustained hits d3"
         ],
         "range": "24\"",
         "a": "1",
@@ -42,9 +39,8 @@
       {
         "name": "Graviton pulsar",
         "abilities": [
-          "anti-vehicle",
-          "2+",
-          "blast"
+          "ANTI-VEHICLE 2+",
+          "BLAST"
         ],
         "range": "24\"",
         "a": "D6",
@@ -56,9 +52,7 @@
       {
         "name": "Lightning lock",
         "abilities": [
-          "sustained",
-          "hits",
-          "2"
+          "sustained hits 2"
         ],
         "range": "36\"",
         "a": "6",
@@ -70,10 +64,8 @@
       {
         "name": "Rad cleanser",
         "abilities": [
-          "anti-infantry",
-          "2+",
-          "ignores",
-          "cover",
+          "anti-infantry 2+",
+          "ignores cover",
           "torrent"
         ],
         "range": "12\"",
@@ -86,8 +78,7 @@
       {
         "name": "Volkite veuglaire",
         "abilities": [
-          "devastating",
-          "wounds"
+          "devastating wounds"
         ],
         "range": "36\"",
         "a": "4",
@@ -130,8 +121,8 @@
     "datasheet": [
       {
         "type": "rule",
-        "name": "Protection Protocols",
-        "text": "You can target this unit with the Heroic Intervention Stratagem for 0CP, and can do so even if you have already targeted a different unit with that Stratagem this phase."
+        "text": "You can target this unit with the Heroic Intervention Stratagem for 0CP, and can do so even if you have already targeted a different unit with that Stratagem this phase.",
+        "name": "Protection Protocols"
       }
     ],
     "other": []
@@ -145,8 +136,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "graviton pulsar; volkite veuglaire; armoured feet."
+      "text": "graviton pulsar; volkite veuglaire; armoured feet.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -173,8 +164,24 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
-          "type": "text",
-          "text": "This model\u2019s volkite veuglaire can be replaced with one of the following: 1 siege claw and 1 rad cleanser 1 graviton pulsar 1 lightning lock 1 conversion beam cannon This model\u2019s graviton pulsar can be replaced with one of the following; 1 siege claw and 1 rad cleanser 1 lightning lock 1 conversion beam cannon 1 volkite veuglaire"
+          "type": "option_group",
+          "label": "This model\u2019s volkite veuglaire can be replaced with one of the following:",
+          "items": [
+            "1 siege claw and 1 rad cleanser",
+            "1 graviton pulsar",
+            "1 lightning lock",
+            "1 conversion beam cannon"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "This model\u2019s graviton pulsar can be replaced with one of the following;",
+          "items": [
+            "1 siege claw and 1 rad cleanser",
+            "1 lightning lock",
+            "1 conversion beam cannon",
+            "1 volkite veuglaire"
+          ]
         }
       ]
     },
@@ -197,8 +204,8 @@
         },
         {
           "type": "rule",
-          "name": "Protection Protocols",
-          "text": "You can target this unit with the Heroic Intervention Stratagem for 0CP, and can do so even if you have already targeted a different unit with that Stratagem this phase."
+          "text": "You can target this unit with the Heroic Intervention Stratagem for 0CP, and can do so even if you have already targeted a different unit with that Stratagem this phase.",
+          "name": "Protection Protocols"
         }
       ]
     },
@@ -213,8 +220,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "graviton pulsar; volkite veuglaire; armoured feet."
+          "text": "graviton pulsar; volkite veuglaire; armoured feet.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -228,11 +235,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-5 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1-5 wounds remaining, subtract 3 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1-5 wounds remaining, subtract 3 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -242,18 +249,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-5 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-5 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }

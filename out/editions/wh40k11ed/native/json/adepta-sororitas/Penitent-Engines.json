@@ -1,0 +1,231 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Penitent-Engines",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Penitent-Engines",
+    "canonicalSourceId": "wahapedia:25aafceeab5e672f3c4c3decd5baf28e15710b53",
+    "faction_slug": "adepta-sororitas",
+    "datasheet_slug": "Penitent-Engines",
+    "fetchedAt": "2026-07-25T01:18:12+00:00",
+    "contentHash": "4d2d8bb53f253a96ee387ef92dcc822d42aa8a35108a0425343d7d4e77e3db08",
+    "output_slug": "adepta-sororitas"
+  },
+  "name": "Penitent Engines",
+  "base_size": "\u230050mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "6",
+    "Sv": "4+",
+    "W": "5",
+    "Ld": "7+",
+    "OC": "2",
+    "Invulnerable Save": "6+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Penitent flamers",
+        "abilities": [
+          "assault",
+          "ignores cover",
+          "torrent",
+          "twin-linked"
+        ],
+        "range": "12\"",
+        "a": "2D6",
+        "bs": "N/A",
+        "s": "5",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Penitent buzz-blade",
+        "abilities": [
+          "sustained hits 1"
+        ],
+        "range": "Melee",
+        "a": "4",
+        "ws": "4+",
+        "s": "10",
+        "ap": "-3",
+        "d": "2"
+      },
+      {
+        "name": "Penitent flail",
+        "abilities": [
+          "sustained hits 1"
+        ],
+        "range": "Melee",
+        "a": "8",
+        "ws": "4+",
+        "s": "5",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Twin penitent buzz-blades",
+        "abilities": [
+          "sustained hits 1",
+          "twin-linked"
+        ],
+        "range": "Melee",
+        "a": "4",
+        "ws": "4+",
+        "s": "10",
+        "ap": "-3",
+        "d": "2"
+      },
+      {
+        "name": "Twin penitent flails",
+        "abilities": [
+          "sustained hits 1",
+          "twin-linked"
+        ],
+        "range": "Melee",
+        "a": "8",
+        "ws": "4+",
+        "s": "5",
+        "ap": "-1",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1 , Feel No Pain 5+"
+    ],
+    "faction": [
+      "Acts of Faith"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "This unit is eligible to declare a charge in a turn in which it Advanced .",
+        "name": "Endless Suffering"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1-2 Penitent Engines"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "penitent flamers; twin penitent buzz-blades.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "75"
+        },
+        {
+          "label": "2 models",
+          "points": "150"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "WALKER",
+    "IMPERIUM",
+    "PENITENT",
+    "PENITENT ENGINES"
+  ],
+  "faction_keywords": [
+    "ADEPTA SORORITAS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their twin penitent buzz-blades replaced with one of the following:",
+          "items": [
+            "1 penitent buzz-blade and 1 penitent flail",
+            "1 twin penitent flails"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1 , Feel No Pain 5+"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Acts of Faith"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "This unit is eligible to declare a charge in a turn in which it Advanced .",
+          "name": "Endless Suffering"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1-2 Penitent Engines"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "penitent flamers; twin penitent buzz-blades.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "75"
+            },
+            {
+              "label": "2 models",
+              "points": "150"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:cfbc838797ee43b3d850c0a5b000fab6b176d21a",
     "faction_slug": "imperial-knights",
     "datasheet_slug": "Knight-Preceptor",
-    "fetchedAt": "2026-05-27T17:55:38+00:00",
-    "contentHash": "a048e9030d2f0d17440fa64cb1446daead74e04de74a2f2bfbe7d537566c02eb",
+    "fetchedAt": "2026-07-24T21:57:44+00:00",
+    "contentHash": "f99036e09abac09321ec9ffef2a5574f9d144120619b3e450fbc775def80b19f",
     "output_slug": "imperial-knights"
   },
   "name": "Knight Preceptor",
@@ -28,8 +28,7 @@
         "name": "Ironstorm missile pod",
         "abilities": [
           "blast",
-          "indirect",
-          "fire"
+          "indirect fire"
         ],
         "range": "48\"",
         "a": "D6+1",
@@ -65,8 +64,7 @@
       {
         "name": "Meltagun",
         "abilities": [
-          "melta",
-          "2"
+          "melta 2"
         ],
         "range": "12\"",
         "a": "1",
@@ -88,9 +86,7 @@
       {
         "name": "Questoris heavy stubber",
         "abilities": [
-          "rapid",
-          "fire",
-          "3"
+          "rapid fire 3"
         ],
         "range": "36\"",
         "a": "3",
@@ -112,8 +108,7 @@
       {
         "name": "Twin Icarus autocannon",
         "abilities": [
-          "anti-fly",
-          "2+",
+          "anti-fly 2+",
           "twin-linked"
         ],
         "range": "48\"",
@@ -172,19 +167,18 @@
       "Deadly Demise D6"
     ],
     "faction": [
-      "Code Chivalric",
-      "Super-heavy Walker"
+      "Code Chivalric , Super-heavy Walker"
     ],
     "datasheet": [
       {
         "type": "rule",
-        "name": "Mentor (Bondsman)",
-        "text": "Each time a model affected by this ability makes an attack that targets this model\u2019s quarry, you can re-roll the Wound roll."
+        "text": "Each time a model affected by this ability makes an attack that targets this model\u2019s quarry, you can re-roll the Wound roll .",
+        "name": "Mentor (Bondsman)"
       },
       {
         "type": "rule",
-        "name": "Exemplar of the Code",
-        "text": "At the start of the battle, select one unit from your opponent\u2019s army to be this model\u2019s quarry. Each time this model makes an attack that targets its quarry, you can re-roll the Wound roll. Each time this model\u2019s quarry is destroyed, you can select a new unit from your opponent\u2019s army to be its quarry."
+        "text": "At the start of the battle, select one unit from your opponent\u2019s army to be this model\u2019s quarry. Each time this model makes an attack that targets its quarry, you can re-roll the Wound roll . Each time this model\u2019s quarry is destroyed, you can select a new unit from your opponent\u2019s army to be its quarry.",
+        "name": "Exemplar of the Code"
       }
     ],
     "other": []
@@ -198,8 +192,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "las-impulsor; Preceptor multi-laser; reaper chainsword."
+      "text": "las-impulsor; Preceptor multi-laser; reaper chainsword.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -229,8 +223,26 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
-          "type": "text",
-          "text": "This model\u2019s Questoris multi-laser can be replaced with one of the following 1 meltagun 1 Questoris heavy stubber This model\u2019s reaper chainsword can be replaced with 1 thunderstrike gauntlet. This model can be equipped with one of the following: 1 ironstorm missile pod 1 stormspear rocket pod 1 twin Icarus autocannon"
+          "type": "option_group",
+          "label": "This model\u2019s Questoris multi-laser can be replaced with one of the following",
+          "items": [
+            "1 meltagun",
+            "1 Questoris heavy stubber"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "This model\u2019s reaper chainsword can be replaced with 1 thunderstrike gauntlet.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "This model can be equipped with one of the following:",
+          "items": [
+            "1 ironstorm missile pod",
+            "1 stormspear rocket pod",
+            "1 twin Icarus autocannon"
+          ]
         }
       ]
     },
@@ -248,19 +260,18 @@
           "type": "tagged_list",
           "label": "FACTION",
           "items": [
-            "Code Chivalric",
-            "Super-heavy Walker"
+            "Code Chivalric , Super-heavy Walker"
           ]
         },
         {
           "type": "rule",
-          "name": "Mentor (Bondsman)",
-          "text": "Each time a model affected by this ability makes an attack that targets this model\u2019s quarry, you can re-roll the Wound roll."
+          "text": "Each time a model affected by this ability makes an attack that targets this model\u2019s quarry, you can re-roll the Wound roll .",
+          "name": "Mentor (Bondsman)"
         },
         {
           "type": "rule",
-          "name": "Exemplar of the Code",
-          "text": "At the start of the battle, select one unit from your opponent\u2019s army to be this model\u2019s quarry. Each time this model makes an attack that targets its quarry, you can re-roll the Wound roll. Each time this model\u2019s quarry is destroyed, you can select a new unit from your opponent\u2019s army to be its quarry."
+          "text": "At the start of the battle, select one unit from your opponent\u2019s army to be this model\u2019s quarry. Each time this model makes an attack that targets its quarry, you can re-roll the Wound roll . Each time this model\u2019s quarry is destroyed, you can select a new unit from your opponent\u2019s army to be its quarry.",
+          "name": "Exemplar of the Code"
         }
       ]
     },
@@ -275,8 +286,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "las-impulsor; Preceptor multi-laser; reaper chainsword."
+          "text": "las-impulsor; Preceptor multi-laser; reaper chainsword.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -290,11 +301,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-9 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1\u20119 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1\u20119 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -304,18 +315,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-9 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-9 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }

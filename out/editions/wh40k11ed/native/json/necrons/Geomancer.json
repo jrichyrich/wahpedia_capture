@@ -1,0 +1,230 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Geomancer",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Geomancer",
+    "canonicalSourceId": "wahapedia:c1cafd87bf077a925a87242d556a8084844ab3f2",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Geomancer",
+    "fetchedAt": "2026-07-25T01:20:15+00:00",
+    "contentHash": "5a42e406e410b998672b00d3588698cd10b7fb9cfea657496163bbefdf90ad55",
+    "output_slug": "necrons"
+  },
+  "name": "Geomancer",
+  "base_size": "\u230050mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "4",
+    "Sv": "4+",
+    "W": "4",
+    "Ld": "6+",
+    "OC": "1"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Tremorglaive \u2013 reverberating beam",
+        "abilities": [
+          "melta 2"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "4+",
+        "s": "8",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Tremorglaive \u2013 shock wave pulse",
+        "abilities": [
+          "ignores cover",
+          "torrent"
+        ],
+        "range": "18\"",
+        "a": "D6+2",
+        "bs": "N/A",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Tremorglaive",
+        "abilities": [],
+        "range": "Melee",
+        "a": "2",
+        "ws": "4+",
+        "s": "8",
+        "ap": "-2",
+        "d": "2"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Support"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your Movement phase , you can select one enemy unit within 18\" of and",
+        "name": "Tectonic Reverberations"
+      },
+      {
+        "type": "rule",
+        "text": "to this model. Until the start of your next Movement phase that enemy unit is pinned. While a unit is pinned, subtract 2 from that unit\u2019s Move characteristic and subtract 2 from Charge rolls made for it.",
+        "name": "visible"
+      },
+      {
+        "type": "rule",
+        "text": "While this model is within range of an objective marker you control, enemy units that are set up on the battlefield from Reserves cannot be set up within 12\" of this model.",
+        "name": "Obelisk Node Control"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Geomancer"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "tremorglaive.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "75"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "CHARACTER",
+    "CRYPTEK",
+    "GEOMANCER"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "VANGUARD PROTOCOLS",
+      "entries": [
+        {
+          "type": "text",
+          "text": "If this model is attached to a CANOPTEK MACROCYTES unit during the Declare Battle Formations step, this model has the Scouts 8\" ability."
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Support"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your Movement phase , you can select one enemy unit within 18\" of and",
+          "name": "Tectonic Reverberations"
+        },
+        {
+          "type": "rule",
+          "text": "to this model. Until the start of your next Movement phase that enemy unit is pinned. While a unit is pinned, subtract 2 from that unit\u2019s Move characteristic and subtract 2 from Charge rolls made for it.",
+          "name": "visible"
+        },
+        {
+          "type": "rule",
+          "text": "While this model is within range of an objective marker you control, enemy units that are set up on the battlefield from Reserves cannot be set up within 12\" of this model.",
+          "name": "Obelisk Node Control"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Geomancer"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "tremorglaive.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "75"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LEADER",
+      "entries": [
+        {
+          "type": "text",
+          "text": "This model can be attached to the following units:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Canoptek Macrocytes",
+            "Immortals",
+            "Necron Warriors"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "You can attach this model to one of the above units even if one ROYAL WARDEN or NOBLE model has already been attached to it. If you do, and that Bodyguard unit is destroyed, the Leader units attached to it become separate units, with their original Starting Strengths ."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "VANGUARD PROTOCOLS",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "exportedSectionTitles": [
+      "VANGUARD PROTOCOLS",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Biophagus",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Biophagus",
+    "canonicalSourceId": "wahapedia:14842c08719b0170b924b3e4ac24cccce195cd57",
+    "faction_slug": "genestealer-cults",
+    "datasheet_slug": "Biophagus",
+    "fetchedAt": "2026-07-25T01:19:41+00:00",
+    "contentHash": "9b41beb9ff763ca4001f32b7185e68e61128e61416b706223bfe3ac6eb416447",
+    "output_slug": "genestealer-cults"
+  },
+  "name": "Biophagus",
+  "base_size": "\u230025mm",
+  "characteristics": {
+    "M": "6\"",
+    "T": "3",
+    "Sv": "5+",
+    "W": "3",
+    "Ld": "7+",
+    "OC": "1"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Autopistol",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Chemical vials",
+        "abilities": [
+          "anti-infantry 2+"
+        ],
+        "range": "6\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "1",
+        "ap": "-1",
+        "d": "2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Injector goad",
+        "abilities": [
+          "anti-infantry 2+"
+        ],
+        "range": "Melee",
+        "a": "1",
+        "ws": "3+",
+        "s": "2",
+        "ap": "0",
+        "d": "D3"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deep Strike , Support"
+    ],
+    "faction": [],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "While this model is leading a unit, melee weapons equipped by models in that unit have the [LETHAL HITS] ability.",
+        "name": "Twisted Science"
+      },
+      {
+        "type": "rule",
+        "text": "Once per battle, when this model's unit is selected to fight, this model can use this ability. If it does, until the end of the phase, improve the Attacks and Damage characteristics of its injector goad by 3.",
+        "name": "Biological Warfare"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Biophagus"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "autopistol; chemical vials; injector goad, alchemicus familiar.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "50"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "CHARACTER",
+    "GREAT DEVOURER",
+    "BIOPHAGUS"
+  ],
+  "faction_keywords": [
+    "GENESTEALER CULTS"
+  ],
+  "sections": [
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deep Strike , Support"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "While this model is leading a unit, melee weapons equipped by models in that unit have the [LETHAL HITS] ability.",
+          "name": "Twisted Science"
+        },
+        {
+          "type": "rule",
+          "text": "Once per battle, when this model's unit is selected to fight, this model can use this ability. If it does, until the end of the phase, improve the Attacks and Damage characteristics of its injector goad by 3.",
+          "name": "Biological Warfare"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "Once per battle, when the bearer\u2019s unit is selected to fight, the bearer can use its alchemicus familiar. If it does, until the end of the phase, each time a model in the bearer\u2019s unit makes an attack that targets an INFANTRY unit, add 1 to the Wound roll .",
+          "label": "Alchemicus Familiar"
+        },
+        {
+          "type": "statement",
+          "text": "Place an Alchemicus Familiar token next to the bearer, removing it once this ability has been used.",
+          "label": "Designer\u2019s Note"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Biophagus"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "autopistol; chemical vials; injector goad, alchemicus familiar.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LEADER",
+      "entries": [
+        {
+          "type": "text",
+          "text": "This model can be attached to the following units:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Aberrants",
+            "Acolyte Hybrids With Autopistols",
+            "Acolyte Hybrids With Hand Flamers",
+            "Hybrid Metamorphs",
+            "Neophyte Hybrids"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "You can attach this model to a ACOLYTE HYBRIDS or NEOPHYTE HYBRIDS unit, even if a PRIMUS , MAGUS or ACOLYTE ICONWARD model has already been attached to it. If you do, and that Bodyguard unit is destroyed, the Leader units attached to it become separate units, with their original Starting Strengths ."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "exportedSectionTitles": [
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

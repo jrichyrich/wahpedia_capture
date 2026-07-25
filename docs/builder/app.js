@@ -41,6 +41,9 @@
 
     function sourceCardUrl(unit) {
         const source = unit && unit.source ? unit.source : null;
+        if (source && source.cardUrl) {
+            return String(source.cardUrl);
+        }
         if (!source || !source.outputSlug || !source.datasheetSlug) {
             return null;
         }

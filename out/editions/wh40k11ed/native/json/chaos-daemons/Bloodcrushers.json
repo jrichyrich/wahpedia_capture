@@ -1,0 +1,244 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodcrushers",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodcrushers",
+    "canonicalSourceId": "wahapedia:9df1c28e34d2e047436742df3ef104302964d81f",
+    "faction_slug": "chaos-daemons",
+    "datasheet_slug": "Bloodcrushers",
+    "fetchedAt": "2026-07-25T01:18:42+00:00",
+    "contentHash": "783442a9c95298fbe5a004e4ce5febf1fb66df72ac731c7d06725615d22c6dd9",
+    "output_slug": "chaos-daemons"
+  },
+  "name": "Bloodcrushers",
+  "base_size": "\u230090 x 52mm",
+  "characteristics": {
+    "M": "10\"",
+    "T": "7",
+    "Sv": "3+",
+    "W": "4",
+    "Ld": "7+",
+    "OC": "2",
+    "Invulnerable Save": "5+"
+  },
+  "weapons": {
+    "melee_weapons": [
+      {
+        "name": "Hellblade",
+        "abilities": [],
+        "range": "Melee",
+        "a": "2",
+        "ws": "3+",
+        "s": "5",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Juggernaut\u2019s bladed horn",
+        "abilities": [
+          "extra attacks",
+          "lance"
+        ],
+        "range": "Melee",
+        "a": "4",
+        "ws": "4+",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deep Strike"
+    ],
+    "faction": [
+      "The Shadow of Chaos"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time this unit ends a",
+        "name": "Brass Stampede"
+      },
+      {
+        "type": "rule",
+        "text": ", select one enemy unit within Engagement Range of this unit and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers D3",
+        "name": "Charge move"
+      },
+      {
+        "type": "rule",
+        "text": ".",
+        "name": "mortal wounds"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Bloodhunter"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "2-5 Bloodcrushers"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "hellblade; Juggernaut\u2019s bladed horn.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "3 models",
+          "points": "110"
+        },
+        {
+          "label": "6 models",
+          "points": "220"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "MOUNTED",
+    "CHAOS",
+    "DAEMON",
+    "KHORNE",
+    "BLOODCRUSHERS",
+    "SHADOW LEGION"
+  ],
+  "faction_keywords": [
+    "LEGIONES DAEMONICA"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "1 Bloodcrusher that is not equipped with a daemonic icon can be equipped with 1 instrument of Chaos.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "1 Bloodcrusher that is not equipped with an instrument of Chaos can be equipped with 1 daemonic icon.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deep Strike"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "The Shadow of Chaos"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time this unit ends a",
+          "name": "Brass Stampede"
+        },
+        {
+          "type": "rule",
+          "text": ", select one enemy unit within Engagement Range of this unit and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers D3",
+          "name": "Charge move"
+        },
+        {
+          "type": "rule",
+          "text": ".",
+          "name": "mortal wounds"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "Models in the bearer\u2019s unit have a Leadership characteristic of 6+.",
+          "label": "Daemonic Icon"
+        },
+        {
+          "type": "statement",
+          "text": "Add 1 to",
+          "label": "Instrument of Chaos"
+        },
+        {
+          "type": "statement",
+          "text": "made for the bearer\u2019s unit.",
+          "label": "Charge rolls"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Bloodhunter"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "2-5 Bloodcrushers"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "hellblade; Juggernaut\u2019s bladed horn.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "3 models",
+              "points": "110"
+            },
+            {
+              "label": "6 models",
+              "points": "220"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

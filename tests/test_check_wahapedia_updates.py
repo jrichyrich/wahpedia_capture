@@ -358,6 +358,66 @@ class WahapediaUpdateCheckTests(unittest.TestCase):
         )
         self.assertEqual(report["refreshableRecords"], [])
 
+    def test_filtered_subset_retains_parent_removals_without_fetching_them(self):
+        current_payload = payload(output_slug="craftworld-subset")
+        removed_payload = payload(
+            output_slug="craftworld-subset",
+            datasheet_slug="Legacy-Unit",
+        )
+        records = [
+            datasheet_schema.export_manifest_record(current_payload),
+            datasheet_schema.export_manifest_record(removed_payload),
+        ]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            source_dir = root / "out" / "source"
+            json_root = root / "out" / "json"
+            source_dir.mkdir(parents=True)
+            json_root.mkdir(parents=True)
+            source_dir.joinpath("craftworld-subset-links.json").write_text(
+                json.dumps(
+                    [
+                        manifest_item("Avatar-of-Khaine"),
+                        manifest_item("Legacy-Unit"),
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            json_root.joinpath("export-manifest.json").write_text(
+                json.dumps({"records": records}),
+                encoding="utf-8",
+            )
+            with mock.patch.object(
+                check_wahapedia_updates,
+                "parse_datasheet",
+                return_value=current_payload,
+            ) as parse_datasheet:
+                report = check_wahapedia_updates.build_report(
+                    output_slugs=["craftworld-subset"],
+                    source_dir=source_dir,
+                    json_root=json_root,
+                    live_manifests={
+                        "aeldari": [
+                            manifest_item("Avatar-of-Khaine"),
+                            manifest_item("New-Parent-Unit"),
+                        ]
+                    },
+                    content=True,
+                    fetch_backend="requests",
+                )
+
+        faction = report["factions"][0]
+        parse_datasheet.assert_called_once_with(
+            manifest_item("Avatar-of-Khaine")["href"],
+            fetch_backend="requests",
+        )
+        self.assertEqual(faction["manifestSource"], "filtered-subset-parent-sitemap")
+        self.assertEqual(faction["counts"]["removed"], 1)
+        self.assertEqual(faction["removed"][0]["datasheetSlug"], "Legacy-Unit")
+        self.assertEqual(faction["counts"]["fetchFailures"], 0)
+        self.assertEqual(faction["counts"]["candidateAdditions"], 1)
+        self.assertEqual(report["refreshableRecords"], [])
+
     def test_generic_space_marines_catalog_is_treated_as_filtered(self):
         local_payload = payload(output_slug="space-marines")
         local_payload["source"]["url"] = local_payload["source"]["url"].replace(

@@ -1,0 +1,228 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Tesseract-Ark",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Tesseract-Ark",
+    "canonicalSourceId": "wahapedia:2bf0610c4a6c57f4b013fc258ea3592600822d3d",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Tesseract-Ark",
+    "fetchedAt": "2026-07-25T01:20:30+00:00",
+    "contentHash": "37ffe8bf46453a3e10367958ab30ccaa79a6cfcd1959952b3d7be3095a3a79da",
+    "output_slug": "necrons"
+  },
+  "name": "Tesseract Ark",
+  "base_size": "\u230060mm",
+  "characteristics": {
+    "M": "9\"",
+    "T": "9",
+    "Sv": "3+",
+    "W": "10",
+    "Ld": "6+",
+    "OC": "3",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Gauss cannon",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "24\"",
+        "a": "3",
+        "bs": "3+",
+        "s": "5",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Particle beamer",
+        "abilities": [
+          "blast",
+          "devastating wounds"
+        ],
+        "range": "18\"",
+        "a": "D6",
+        "bs": "3+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Tesla cannon",
+        "abilities": [
+          "sustained hits 2"
+        ],
+        "range": "24\"",
+        "a": "4",
+        "bs": "3+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Tesseract singularity chamber \u2013 particle hurricane",
+        "abilities": [
+          "ignores cover",
+          "torrent"
+        ],
+        "range": "12\"",
+        "a": "D6+3",
+        "bs": "N/A",
+        "s": "6",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Tesseract singularity chamber \u2013 seismic lash",
+        "abilities": [
+          "blast"
+        ],
+        "range": "36\"",
+        "a": "D3",
+        "bs": "3+",
+        "s": "9",
+        "ap": "-3",
+        "d": "D6+1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Armoured bulk",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time an enemy unit selects this model as the target of a charge , subtract 2 from the Charge roll (this is not cumulative with any other reductions to that Charge roll).",
+        "name": "Gravitational Field"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Tesseract Ark"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "tesseract singularity chamber; 2 tesla cannons; armoured bulk.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "130"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "FLY",
+    "TESSERACT ARK"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s 2 tesla cannons can be replaced with one of the following:",
+          "items": [
+            "2 gauss cannons",
+            "2 particle beamers"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time an enemy unit selects this model as the target of a charge , subtract 2 from the Charge roll (this is not cumulative with any other reductions to that Charge roll).",
+          "name": "Gravitational Field"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Tesseract Ark"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "tesseract singularity chamber; 2 tesla cannons; armoured bulk.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "130"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

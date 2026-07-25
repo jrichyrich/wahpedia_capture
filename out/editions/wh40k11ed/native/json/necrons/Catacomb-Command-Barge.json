@@ -1,0 +1,248 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Catacomb-Command-Barge",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Catacomb-Command-Barge",
+    "canonicalSourceId": "wahapedia:d553a1d51de4bff34803a676d4a5b31ced8615bf",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Catacomb-Command-Barge",
+    "fetchedAt": "2026-07-25T01:20:11+00:00",
+    "contentHash": "7a1cdbfb8561235fa9f2271d709bf95a0067b61ec834553d0b85d3bcb7b7c403",
+    "output_slug": "necrons"
+  },
+  "name": "Catacomb Command Barge",
+  "base_size": "\u230060mm flying base",
+  "characteristics": {
+    "M": "10\"",
+    "T": "8",
+    "Sv": "3+",
+    "W": "9",
+    "Ld": "6+",
+    "OC": "3",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Gauss cannon",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "24\"",
+        "a": "3",
+        "bs": "3+",
+        "s": "5",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Staff of light",
+        "abilities": [],
+        "range": "18\"",
+        "a": "3",
+        "bs": "2+",
+        "s": "5",
+        "ap": "-2",
+        "d": "1"
+      },
+      {
+        "name": "Tesla cannon",
+        "abilities": [
+          "sustained hits 2"
+        ],
+        "range": "24\"",
+        "a": "4",
+        "bs": "3+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Overlord\u2019s blade",
+        "abilities": [
+          "devastating wounds"
+        ],
+        "range": "Melee",
+        "a": "4",
+        "ws": "2+",
+        "s": "8",
+        "ap": "-3",
+        "d": "2"
+      },
+      {
+        "name": "Staff of light",
+        "abilities": [],
+        "range": "Melee",
+        "a": "4",
+        "ws": "3+",
+        "s": "5",
+        "ap": "-2",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "While a friendly NECRONS unit is within 6\" of this model, add 1 to the Objective Control characteristic of models in that unit.",
+        "name": "Carrier Wave (Aura)"
+      },
+      {
+        "type": "rule",
+        "text": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than this model\u2019s Toughness characteristic, subtract 1 from the Wound roll .",
+        "name": "Advanced Quantum Shielding"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Catacomb Command Barge"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "gauss cannon; staff of light.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "120"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "CHARACTER",
+    "FLY",
+    "FRAME",
+    "CATACOMB COMMAND BARGE"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s gauss cannon can be replaced with 1 tesla cannon.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "This model\u2019s staff of light can be replaced with 1 Overlord\u2019s blade.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "This model can be equipped with 1 resurrection orb.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "While a friendly NECRONS unit is within 6\" of this model, add 1 to the Objective Control characteristic of models in that unit.",
+          "name": "Carrier Wave (Aura)"
+        },
+        {
+          "type": "rule",
+          "text": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than this model\u2019s Toughness characteristic, subtract 1 from the Wound roll .",
+          "name": "Advanced Quantum Shielding"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "Once per battle, at the end of any phase, select one friendly NECRONS INFANTRY or NECRONS MOUNTED unit within 6\" of the bearer and resurrect that unit. When you do, that unit\u2019s",
+          "label": "Resurrection Orb"
+        },
+        {
+          "type": "statement",
+          "text": "are activated, reanimating D6 wounds rather than D3 when doing so. You cannot resurrect more than one unit per turn.",
+          "label": "Reanimation Protocols"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Catacomb Command Barge"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "gauss cannon; staff of light.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "120"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

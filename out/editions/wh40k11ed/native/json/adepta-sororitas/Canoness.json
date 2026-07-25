@@ -1,0 +1,357 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Canoness",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Canoness",
+    "canonicalSourceId": "wahapedia:cc6d870d5364706c93d041d66b60e39b8406477b",
+    "faction_slug": "adepta-sororitas",
+    "datasheet_slug": "Canoness",
+    "fetchedAt": "2026-07-25T01:18:05+00:00",
+    "contentHash": "6de6411ff80ab48e05c8261f6460c36837b2b7eb7c86e791bf1f029c078d8290",
+    "output_slug": "adepta-sororitas"
+  },
+  "name": "Canoness",
+  "base_size": "\u230032mm",
+  "characteristics": {
+    "M": "6\"",
+    "T": "3",
+    "Sv": "3+",
+    "W": "4",
+    "Ld": "7+",
+    "OC": "1",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Bolt pistol",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "2+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Brazier of holy fire",
+        "abilities": [
+          "ignores cover",
+          "torrent"
+        ],
+        "range": "12\"",
+        "a": "D6",
+        "bs": "N/A",
+        "s": "6",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Condemnor boltgun",
+        "abilities": [
+          "anti-psyker 2+",
+          "devastating wounds",
+          "precision",
+          "rapid fire 1"
+        ],
+        "range": "24\"",
+        "a": "1",
+        "bs": "2+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Inferno pistol",
+        "abilities": [
+          "melta 2",
+          "pistol"
+        ],
+        "range": "6\"",
+        "a": "1",
+        "bs": "2+",
+        "s": "8",
+        "ap": "-4",
+        "d": "D3"
+      },
+      {
+        "name": "Plasma pistol \u2013 standard",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "2+",
+        "s": "7",
+        "ap": "-2",
+        "d": "1"
+      },
+      {
+        "name": "Plasma pistol \u2013 supercharge",
+        "abilities": [
+          "hazardous",
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "2+",
+        "s": "8",
+        "ap": "-3",
+        "d": "2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Blessed blade",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "Melee",
+        "a": "4",
+        "ws": "2+",
+        "s": "6",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Hallowed Chainsword",
+        "abilities": [],
+        "range": "Melee",
+        "a": "5",
+        "ws": "2+",
+        "s": "3",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Power weapon",
+        "abilities": [],
+        "range": "Melee",
+        "a": "4",
+        "ws": "2+",
+        "s": "4",
+        "ap": "-2",
+        "d": "2"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Leader"
+    ],
+    "faction": [
+      "Acts of Faith"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Once per battle round , one unit from your army with this ability can use it when its unit is targeted with a",
+        "name": "Sacred Command"
+      },
+      {
+        "type": "rule",
+        "text": ". If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
+        "name": "Stratagem"
+      },
+      {
+        "type": "rule",
+        "text": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 2+ invulnerable save.",
+        "name": "The Emperor\u2019s Grace"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Canoness"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "bolt pistol; hallowed chainsword.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "60"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "CHARACTER",
+    "GRENADES",
+    "IMPERIUM",
+    "CANONESS"
+  ],
+  "faction_keywords": [
+    "ADEPTA SORORITAS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s bolt pistol can be replaced with one of the following:",
+          "items": [
+            "1 condemnor boltgun",
+            "1 inferno pistol",
+            "1 plasma pistol"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "This model\u2019s hallowed chainsword can be replaced with one of the following:",
+          "items": [
+            "1 blessed blade",
+            "1 power weapon"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "If this model is equipped with a hallowed chainsword, it can be equipped with one of the following:",
+          "items": [
+            "1 brazier of holy fire",
+            "1 null rod"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "If this model is equipped with a plasma pistol and a power weapon, it can be equipped with:",
+          "items": [
+            "1 rod of office"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Leader"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Acts of Faith"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Once per battle round , one unit from your army with this ability can use it when its unit is targeted with a",
+          "name": "Sacred Command"
+        },
+        {
+          "type": "rule",
+          "text": ". If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
+          "name": "Stratagem"
+        },
+        {
+          "type": "rule",
+          "text": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 2+ invulnerable save.",
+          "name": "The Emperor\u2019s Grace"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "Models in the bearer\u2019s unit have the",
+          "label": "Null Rod"
+        },
+        {
+          "type": "statement",
+          "text": "ability against mortal wounds and Psychic Attacks .",
+          "label": "Feel No Pain 4+"
+        },
+        {
+          "type": "statement",
+          "text": "Each time a model in the bearer\u2019s unit makes an attack, re-roll a Hit roll of 1.",
+          "label": "Rod of Office"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Canoness"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "bolt pistol; hallowed chainsword.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "60"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LEADER",
+      "entries": [
+        {
+          "type": "text",
+          "text": "This model can be attached to the following units:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "BATTLE SISTERS SQUAD",
+            "Celestian Insidiants",
+            "CELESTIAN SACRESANTS",
+            "DOMINION SQUAD",
+            "RETRIBUTOR SQUAD",
+            "SISTERS NOVITIATE SQUAD",
+            "Crusaders"
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

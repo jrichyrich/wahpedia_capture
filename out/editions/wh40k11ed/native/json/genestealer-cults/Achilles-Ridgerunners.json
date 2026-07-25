@@ -1,0 +1,242 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Achilles-Ridgerunners",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Achilles-Ridgerunners",
+    "canonicalSourceId": "wahapedia:ac4934c21609601e2f3f056c4a2969e92606ec77",
+    "faction_slug": "genestealer-cults",
+    "datasheet_slug": "Achilles-Ridgerunners",
+    "fetchedAt": "2026-07-25T01:19:36+00:00",
+    "contentHash": "5fcbf0112ff27f2020c27b5dcf5dfd335ddaa9ad5a0ae0bd7c73327ebe8d9ea6",
+    "output_slug": "genestealer-cults"
+  },
+  "name": "Achilles Ridgerunners",
+  "base_size": "\u2300120 x 92mm",
+  "characteristics": {
+    "M": "12\"",
+    "T": "7",
+    "Sv": "3+",
+    "W": "8",
+    "Ld": "7+",
+    "OC": "3"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Achilles missile launcher",
+        "abilities": [],
+        "range": "36\"",
+        "a": "3",
+        "bs": "4+",
+        "s": "9",
+        "ap": "-2",
+        "d": "3"
+      },
+      {
+        "name": "Heavy mining laser",
+        "abilities": [
+          "blast"
+        ],
+        "range": "36\"",
+        "a": "D3",
+        "bs": "4+",
+        "s": "12",
+        "ap": "-3",
+        "d": "D6+1"
+      },
+      {
+        "name": "Heavy mortar",
+        "abilities": [
+          "blast",
+          "indirect fire"
+        ],
+        "range": "48\"",
+        "a": "D6+3",
+        "bs": "4+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Twin heavy stubber",
+        "abilities": [
+          "twin-linked",
+          "rapid fire 3"
+        ],
+        "range": "36\"",
+        "a": "3",
+        "bs": "4+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Armoured hull",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "5",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1 , SCOUTS 9\""
+    ],
+    "faction": [],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your Shooting phase , after this unit has shot, select one enemy unit hit by one or more of those attacks. Until the end of the turn, each time a friendly GENESTEALER CULTS unit makes an attack that targets that enemy unit, improve the Armour Penetration characteristic of that attack by 1. The same enemy unit can only be affected by this ability once per turn.",
+        "name": "Crossfire"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1-2 Achilles Ridgerunners"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "heavy mining laser; twin heavy stubbers; armoured hull; flare launcher.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "95"
+        },
+        {
+          "label": "2 models",
+          "points": "170"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "GREAT DEVOURER",
+    "ACHILLES RIDGERUNNERS"
+  ],
+  "faction_keywords": [
+    "GENESTEALER CULTS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their heavy mining laser replaced with one of the following:",
+          "items": [
+            "1 achilles missile launcher",
+            "1 heavy mortar"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their flare launcher replaced with one of the following:",
+          "items": [
+            "1 spotter",
+            "1 survey augur"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1 , SCOUTS 9\""
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your Shooting phase , after this unit has shot, select one enemy unit hit by one or more of those attacks. Until the end of the turn, each time a friendly GENESTEALER CULTS unit makes an attack that targets that enemy unit, improve the Armour Penetration characteristic of that attack by 1. The same enemy unit can only be affected by this ability once per turn.",
+          "name": "Crossfire"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "The bearer\u2019s unit has the SMOKE keyword and you can target it with the Smokescreen Stratagem for 0CP.",
+          "label": "Flare Launcher"
+        },
+        {
+          "type": "statement",
+          "text": "The bearer\u2019s ranged weapons have a Ballistic Skill characteristic of 3+.",
+          "label": "Spotter"
+        },
+        {
+          "type": "statement",
+          "text": "Each time the bearer\u2019s unit has shot, select one enemy unit that was hit by one or more attacks made by the bearer this phase. Until the end of the phase, each time a friendly GENESTEALER CULTS model makes an attack against that unit, that attack has the [IGNORES COVER] ability.",
+          "label": "Survey Augur"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1-2 Achilles Ridgerunners"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "heavy mining laser; twin heavy stubbers; armoured hull; flare launcher.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "95"
+            },
+            {
+              "label": "2 models",
+              "points": "170"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

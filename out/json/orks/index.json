@@ -19204,6 +19204,263 @@
     "exportSchemaVersion": 1,
     "parserVersion": "2026-03-20-builder-fidelity-v2",
     "source": {
+      "url": "http://wahapedia.ru/wh40k10ed/factions/orks/Wazdakka-Gutsmek",
+      "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/orks/Wazdakka-Gutsmek",
+      "canonicalSourceId": "wahapedia:ec54d2d4dc716a7a29c4be663562de8afe25db66",
+      "faction_slug": "orks",
+      "datasheet_slug": "Wazdakka-Gutsmek",
+      "fetchedAt": "2026-07-24T21:58:18+00:00",
+      "contentHash": "c6245e2a909262d168515426098fe1ab7607000347279877879a22c706644263",
+      "output_slug": "orks"
+    },
+    "name": "Wazdakka Gutsmek",
+    "base_size": "\u2300120 x 92mm",
+    "characteristics": {
+      "M": "14\"",
+      "T": "8",
+      "Sv": "3+",
+      "W": "10",
+      "Ld": "6+",
+      "OC": "3",
+      "Invulnerable Save": "4+"
+    },
+    "weapons": {
+      "ranged_weapons": [
+        {
+          "name": "Grabba dragga",
+          "abilities": [
+            "assault",
+            "precision"
+          ],
+          "range": "12\"",
+          "a": "1",
+          "bs": "2+",
+          "s": "10",
+          "ap": "-2",
+          "d": "3"
+        },
+        {
+          "name": "Psyko-gatler",
+          "abilities": [
+            "assault",
+            "sustained hits 1"
+          ],
+          "range": "24\"",
+          "a": "12",
+          "bs": "4+",
+          "s": "6",
+          "ap": "-2",
+          "d": "2"
+        }
+      ],
+      "melee_weapons": [
+        {
+          "name": "Fixit\u2019s wrench",
+          "abilities": [
+            "extra attacks"
+          ],
+          "range": "Melee",
+          "a": "1",
+          "ws": "4+",
+          "s": "3",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Grabba dragga",
+          "abilities": [
+            "lance"
+          ],
+          "range": "Melee",
+          "a": "6",
+          "ws": "2+",
+          "s": "10",
+          "ap": "-2",
+          "d": "3"
+        },
+        {
+          "name": "Speeding bulk and flaming exhaust",
+          "abilities": [
+            "extra attacks"
+          ],
+          "range": "Melee",
+          "a": "6",
+          "ws": "2+",
+          "s": "5",
+          "ap": "-1",
+          "d": "1"
+        }
+      ]
+    },
+    "abilities": {
+      "core": [
+        "Deadly Demise D3 , Deep Strike , Lone Operative"
+      ],
+      "faction": [
+        "Waaagh!"
+      ],
+      "datasheet": [
+        {
+          "type": "rule",
+          "text": "At the start of your Command phase , this model regains up to D3 lost wounds.",
+          "name": "Fixit da Grot"
+        },
+        {
+          "type": "rule",
+          "text": "In your Command phase , select one of the abilities in the Throttlerokkit Shokka Engine section (see below). Until the start of your next Command phase, this model has that ability.",
+          "name": "Throttlerokkit Shokka Engine"
+        }
+      ],
+      "other": []
+    },
+    "unit_composition": [
+      {
+        "type": "list",
+        "items": [
+          "1 Wazdakka Gutsmek \u2013 EPIC HERO"
+        ]
+      },
+      {
+        "type": "statement",
+        "text": "1 grabba dragga; 1 psyko-gatler; 1 Fixit\u2019s wrench; 1 speeding bulk and flaming exhaust.",
+        "label": "This model is equipped with"
+      },
+      {
+        "type": "points",
+        "rows": [
+          {
+            "label": "1 model",
+            "points": "175"
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "MOUNTED",
+      "VEHICLE",
+      "SPEED FREEKS",
+      "EPIC HERO",
+      "SMOKE",
+      "CHARACTER",
+      "WAZDAKKA GUTSMEK"
+    ],
+    "faction_keywords": [
+      "ORKS"
+    ],
+    "sections": [
+      {
+        "title": "THROTTLEROKKIT SHOKKA ENGINE",
+        "entries": [
+          {
+            "type": "statement",
+            "text": "This unit is eligible to declare a charge in a turn in which it Advanced or Fell Back .",
+            "label": "Turbo Engine"
+          },
+          {
+            "type": "statement",
+            "text": "In your Command phase , if this unit is not within Engagement Range of one or more enemy units, you can remove it from the battlefield and place it into Strategic Reserves .",
+            "label": "Shokk Attack Engine"
+          },
+          {
+            "type": "statement",
+            "text": "Each time this unit Advances, do not make an Advance roll for it. Instead, until the end of the phase:",
+            "label": "Pulse Jet"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Add 6\" to the Move characteristic of models in this unit.",
+              "Models in this unit can move through models and terrain features ."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ABILITIES",
+        "entries": [
+          {
+            "type": "tagged_list",
+            "label": "CORE",
+            "items": [
+              "Deadly Demise D3 , Deep Strike , Lone Operative"
+            ]
+          },
+          {
+            "type": "tagged_list",
+            "label": "FACTION",
+            "items": [
+              "Waaagh!"
+            ]
+          },
+          {
+            "type": "rule",
+            "text": "At the start of your Command phase , this model regains up to D3 lost wounds.",
+            "name": "Fixit da Grot"
+          },
+          {
+            "type": "rule",
+            "text": "In your Command phase , select one of the abilities in the Throttlerokkit Shokka Engine section (see below). Until the start of your next Command phase, this model has that ability.",
+            "name": "Throttlerokkit Shokka Engine"
+          }
+        ]
+      },
+      {
+        "title": "UNIT COMPOSITION",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "1 Wazdakka Gutsmek \u2013 EPIC HERO"
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "1 grabba dragga; 1 psyko-gatler; 1 Fixit\u2019s wrench; 1 speeding bulk and flaming exhaust.",
+            "label": "This model is equipped with"
+          },
+          {
+            "type": "points",
+            "rows": [
+              {
+                "label": "1 model",
+                "points": "175"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "WAAAGH! WAZDAKKA",
+        "entries": [
+          {
+            "type": "text",
+            "text": "If this model is your WARLORD , WARBIKER units from your army have the BATTLELINE keyword."
+          }
+        ]
+      }
+    ],
+    "quality": {
+      "rawSectionTitles": [
+        "THROTTLEROKKIT SHOKKA ENGINE",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "WAAAGH! WAZDAKKA"
+      ],
+      "exportedSectionTitles": [
+        "THROTTLEROKKIT SHOKKA ENGINE",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "WAAAGH! WAZDAKKA"
+      ],
+      "missingExpectedSections": [],
+      "warnings": [],
+      "keywordColumnCount": 2
+    }
+  },
+  {
+    "exportSchemaVersion": 1,
+    "parserVersion": "2026-03-20-builder-fidelity-v2",
+    "source": {
       "url": "http://wahapedia.ru/wh40k10ed/factions/orks/Weirdboy",
       "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/orks/Weirdboy",
       "canonicalSourceId": "wahapedia:5a977af9b94fc3d968756300705d3e7e2122dbd9",
@@ -19403,8 +19660,8 @@
       "canonicalSourceId": "wahapedia:3470a250967f8b46155d5cb46dea4c310212920a",
       "faction_slug": "orks",
       "datasheet_slug": "Wurrboy",
-      "fetchedAt": "2026-03-29T17:24:25+00:00",
-      "contentHash": "4fc62f36e750e8c92a04a909e92d1f480a7086bf8af7370753c768bac3cd3077",
+      "fetchedAt": "2026-07-24T21:58:26+00:00",
+      "contentHash": "8b0b403c5b81daff57a4613fde06beee359df28b00987e3def0336df06d92ea6",
       "output_slug": "orks"
     },
     "name": "Wurrboy",
@@ -19460,7 +19717,7 @@
         },
         {
           "type": "rule",
-          "text": "In your opponent\u2019s Command phase , you can select one enemy unit within 18\" ofand visible to this PSYKER and roll one D6: on a 1, this PSYKER \u2019s unit suffers D3 mortal wounds ; on a 2+, until the start of your opponent\u2019s next Command phase, that enemy unit is confrazzled. While a unit is confrazzled, each time a Battle-shock or Leadership test is taken for it, subtract 2 from that test.",
+          "text": "In your opponent\u2019s Command phase , you can select one enemy unit within 18\" of and visible to this PSYKER and roll one D6: on a 1, this PSYKER \u2019s unit suffers D3 mortal wounds ; on a 2+, until the start of your opponent\u2019s next Command phase, that enemy unit is confrazzled. While a unit is confrazzled, each time a Battle-shock or Leadership test is taken for it, subtract 2 from that test.",
           "name": "Roar of Mork (Psychic)"
         }
       ],
@@ -19523,7 +19780,7 @@
           },
           {
             "type": "rule",
-            "text": "In your opponent\u2019s Command phase , you can select one enemy unit within 18\" ofand visible to this PSYKER and roll one D6: on a 1, this PSYKER \u2019s unit suffers D3 mortal wounds ; on a 2+, until the start of your opponent\u2019s next Command phase, that enemy unit is confrazzled. While a unit is confrazzled, each time a Battle-shock or Leadership test is taken for it, subtract 2 from that test.",
+            "text": "In your opponent\u2019s Command phase , you can select one enemy unit within 18\" of and visible to this PSYKER and roll one D6: on a 1, this PSYKER \u2019s unit suffers D3 mortal wounds ; on a 2+, until the start of your opponent\u2019s next Command phase, that enemy unit is confrazzled. While a unit is confrazzled, each time a Battle-shock or Leadership test is taken for it, subtract 2 from that test.",
             "name": "Roar of Mork (Psychic)"
           }
         ]

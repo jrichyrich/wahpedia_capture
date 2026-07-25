@@ -1,0 +1,233 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Servitors",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Servitors",
+    "canonicalSourceId": "wahapedia:505751464cd5861fc461730d67ce2996ce44ea6d",
+    "faction_slug": "adeptus-mechanicus",
+    "datasheet_slug": "Servitors",
+    "fetchedAt": "2026-07-25T01:18:34+00:00",
+    "contentHash": "509fd3b1b87713c0dda416f7858d935055b74b638b673c60011a88c361a989d7",
+    "output_slug": "adeptus-mechanicus"
+  },
+  "name": "Servitors",
+  "base_size": "\u230025mm",
+  "characteristics": {
+    "M": "6\"",
+    "T": "3",
+    "Sv": "4+",
+    "W": "1",
+    "Ld": "8+",
+    "OC": "0",
+    "Invulnerable Save": "6+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Heavy bolter",
+        "abilities": [
+          "heavy",
+          "sustained hits 1"
+        ],
+        "range": "36\"",
+        "a": "3",
+        "bs": "6+",
+        "s": "5",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Multi-melta",
+        "abilities": [
+          "heavy",
+          "melta 2"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "6+",
+        "s": "9",
+        "ap": "-4",
+        "d": "D6"
+      },
+      {
+        "name": "Plasma cannon \u2013 standard",
+        "abilities": [
+          "heavy",
+          "blast"
+        ],
+        "range": "36\"",
+        "a": "D3",
+        "bs": "6+",
+        "s": "7",
+        "ap": "-2",
+        "d": "1"
+      },
+      {
+        "name": "Plasma cannon \u2013 supercharge",
+        "abilities": [
+          "heavy",
+          "blast",
+          "hazardous"
+        ],
+        "range": "36\"",
+        "a": "D3",
+        "bs": "6+",
+        "s": "8",
+        "ap": "-3",
+        "d": "2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Servitor\u2019s servo-arm",
+        "abilities": [],
+        "range": "Melee",
+        "a": "1",
+        "ws": "5+",
+        "s": "8",
+        "ap": "-2",
+        "d": "3"
+      },
+      {
+        "name": "Servitor\u2019s tools",
+        "abilities": [],
+        "range": "Melee",
+        "a": "1",
+        "ws": "5+",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [],
+    "faction": [
+      "Doctrina Imperatives"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "While a TECH-PRIEST model is leading this unit, improve the Ballistic Skill and Weapon Skill characteristics of ranged and melee weapons equipped by SERVITOR models in this unit by 1.",
+        "name": "Mindlock"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "4 Servitors"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "Servitor\u2019s servo-arm.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "4 models",
+          "points": "50"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "IMPERIUM",
+    "CULT MECHANICUS",
+    "SERVITORS"
+  ],
+  "faction_keywords": [
+    "ADEPTUS MECHANICUS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Up to 2 models can each have their Servitor\u2019s servo-arm replaced with one of the following:",
+          "items": [
+            "1 heavy bolter and 1 Servitor\u2019s tools",
+            "1 multi-melta and 1 Servitor\u2019s tools",
+            "1 plasma cannon and 1 Servitor\u2019s tools"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Doctrina Imperatives"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "While a TECH-PRIEST model is leading this unit, improve the Ballistic Skill and Weapon Skill characteristics of ranged and melee weapons equipped by SERVITOR models in this unit by 1.",
+          "name": "Mindlock"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "4 Servitors"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "Servitor\u2019s servo-arm.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "4 models",
+              "points": "50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SERVITOR RETINUE",
+      "entries": [
+        {
+          "type": "text",
+          "text": "At the start of the Declare Battle Formations step, this unit can join one other unit from your army that is being led by a TECH-PRIEST ENGINSEER model (a unit cannot have more than one SERVITORS unit joined to it). If it does, until the end of the battle, every model in this unit counts as being part of that Bodyguard unit, and that Bodyguard unit\u2019s Starting Strength is increased accordingly."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "SERVITOR RETINUE"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "SERVITOR RETINUE"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Doomsday-Ark",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Doomsday-Ark",
+    "canonicalSourceId": "wahapedia:8fe6df459305493345601a9bee5e96400358021b",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Doomsday-Ark",
+    "fetchedAt": "2026-07-25T01:20:14+00:00",
+    "contentHash": "f7ae73b78f58f0ddc14cf767b082ddb89cc453e05d58170e30cccf04a80b04d9",
+    "output_slug": "necrons"
+  },
+  "name": "Doomsday Ark",
+  "base_size": "\u230060mm flying base",
+  "characteristics": {
+    "M": "10\"",
+    "T": "9",
+    "Sv": "3+",
+    "W": "14",
+    "Ld": "7+",
+    "OC": "5",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Doomsday cannon",
+        "abilities": [
+          "blast",
+          "heavy"
+        ],
+        "range": "72\"",
+        "a": "D6+1",
+        "bs": "3+",
+        "s": "18",
+        "ap": "-4",
+        "d": "4"
+      },
+      {
+        "name": "Gauss flayer array",
+        "abilities": [
+          "lethal hits",
+          "rapid fire 5"
+        ],
+        "range": "24\"",
+        "a": "5",
+        "bs": "3+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Armoured bulk",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D3"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your Movement phase , if this model Remains Stationary , until the end of the turn, its doomsday cannon has the [DEVASTATING WOUNDS] ability.",
+        "name": "Overwhelming Obliteration"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Doomsday Ark"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "doomsday cannon; 2 gauss flayer arrays; armoured bulk.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "200"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "FLY",
+    "DOOMSDAY ARK"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D3"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your Movement phase , if this model Remains Stationary , until the end of the turn, its doomsday cannon has the [DEVASTATING WOUNDS] ability.",
+          "name": "Overwhelming Obliteration"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Doomsday Ark"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "doomsday cannon; 2 gauss flayer arrays; armoured bulk.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DAMAGED: 1-5 WOUNDS REMAINING",
+      "entries": [
+        {
+          "type": "text",
+          "text": "While this model has 1-5 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll ."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-5 WOUNDS REMAINING"
+    ],
+    "exportedSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-5 WOUNDS REMAINING"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

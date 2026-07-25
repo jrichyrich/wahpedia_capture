@@ -69,6 +69,39 @@ class BuildSitemapManifestsTests(unittest.TestCase):
             ],
         )
 
+    def test_manifests_from_sitemap_supports_11th_and_rejects_landing_pages(self):
+        xml = """
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://wahapedia.ru/wh40k11ed/factions/aeldari/Ynnari-Venom</loc></url>
+          <url><loc>https://wahapedia.ru/wh40k11ed/factions/aeldari/asuryani</loc></url>
+          <url><loc>https://wahapedia.ru/wh40k10ed/factions/aeldari/Avatar-of-Khaine</loc></url>
+        </urlset>
+        """
+
+        manifests = build_sitemap_manifests.manifests_from_sitemap(
+            xml,
+            edition="wh40k11ed",
+        )
+
+        self.assertEqual(
+            manifests,
+            {
+                "aeldari": [
+                    {
+                        "name": "",
+                        "href": (
+                            "http://wahapedia.ru/wh40k11ed/"
+                            "factions/aeldari/Ynnari-Venom"
+                        ),
+                    }
+                ]
+            },
+        )
+        self.assertEqual(
+            build_sitemap_manifests.sitemap_url_for_edition("wh40k11ed"),
+            "https://wahapedia.ru/wh40k11ed/SiteMap.xml",
+        )
+
     def test_selected_manifests_rejects_noncanonical_output_slug(self):
         manifests = build_sitemap_manifests.manifests_from_sitemap(self.fixture_xml)
         with self.assertRaises(SystemExit) as context:

@@ -519,6 +519,8 @@ test("saveRosterToStorage persists payload and active id", () => {
         name: "Swordwind",
         builderSchemaVersion: 6,
         builderGeneratedAt: "2026-03-30T17:08:35+00:00",
+        datasetId: "wh40k11ed-transition",
+        catalogFingerprint: "catalog-a",
         army: legalArmy(),
         entries: [
             {
@@ -569,6 +571,8 @@ test("saveRosterToStorage persists payload and active id", () => {
     assert.equal(loaded.army.detachmentId, "battle-host");
     assert.equal(loaded.builderSchemaVersion, 6);
     assert.equal(loaded.builderGeneratedAt, "2026-03-30T17:08:35+00:00");
+    assert.equal(loaded.datasetId, "wh40k11ed-transition");
+    assert.equal(loaded.catalogFingerprint, "catalog-a");
     assert.equal(loaded.entries[0].embarkedInInstanceId, "entry-3");
     assert.equal(loaded.entries[1].attachedToInstanceId, "entry-1");
     assert.equal(loaded.entries[1].optionId, "1-model");
@@ -823,6 +827,33 @@ test("migrateSavedRosterDocument defaults army state for legacy rosters", () => 
     assert.equal(migrated.entries[0].enhancementId, null);
     assert.equal(migrated.builderSchemaVersion, null);
     assert.equal(migrated.builderGeneratedAt, null);
+    assert.equal(migrated.datasetId, null);
+    assert.equal(migrated.catalogFingerprint, null);
+});
+
+test("catalog fingerprints detect dataset changes without relying on timestamps", () => {
+    const catalog = sampleCatalog();
+    catalog.schemaVersion = 6;
+    catalog.generatedAt = "later-build";
+    catalog.catalogFingerprint = "catalog-current";
+    catalog.dataset = { datasetId: "wh40k11ed-transition" };
+    const resolved = Store.deriveResolvedRoster({
+        roster: {
+            factionSlug: "aeldari",
+            builderSchemaVersion: 6,
+            builderGeneratedAt: "older-build",
+            datasetId: "wh40k11ed-transition",
+            catalogFingerprint: "catalog-current",
+            army: legalArmy(),
+            entries: [],
+        },
+        catalog,
+        availableFactionSlugs: ["aeldari"],
+    });
+
+    assert.equal(resolved.compatibility.fingerprintMatches, true);
+    assert.equal(resolved.compatibility.datasetMatches, true);
+    assert.equal(resolved.compatibility.needsReview, false);
 });
 
 test("dedupeSavedRosters keeps the newest save per roster name and faction", () => {

@@ -22,6 +22,14 @@ class BuilderCatalogTests(unittest.TestCase):
                 "faction_slug": "aeldari",
                 "datasheet_slug": "Avatar-of-Khaine",
             },
+            "editionMetadata": {
+                "identityKey": "wahapedia:aeldari:Avatar-of-Khaine",
+                "effectiveEdition": "wh40k11ed",
+                "editionStatus": "native-target",
+                "baselineUrl": "http://wahapedia.ru/wh40k10ed/factions/aeldari/Avatar-of-Khaine",
+                "nativeUrl": "http://wahapedia.ru/wh40k11ed/factions/aeldari/Avatar-of-Khaine",
+                "nativeSitemapHash": "sitemap-hash",
+            },
             "name": "Avatar of Khaine",
             "base_size": "80mm",
             "characteristics": {
@@ -128,6 +136,12 @@ class BuilderCatalogTests(unittest.TestCase):
         self.assertFalse(diagnostics["manualWargear"])
         self.assertEqual(diagnostics["renderIssues"], [])
         self.assertFalse(unit["quality"]["hasMissingStats"])
+        self.assertEqual(unit["source"]["effectiveEdition"], "wh40k11ed")
+        self.assertEqual(unit["source"]["editionStatus"], "native-target")
+        self.assertEqual(
+            unit["source"]["identityKey"],
+            "wahapedia:aeldari:Avatar-of-Khaine",
+        )
 
     def test_parse_wargear_prompt_supports_fixed_replacements(self):
         fixed_replace = build_builder_catalog.parse_wargear_prompt(
@@ -234,6 +248,34 @@ class BuilderCatalogTests(unittest.TestCase):
         self.assertEqual(typo_missing_can["selectionMode"], "single")
         self.assertEqual(typo_missing_can["action"], "replace")
         self.assertEqual(typo_missing_can["choices"][0]["label"], "1 twin lascannon")
+
+    def test_parse_wargear_prompt_supports_cadian_recon_options(self):
+        direct_replacement = build_builder_catalog.parse_wargear_prompt(
+            "One Recon Trooper can replace their lasgun with 1 autostubber."
+        )
+        self.assertEqual(direct_replacement["selectionMode"], "allocation")
+        self.assertEqual(direct_replacement["action"], "replace")
+        self.assertEqual(direct_replacement["actor"], "Recon Trooper")
+        self.assertEqual(direct_replacement["target"], "lasgun")
+        self.assertEqual(
+            direct_replacement["allocationLimit"],
+            {"kind": "static", "max": 1},
+        )
+        self.assertEqual(
+            direct_replacement["choices"][0]["label"],
+            "1 autostubber",
+        )
+
+        either_or = build_builder_catalog.parse_wargear_prompt(
+            "You can select one of the following options:",
+            [
+                "Up to one Recon Trooper can replace their lasgun with 1 long-las.",
+                "Up to two Recon Troopers can form a weapons team.",
+            ],
+        )
+        self.assertEqual(either_or["selectionMode"], "single")
+        self.assertEqual(either_or["target"], "unit")
+        self.assertEqual(len(either_or["choices"]), 2)
 
     def test_parse_wargear_prompt_supports_capped_inline_and_any_of_equips(self):
         capped_inline = build_builder_catalog.parse_wargear_prompt(
@@ -578,6 +620,10 @@ class BuilderCatalogTests(unittest.TestCase):
             self.assertEqual(manifest["report"]["totals"]["rulesWarningFactionCount"], 0)
             self.assertEqual(manifest["report"]["totals"]["sourceCardCopiedCount"], 1)
             self.assertEqual(manifest["report"]["totals"]["sourceCardMissingCount"], 1)
+            self.assertEqual(
+                manifest["dataset"]["datasetId"],
+                "wh40k10ed-stable",
+            )
             self.assertTrue((output_root / "catalogs" / "test-faction.json").exists())
             self.assertTrue((output_root / "reports" / "build-report.json").exists())
             self.assertTrue((output_root / "manifest.json").exists())
@@ -586,6 +632,13 @@ class BuilderCatalogTests(unittest.TestCase):
             self.assertEqual(manifest["factions"][0]["sourceCardMissingCount"], 1)
             catalog = json.loads((output_root / "catalogs" / "test-faction.json").read_text(encoding="utf-8"))
             self.assertEqual(catalog["schemaVersion"], 6)
+            self.assertEqual(catalog["dataset"]["datasetId"], "wh40k10ed-stable")
+            self.assertEqual(catalog["edition"]["statusCounts"], {"baseline": 2})
+            self.assertEqual(len(catalog["catalogFingerprint"]), 64)
+            self.assertEqual(
+                manifest["factions"][0]["catalogFingerprint"],
+                catalog["catalogFingerprint"],
+            )
             self.assertEqual(catalog["rules"]["armyRules"][0]["name"], "Martial Ka'tah")
             self.assertEqual(catalog["rules"]["detachments"][0]["enhancements"][0]["points"], 25)
             self.assertEqual(catalog["rules"]["detachments"][0]["enhancements"][0]["keywordHints"], ["ADEPTUS CUSTODES"])

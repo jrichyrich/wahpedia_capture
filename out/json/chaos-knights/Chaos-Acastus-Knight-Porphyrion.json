@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:72f67f78534cdbb65d36002e316255ce011c8257",
     "faction_slug": "chaos-knights",
     "datasheet_slug": "Chaos-Acastus-Knight-Porphyrion",
-    "fetchedAt": "2026-05-27T18:15:33+00:00",
-    "contentHash": "63383d888eb28c5550a31a9982010596c22de23f227d766a29a711717bceed6b",
+    "fetchedAt": "2026-07-24T21:54:44+00:00",
+    "contentHash": "86af56380353b1d9323ae0ccefafdab52edcc39e34a5bee328a906e7bb3a19ec",
     "output_slug": "chaos-knights"
   },
   "name": "Chaos Acastus Knight Porphyrion",
@@ -39,8 +39,7 @@
         "abilities": [
           "blast",
           "heavy",
-          "indirect",
-          "fire"
+          "indirect fire"
         ],
         "range": "48\"",
         "a": "D6+6",
@@ -52,8 +51,7 @@
       {
         "name": "Helios defence missiles",
         "abilities": [
-          "anti-fly",
-          "2+",
+          "anti-fly 2+",
           "heavy"
         ],
         "range": "48\"",
@@ -105,14 +103,13 @@
       "Deadly Demise 2D6"
     ],
     "faction": [
-      "Harbingers of Dread",
-      "Super-heavy Walker"
+      "Harbingers of Dread , Super-heavy Walker"
     ],
     "datasheet": [
       {
         "type": "rule",
-        "name": "Bastion of Firepower",
-        "text": "Each time this model Remains Stationary, until the end of the turn, ranged weapons equipped by this model have the [LETHAL HITS] ability."
+        "text": "Each time this model Remains Stationary , until the end of the turn, ranged weapons equipped by this model have the [LETHAL HITS] ability.",
+        "name": "Bastion of Firepower"
       }
     ],
     "other": []
@@ -126,8 +123,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "2 Acastus autocannons; Acastus ironstorm missile pod; 2 twin magna lascannons; titanic feet."
+      "text": "2 Acastus autocannons; Acastus ironstorm missile pod; 2 twin magna lascannons; titanic feet.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -156,8 +153,17 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
-          "type": "text",
-          "text": "This model\u2019s 2 Acastus autocannons can each be replaced with one of the following: 2 lascannons 1 Acastus autocannon and 1 lascannon This model\u2019s Acastus ironstorm missile pod can be replaced with 1 helios defence missiles."
+          "type": "option_group",
+          "label": "This model\u2019s 2 Acastus autocannons can each be replaced with one of the following:",
+          "items": [
+            "2 lascannons",
+            "1 Acastus autocannon and 1 lascannon"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "This model\u2019s Acastus ironstorm missile pod can be replaced with 1 helios defence missiles.",
+          "items": []
         }
       ]
     },
@@ -175,14 +181,13 @@
           "type": "tagged_list",
           "label": "FACTION",
           "items": [
-            "Harbingers of Dread",
-            "Super-heavy Walker"
+            "Harbingers of Dread , Super-heavy Walker"
           ]
         },
         {
           "type": "rule",
-          "name": "Bastion of Firepower",
-          "text": "Each time this model Remains Stationary, until the end of the turn, ranged weapons equipped by this model have the [LETHAL HITS] ability."
+          "text": "Each time this model Remains Stationary , until the end of the turn, ranged weapons equipped by this model have the [LETHAL HITS] ability.",
+          "name": "Bastion of Firepower"
         }
       ]
     },
@@ -197,8 +202,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "2 Acastus autocannons; Acastus ironstorm missile pod; 2 twin magna lascannons; titanic feet."
+          "text": "2 Acastus autocannons; Acastus ironstorm missile pod; 2 twin magna lascannons; titanic feet.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -212,11 +217,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-10 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1-10 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1-10 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -226,18 +231,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-10 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-10 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }

@@ -1,0 +1,210 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Venerable-Contemptor-Dreadnought",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Venerable-Contemptor-Dreadnought",
+    "canonicalSourceId": "wahapedia:62c88b39f08e02a45cca68aba4a3b4ec2a007f86",
+    "faction_slug": "adeptus-custodes",
+    "datasheet_slug": "Venerable-Contemptor-Dreadnought",
+    "fetchedAt": "2026-07-25T01:18:25+00:00",
+    "contentHash": "1179fa3f3236c0013341a98393946e632fc1ca85e8c90cd0c46992ac9b5c7dff",
+    "output_slug": "adeptus-custodes"
+  },
+  "name": "Venerable Contemptor Dreadnought",
+  "base_size": "\u230060mm",
+  "characteristics": {
+    "M": "6\"",
+    "T": "9",
+    "Sv": "2+",
+    "W": "10",
+    "Ld": "6+",
+    "OC": "3",
+    "Invulnerable Save": "5+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Combi-bolter",
+        "abilities": [
+          "rapid fire 2"
+        ],
+        "range": "24\"",
+        "a": "2",
+        "bs": "2+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Kheres-pattern assault cannon",
+        "abilities": [
+          "devastating wounds"
+        ],
+        "range": "24\"",
+        "a": "6",
+        "bs": "2+",
+        "s": "7",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Multi-melta",
+        "abilities": [
+          "melta 2"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "2+",
+        "s": "9",
+        "ap": "-4",
+        "d": "D6"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Contemptor combat weapon",
+        "abilities": [],
+        "range": "Melee",
+        "a": "5",
+        "ws": "2+",
+        "s": "12",
+        "ap": "-2",
+        "d": "3"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1"
+    ],
+    "faction": [
+      "Martial Ka\u2019tah"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "The first time this model is destroyed, remove it from play without resolving its",
+        "name": "Unyielding Ancient"
+      },
+      {
+        "type": "rule",
+        "text": "ability. Then, at the end of the phase, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed and not within Engagement Range of any enemy units, with D6 wounds remaining.",
+        "name": "Deadly Demise"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Venerable Contemptor Dreadnought"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "combi-bolter; multi-melta; Contemptor combat weapon.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "170"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "WALKER",
+    "IMPERIUM",
+    "VENERABLE CONTEMPTOR DREADNOUGHT"
+  ],
+  "faction_keywords": [
+    "ADEPTUS CUSTODES"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s multi-melta can be replaced with 1 Kheres-pattern assault cannon.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Martial Ka\u2019tah"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "The first time this model is destroyed, remove it from play without resolving its",
+          "name": "Unyielding Ancient"
+        },
+        {
+          "type": "rule",
+          "text": "ability. Then, at the end of the phase, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed and not within Engagement Range of any enemy units, with D6 wounds remaining.",
+          "name": "Deadly Demise"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Venerable Contemptor Dreadnought"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "combi-bolter; multi-melta; Contemptor combat weapon.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "170"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

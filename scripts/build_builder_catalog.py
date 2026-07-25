@@ -8,10 +8,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 try:
-    from datasheet_schema import EXPORT_SCHEMA_VERSION, PARSER_VERSION
+    from datasheet_schema import EXPORT_SCHEMA_VERSION, PARSER_VERSION, stable_json_hash
 except ModuleNotFoundError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from datasheet_schema import EXPORT_SCHEMA_VERSION, PARSER_VERSION
+    from datasheet_schema import EXPORT_SCHEMA_VERSION, PARSER_VERSION, stable_json_hash
 
 
 SCHEMA_VERSION = 6
@@ -150,6 +150,33 @@ def load_export_manifest(source_root: Path) -> dict[str, object]:
     if not isinstance(manifest, dict) or not isinstance(manifest.get("records"), list):
         raise ValueError(f"Export manifest has unexpected shape: {manifest_path}")
     return manifest
+
+
+def load_dataset_metadata(source_root: Path) -> dict[str, object]:
+    composition_path = source_root.parent / "composition-manifest.json"
+    if not composition_path.exists():
+        return {
+            "datasetId": "wh40k10ed-stable",
+            "datasetLabel": "10th Edition Stable",
+            "baselineEdition": "wh40k10ed",
+            "targetEdition": None,
+            "compositionFingerprint": None,
+            "rules": {
+                "effectiveEdition": "wh40k10ed",
+                "editionStatus": "baseline",
+            },
+        }
+    payload = json.loads(composition_path.read_text(encoding="utf-8"))
+    return {
+        "datasetId": payload.get("datasetId"),
+        "datasetLabel": payload.get("datasetLabel"),
+        "baselineEdition": payload.get("baselineEdition"),
+        "targetEdition": payload.get("targetEdition"),
+        "compositionFingerprint": payload.get("compositionFingerprint"),
+        "statusCounts": payload.get("statusCounts", {}),
+        "candidateCount": payload.get("candidateCount", 0),
+        "rules": payload.get("rules", {}),
+    }
 
 
 def filter_export_manifest_records(
@@ -700,6 +727,27 @@ def parse_wargear_prompt(text: str, items: list[str] | None = None) -> dict[str,
         )
         return result
 
+    select_one_wrapper_match = re.match(
+        r"^(?:You|This unit) can select one of the following options?(?:\*|:|\.)*$",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if select_one_wrapper_match and items:
+        result.update(
+            {
+                "target": "unit",
+                "actor": "unit",
+                "action": None,
+                "selectionMode": "single",
+                "choices": [
+                    normalize_wrapper_choice(item)
+                    for item in items
+                    if normalize_space(item)
+                ],
+            }
+        )
+        return result
+
     capped_inline_equip_match = re.match(
         rf"^(?:This model|It) can be equipped with up to ({NUMBER_PATTERN}) (.+?)(?:\*|:|\.)*$",
         text,
@@ -1092,6 +1140,18 @@ def parse_wargear_prompt(text: str, items: list[str] | None = None) -> dict[str,
             lambda _match: "allocation",
             lambda match: normalize_space(match.group(2)),
             lambda match: {"kind": "static", "max": parse_number_token(match.group(1))},
+        ),
+        (
+            rf"^(?:Up to )?({NUMBER_PATTERN}) (models|.+?) can (?:each )?replace their (.+?) with ((?:{NUMBER_PATTERN}) .+?)(?:\*|:|\.)*$",
+            "replace",
+            lambda match: normalize_space(match.group(3)),
+            lambda match: [normalize_inline_choice(match.group(4))],
+            lambda _match: "allocation",
+            lambda match: singularize_actor(match.group(2)),
+            lambda match: {
+                "kind": "static",
+                "max": parse_number_token(match.group(1)),
+            },
         ),
         (
             r"^Each model can have each (.+?) it is equipped with replaced with one of the following(?:\*|:|\.)*$",
@@ -1575,6 +1635,11 @@ def normalize_card(faction_slug: str, card: dict[str, object]) -> tuple[dict[str
     composition = build_composition(card.get("unit_composition", []))
     wargear = build_wargear(card)
     source = card.get("source", {})
+    edition_metadata = (
+        card.get("editionMetadata", {})
+        if isinstance(card.get("editionMetadata"), dict)
+        else {}
+    )
 
     normalized = {
         "unitId": unit_id_from_card(card),
@@ -1589,6 +1654,12 @@ def normalize_card(faction_slug: str, card: dict[str, object]) -> tuple[dict[str
             "outputSlug": source.get("output_slug") or faction_slug,
             "fetchedAt": source.get("fetchedAt"),
             "contentHash": source.get("contentHash"),
+            "identityKey": edition_metadata.get("identityKey"),
+            "effectiveEdition": edition_metadata.get("effectiveEdition") or "wh40k10ed",
+            "editionStatus": edition_metadata.get("editionStatus") or "baseline",
+            "baselineUrl": edition_metadata.get("baselineUrl"),
+            "nativeUrl": edition_metadata.get("nativeUrl"),
+            "nativeSitemapHash": edition_metadata.get("nativeSitemapHash"),
         },
         "baseSize": card.get("base_size"),
         "stats": {
@@ -1788,6 +1859,26 @@ def build_faction_catalog(
     if source_parent_slug:
         catalog["faction"]["parentSlug"] = source_parent_slug
         catalog["faction"]["parentName"] = slug_to_title(source_parent_slug)
+    edition_counts = Counter(
+        str(unit.get("source", {}).get("editionStatus") or "baseline")
+        for unit in units
+    )
+    catalog["edition"] = {
+        "statusCounts": dict(sorted(edition_counts.items())),
+        "hasNativeTargetCards": any(
+            status in {"native-target", "native-added"}
+            for status in edition_counts
+        ),
+        "hasCarriedForwardCards": bool(edition_counts.get("carried-forward")),
+    }
+    catalog["catalogFingerprint"] = stable_json_hash(
+        {
+            "schemaVersion": SCHEMA_VERSION,
+            "faction": catalog["faction"],
+            "rules": rules,
+            "units": units,
+        }
+    )
     output_path.write_text(json.dumps(catalog, indent=2), encoding="utf-8")
     return catalog
 
@@ -1970,6 +2061,7 @@ def build_all(
     available_factions = sorted(path.name for path in source_root.iterdir() if path.is_dir())
     target_factions = factions or available_factions
     record_lookup = validate_export_contract(source_root, target_factions)
+    dataset_metadata = load_dataset_metadata(source_root)
 
     manifest_factions = []
     report_factions = []
@@ -2000,6 +2092,7 @@ def build_all(
             output_catalog_path,
             faction_rules_root=faction_rules_root,
         )
+        catalog["dataset"] = dataset_metadata
         built_catalogs.append(catalog)
         build_info = catalog["build"]
         rules_warning_count = len(build_info.get("rulesWarnings", []))
@@ -2012,6 +2105,8 @@ def build_all(
                 "name": catalog["faction"]["name"],
                 "unitCount": catalog["faction"]["unitCount"],
                 "catalogFile": f"catalogs/{faction_slug}.json",
+                "catalogFingerprint": catalog["catalogFingerprint"],
+                "edition": catalog["edition"],
                 "missingStatsCount": len(build_info["missingStats"]),
                 "manualSelectionCount": len(build_info["manualSelectionUnits"]),
                 "manualWargearCount": len(build_info["manualWargearUnits"]),
@@ -2095,6 +2190,23 @@ def build_all(
             "configuredOnlyPreviewCount": configured_only_count,
             "sourceImagePreviewCount": source_image_count,
         }
+        rules_metadata = dict(dataset_metadata.get("rules", {}))
+        if catalog["build"].get("rulesWarnings"):
+            rules_metadata = {
+                "effectiveEdition": None,
+                "editionStatus": "unavailable",
+            }
+        catalog["edition"]["rules"] = rules_metadata
+        catalog["catalogFingerprint"] = stable_json_hash(
+            {
+                "schemaVersion": SCHEMA_VERSION,
+                "faction": catalog["faction"],
+                "dataset": catalog.get("dataset", {}),
+                "edition": catalog["edition"],
+                "rules": catalog["rules"],
+                "units": catalog["units"],
+            }
+        )
 
         catalog_path = catalog_dir / f"{faction_slug}.json"
         catalog_path.write_text(json.dumps(catalog, indent=2), encoding="utf-8")
@@ -2106,6 +2218,9 @@ def build_all(
         catalog = next((item for item in built_catalogs if item["faction"]["slug"] == faction["slug"]), None)
         support_summary = catalog.get("build", {}).get("supportSummary", {}) if catalog else {}
         faction["supportSummary"] = support_summary
+        if catalog:
+            faction["catalogFingerprint"] = catalog.get("catalogFingerprint")
+            faction["edition"] = catalog.get("edition", {})
         total_ready_units += int(support_summary.get("readyUnitCount", 0) or 0)
         total_partial_units += int(support_summary.get("partialUnitCount", 0) or 0)
         total_incompatible_units += int(support_summary.get("incompatibleUnitCount", 0) or 0)
@@ -2123,6 +2238,7 @@ def build_all(
     manifest = {
         "schemaVersion": SCHEMA_VERSION,
         "generatedAt": utc_now(),
+        "dataset": dataset_metadata,
         "sourceRoot": str(source_root.resolve()),
         "sourceCardsRoot": str(source_cards_root.resolve()),
         "catalogRoot": "catalogs",
@@ -2181,6 +2297,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--faction-rules-root", default=str(default_faction_rules_root()))
     parser.add_argument("--faction", action="append", dest="factions")
     parser.add_argument("--clean", action="store_true")
+    parser.add_argument(
+        "--skip-publish-source-cards",
+        action="store_true",
+        help="Publish catalogs and reports without duplicating source PNGs.",
+    )
     return parser.parse_args()
 
 
@@ -2195,7 +2316,8 @@ def main() -> None:
         faction_rules_root=Path(args.faction_rules_root),
     )
     publish_docs_data(Path(args.output_root), Path(args.docs_data_root))
-    publish_source_cards(Path(args.docs_data_root), Path(args.source_cards_root))
+    if not args.skip_publish_source_cards:
+        publish_source_cards(Path(args.docs_data_root), Path(args.source_cards_root))
     totals = manifest["report"]["totals"]
     print(
         f"Built {totals['unitCount']} units across {totals['factionCount']} factions into {args.output_root}"

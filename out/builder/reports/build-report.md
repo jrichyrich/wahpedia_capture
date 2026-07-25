@@ -1,19 +1,19 @@
 # Builder Catalog Build Report
 
-- Generated at: 2026-05-27T18:16:12+00:00
+- Generated at: 2026-07-25T02:45:34+00:00
 - Source root: `/Users/jasricha/Documents/Github_Personal/wahpedia_capture/out/json`
 - Factions imported: 17
-- Total units: 1516
+- Total units: 1524
 - Units with missing stats: 0
 - Manual selection units: 1
 - Units with manual wargear: 6
 - Units with render issues: 0
 - Factions with rules warnings: 0
-- Ready units: 1431
-- Partial-support units: 85
-- Configured-only preview units: 78
-- Source cards copied: 1438
-- Source cards missing: 78
+- Ready units: 1440
+- Partial-support units: 84
+- Configured-only preview units: 77
+- Source cards copied: 1447
+- Source cards missing: 77
 
 ## Factions
 
@@ -50,16 +50,16 @@
 ### Astra Militarum
 
 - Catalog: `catalogs/astra-militarum.json`
-- Units: 128
+- Units: 134
 - Missing stats: 0
 - Manual selection units: 0
 - Manual wargear units: 0
 - Render issue units: 0
 - Rules warnings: 0
-- Ready units: 128
+- Ready units: 134
 - Partial-support units: 0
 - Configured-only preview units: 0
-- Source cards copied: 128
+- Source cards copied: 134
 - Source cards missing: 0
 
 ### Blood Angels
@@ -142,16 +142,16 @@
 ### Imperial Agents
 
 - Catalog: `catalogs/imperial-agents.json`
-- Units: 45
+- Units: 46
 - Missing stats: 0
 - Manual selection units: 0
 - Manual wargear units: 6
 - Render issue units: 0
 - Rules warnings: 0
-- Ready units: 39
+- Ready units: 40
 - Partial-support units: 6
 - Configured-only preview units: 0
-- Source cards copied: 45
+- Source cards copied: 46
 - Source cards missing: 0
 
 ### Imperial Knights
@@ -188,16 +188,16 @@
 ### Orks
 
 - Catalog: `catalogs/orks.json`
-- Units: 86
+- Units: 87
 - Missing stats: 0
 - Manual selection units: 0
 - Manual wargear units: 0
 - Render issue units: 0
 - Rules warnings: 0
-- Ready units: 86
+- Ready units: 87
 - Partial-support units: 0
 - Configured-only preview units: 0
-- Source cards copied: 86
+- Source cards copied: 87
 - Source cards missing: 0
 
 ### Space Marines
@@ -256,11 +256,11 @@
 - Manual wargear units: 0
 - Render issue units: 0
 - Rules warnings: 0
-- Ready units: 92
-- Partial-support units: 78
-- Configured-only preview units: 78
-- Source cards copied: 92
-- Source cards missing: 78
+- Ready units: 93
+- Partial-support units: 77
+- Configured-only preview units: 77
+- Source cards copied: 93
+- Source cards missing: 77
 
 ### World Eaters
 

@@ -233,6 +233,10 @@ def find_datasheet_card(soup: BeautifulSoup) -> Tag:
 
 def parse_characteristics(card: Tag) -> dict[str, str]:
     data = {}
+    canonical_names = {
+        "SV": "Sv",
+        "LD": "Ld",
+    }
     wrap = card.select_one("div.dsProfileBaseWrap")
     if not wrap:
         return data
@@ -242,7 +246,10 @@ def parse_characteristics(card: Tag) -> dict[str, str]:
         value = item.select_one("div.dsCharValue")
         if not name or not value:
             continue
-        data[normalize_space(name.get_text())] = normalize_space(value.get_text())
+        parsed_name = normalize_space(name.get_text())
+        data[canonical_names.get(parsed_name.upper(), parsed_name)] = normalize_space(
+            value.get_text()
+        )
 
     invul = card.select_one("div.dsInvulWrap div.dsCharInvulValue")
     if invul:
@@ -745,7 +752,11 @@ def parse_keywords(card: Tag) -> dict[str, list[str]]:
 
     def split_keywords(text: str, prefix: str) -> list[str]:
         value = normalize_space(text.replace(prefix, "", 1))
-        return [normalize_space(item) for item in re.split(r"\s*,\s*", value) if normalize_space(item)]
+        return [
+            normalize_space(item)
+            for item in re.split(r"\s*[,;]\s*", value)
+            if normalize_space(item)
+        ]
 
     return {
         "keywords": split_keywords(left_text, "KEYWORDS:"),

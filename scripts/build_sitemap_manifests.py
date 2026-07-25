@@ -3,7 +3,6 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 import requests
@@ -11,15 +10,30 @@ import urllib3
 from bs4 import BeautifulSoup
 
 try:
-    from datasheet_schema import normalize_source_url
+    from datasheet_schema import (
+        SUPPORTED_WAHAPEDIA_EDITIONS,
+        normalize_source_url,
+        wahapedia_datasheet_url_parts,
+    )
     from wahapedia_fetch import BrowserFetchSession, fetch_html as fetch_wahapedia_html, reader_fetch_markdown
 except ModuleNotFoundError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from datasheet_schema import normalize_source_url
+    from datasheet_schema import (
+        SUPPORTED_WAHAPEDIA_EDITIONS,
+        normalize_source_url,
+        wahapedia_datasheet_url_parts,
+    )
     from wahapedia_fetch import BrowserFetchSession, fetch_html as fetch_wahapedia_html, reader_fetch_markdown
 
 
-DEFAULT_SITEMAP_URL = "https://wahapedia.ru/wh40k10ed/SiteMap.xml"
+DEFAULT_EDITION = "wh40k10ed"
+DEFAULT_SITEMAP_URL = f"https://wahapedia.ru/{DEFAULT_EDITION}/SiteMap.xml"
+
+
+def sitemap_url_for_edition(edition: str) -> str:
+    if edition not in SUPPORTED_WAHAPEDIA_EDITIONS:
+        raise ValueError(f"Unsupported Wahapedia edition: {edition}")
+    return f"https://wahapedia.ru/{edition}/SiteMap.xml"
 
 
 def parse_args() -> argparse.Namespace:
@@ -38,9 +52,14 @@ def parse_args() -> argparse.Namespace:
         help="Directory where <slug>-links.json files will be written.",
     )
     parser.add_argument(
+        "--edition",
+        choices=sorted(SUPPORTED_WAHAPEDIA_EDITIONS),
+        default=DEFAULT_EDITION,
+        help="Wahapedia edition path used for sitemap and fallback URLs.",
+    )
+    parser.add_argument(
         "--sitemap-url",
-        default=DEFAULT_SITEMAP_URL,
-        help="Override the sitemap URL for testing or alternate sources.",
+        help="Override the edition-derived sitemap URL for testing or alternate sources.",
     )
     parser.add_argument(
         "--fetch-backend",
@@ -64,11 +83,21 @@ def fetch_sitemap_xml(url: str) -> str:
         return response.text
 
 
-def datasheets_url_for_slug(faction_slug: str) -> str:
-    return f"http://wahapedia.ru/wh40k10ed/factions/{faction_slug}/datasheets.html"
+def datasheets_url_for_slug(
+    faction_slug: str,
+    edition: str = DEFAULT_EDITION,
+) -> str:
+    if edition not in SUPPORTED_WAHAPEDIA_EDITIONS:
+        raise ValueError(f"Unsupported Wahapedia edition: {edition}")
+    return f"http://wahapedia.ru/{edition}/factions/{faction_slug}/datasheets.html"
 
 
-def manifest_from_datasheets_page(faction_slug: str, html_text: str) -> list[dict[str, str]]:
+def manifest_from_datasheets_page(
+    faction_slug: str,
+    html_text: str,
+    *,
+    edition: str = DEFAULT_EDITION,
+) -> list[dict[str, str]]:
     soup = BeautifulSoup(html_text, "html.parser")
     army_list = soup.select_one("#tooltip_contentArmyList")
     if not army_list:
@@ -84,7 +113,7 @@ def manifest_from_datasheets_page(faction_slug: str, html_text: str) -> list[dic
         normalized = normalize_source_url(href)
         if not normalized:
             continue
-        if canonical_faction_slug(normalized) != faction_slug:
+        if canonical_faction_slug(normalized, edition=edition) != faction_slug:
             continue
         urls.append(normalized)
     return manifest_entries_for_urls(urls)
@@ -94,7 +123,12 @@ def slug_from_title(title: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", title).strip("-")
 
 
-def manifest_from_reader_markdown(faction_slug: str, markdown_text: str) -> list[dict[str, str]]:
+def manifest_from_reader_markdown(
+    faction_slug: str,
+    markdown_text: str,
+    *,
+    edition: str = DEFAULT_EDITION,
+) -> list[dict[str, str]]:
     lines = [line.strip() for line in markdown_text.splitlines()]
     collecting = False
     names: list[str] = []
@@ -116,7 +150,9 @@ def manifest_from_reader_markdown(faction_slug: str, markdown_text: str) -> list
         names.append(line)
 
     urls = [
-        normalize_source_url(f"http://wahapedia.ru/wh40k10ed/factions/{faction_slug}/{slug_from_title(name)}")
+        normalize_source_url(
+            f"http://wahapedia.ru/{edition}/factions/{faction_slug}/{slug_from_title(name)}"
+        )
         for name in names
         if slug_from_title(name)
     ]
@@ -127,6 +163,7 @@ def fallback_manifests_from_datasheets_pages(
     requested_slugs: list[str],
     *,
     fetch_backend: str,
+    edition: str = DEFAULT_EDITION,
 ) -> dict[str, list[dict[str, str]]]:
     cleaned_slugs = [slug.strip() for slug in requested_slugs if slug.strip()]
     if not cleaned_slugs:
@@ -136,7 +173,7 @@ def fallback_manifests_from_datasheets_pages(
     browser_session: BrowserFetchSession | None = None
     try:
         for slug in cleaned_slugs:
-            datasheets_url = datasheets_url_for_slug(slug)
+            datasheets_url = datasheets_url_for_slug(slug, edition)
             entries = []
             try:
                 if browser_session is None:
@@ -147,10 +184,18 @@ def fallback_manifests_from_datasheets_pages(
                     browser_session=browser_session,
                     wait_css="#tooltip_contentArmyList a",
                 )
-                entries = manifest_from_datasheets_page(slug, html_text)
+                entries = manifest_from_datasheets_page(
+                    slug,
+                    html_text,
+                    edition=edition,
+                )
             except Exception:
                 _, markdown_text = reader_fetch_markdown(datasheets_url)
-                entries = manifest_from_reader_markdown(slug, markdown_text)
+                entries = manifest_from_reader_markdown(
+                    slug,
+                    markdown_text,
+                    edition=edition,
+                )
             if not entries:
                 raise SystemExit(f"No datasheet links discovered for {slug}.")
             manifests[slug] = entries
@@ -172,21 +217,24 @@ def sitemap_urls(xml_text: str) -> list[str]:
     ]
 
 
-def canonical_faction_slug(url: str) -> str | None:
-    parts = [part for part in urlsplit(url).path.split("/") if part]
-    if len(parts) != 4:
+def canonical_faction_slug(
+    url: str,
+    *,
+    edition: str = DEFAULT_EDITION,
+) -> str | None:
+    parts = wahapedia_datasheet_url_parts(url)
+    if parts is None:
         return None
-    if parts[0] != "wh40k10ed" or parts[1] != "factions":
-        return None
-    if not parts[2].strip() or not parts[3].strip():
+    url_edition, faction_slug, datasheet_slug = parts
+    if url_edition != edition:
         return None
     # Wahapedia also exposes lowercase faction subsection pages such as
     # /factions/aeldari/asuryani. Datasheet slugs are title-cased and may
     # include digits or non-ASCII uppercase characters, so reject all-lowercase
     # terminal path segments here.
-    if not any(character.isupper() for character in parts[3]):
+    if not any(character.isupper() for character in datasheet_slug):
         return None
-    return parts[2]
+    return faction_slug
 
 
 def manifest_entries_for_urls(urls: list[str]) -> list[dict[str, str]]:
@@ -194,10 +242,14 @@ def manifest_entries_for_urls(urls: list[str]) -> list[dict[str, str]]:
     return [{"name": "", "href": url} for url in normalized_urls]
 
 
-def manifests_from_sitemap(xml_text: str) -> dict[str, list[dict[str, str]]]:
+def manifests_from_sitemap(
+    xml_text: str,
+    *,
+    edition: str = DEFAULT_EDITION,
+) -> dict[str, list[dict[str, str]]]:
     grouped_urls: dict[str, list[str]] = {}
     for url in sitemap_urls(xml_text):
-        faction_slug = canonical_faction_slug(url)
+        faction_slug = canonical_faction_slug(url, edition=edition)
         if not faction_slug:
             continue
         grouped_urls.setdefault(faction_slug, []).append(url)
@@ -241,16 +293,21 @@ def write_manifests(
 
 def main() -> int:
     args = parse_args()
+    sitemap_url = args.sitemap_url or sitemap_url_for_edition(args.edition)
     try:
         if args.fetch_backend == "browser":
             raise RuntimeError("Browser backend requested for sitemap manifest generation.")
-        manifests = manifests_from_sitemap(fetch_sitemap_xml(args.sitemap_url))
+        manifests = manifests_from_sitemap(
+            fetch_sitemap_xml(sitemap_url),
+            edition=args.edition,
+        )
     except Exception:
         if args.fetch_backend == "requests":
             raise
         manifests = fallback_manifests_from_datasheets_pages(
             args.output_slug,
             fetch_backend=args.fetch_backend,
+            edition=args.edition,
         )
     selected = selected_manifests(manifests, args.output_slug)
     if not selected:

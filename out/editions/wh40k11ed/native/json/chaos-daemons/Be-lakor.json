@@ -1,0 +1,265 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor",
+    "canonicalSourceId": "wahapedia:918fd100b7287fff43868e3a5c95d6d61457f4b3",
+    "faction_slug": "chaos-daemons",
+    "datasheet_slug": "Be-lakor",
+    "fetchedAt": "2026-07-25T01:18:42+00:00",
+    "contentHash": "2bdc3db632af2ec4d5d043dac580540dd1884225bf66e51b0937e528f3ff7bb6",
+    "output_slug": "chaos-daemons"
+  },
+  "name": "Be\u2019lakor",
+  "base_size": "\u2300100mm",
+  "characteristics": {
+    "M": "12\"",
+    "T": "11",
+    "Sv": "3+",
+    "W": "20",
+    "Ld": "6+",
+    "OC": "5",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Betraying Shades \u2013 witchfire",
+        "abilities": [
+          "devastating wounds",
+          "ignores cover",
+          "psychic"
+        ],
+        "range": "18\"",
+        "a": "9",
+        "bs": "2+",
+        "s": "5",
+        "ap": "-2",
+        "d": "1"
+      },
+      {
+        "name": "Betraying Shades \u2013 focused witchfire",
+        "abilities": [
+          "devastating wounds",
+          "hazardous",
+          "ignores cover",
+          "psychic"
+        ],
+        "range": "18\"",
+        "a": "12",
+        "bs": "2+",
+        "s": "6",
+        "ap": "-3",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "The Blade of Shadows \u2013 strike",
+        "abilities": [
+          "devastating wounds"
+        ],
+        "range": "Melee",
+        "a": "7",
+        "ws": "2+",
+        "s": "14",
+        "ap": "-4",
+        "d": "D6+1"
+      },
+      {
+        "name": "The Blade of Shadows \u2013 sweep",
+        "abilities": [
+          "sustained hits 1"
+        ],
+        "range": "Melee",
+        "a": "14",
+        "ws": "2+",
+        "s": "8",
+        "ap": "-3",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D6 , Deep Strike , Stealth"
+    ],
+    "faction": [
+      "The Shadow of Chaos"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "The area of the battlefield within 6\" of this model is within your army\u2019s Shadow of Chaos .",
+        "name": "The Dark Master (Aura)"
+      },
+      {
+        "type": "rule",
+        "text": "At the start of the battle round , select one Shadow Form ability (see below). Until the end of the battle round, this model has that ability.",
+        "name": "Shadow Form"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Be\u2019lakor \u2013 EPIC HERO"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "Betraying Shades; the Blade of Shadows.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "375"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "MONSTER",
+    "CHARACTER",
+    "FLY",
+    "EPIC HERO",
+    "PSYKER",
+    "CHAOS",
+    "DAEMON",
+    "BE\u2019LAKOR",
+    "SHADOW LEGION"
+  ],
+  "faction_keywords": [
+    "LEGIONES DAEMONICA"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "text",
+          "text": "None"
+        }
+      ]
+    },
+    {
+      "title": "SHADOW FORM ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "While a friendly LEGIONES DAEMONICA unit or SHADOW LEGION unit is within 6\" of this model, that unit can only be targeted by a ranged attack if the attacking model is within 18\".",
+          "label": "Wreathed in Shadows (Aura, Psychic)"
+        },
+        {
+          "type": "statement",
+          "text": "In the Battle-shock step of your opponent\u2019s Command phase , if an enemy unit that is below its Starting Strength is within 9\" of this model, that unit must take a Battle-shock test. For the purposes of this ability, if a unit has a Starting Strength of 1, it is considered to be below its Starting Strength while it has lost one or more wounds. In addition, for each enemy unit that fails a Battle-shock test within 9\" of this model, this model regains up to D3 lost wounds.",
+          "label": "Pall of Despair (Aura, Psychic)"
+        },
+        {
+          "type": "statement",
+          "text": "While a friendly LEGIONES DAEMONICA or SHADOW LEGION unit is within 6\" of this model, each time a model in that unit makes an attack, re-roll a Hit roll of 1.",
+          "label": "Shadow Lord (Aura, Psychic)"
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D6 , Deep Strike , Stealth"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "The Shadow of Chaos"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "The area of the battlefield within 6\" of this model is within your army\u2019s Shadow of Chaos .",
+          "name": "The Dark Master (Aura)"
+        },
+        {
+          "type": "rule",
+          "text": "At the start of the battle round , select one Shadow Form ability (see below). Until the end of the battle round, this model has that ability.",
+          "name": "Shadow Form"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Be\u2019lakor \u2013 EPIC HERO"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "Betraying Shades; the Blade of Shadows.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "375"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DAMAGED: 1-6 WOUNDS REMAINING",
+      "entries": [
+        {
+          "type": "text",
+          "text": "While this model has 1-6 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll ."
+        }
+      ]
+    },
+    {
+      "title": "SUPREME COMMANDER",
+      "entries": [
+        {
+          "type": "text",
+          "text": "If this model is in your army, it must be your Warlord."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "SHADOW FORM ABILITIES",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-6 WOUNDS REMAINING",
+      "SUPREME COMMANDER"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "SHADOW FORM ABILITIES",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-6 WOUNDS REMAINING",
+      "SUPREME COMMANDER"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

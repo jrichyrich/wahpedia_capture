@@ -1,0 +1,285 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/The-Silent-King",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/The-Silent-King",
+    "canonicalSourceId": "wahapedia:d747bd88e6f1143e6701622f14e9767fc36b8891",
+    "faction_slug": "necrons",
+    "datasheet_slug": "The-Silent-King",
+    "fetchedAt": "2026-07-25T01:20:30+00:00",
+    "contentHash": "260499ef8359e44330c9269aa0076ef7e4c9c63db0ddd4cc095a6bd238445842",
+    "output_slug": "necrons"
+  },
+  "name": "The Silent King",
+  "base_size": "",
+  "characteristics": {
+    "M": "8\"",
+    "T": "10",
+    "Sv": "2+",
+    "W": "16",
+    "Ld": "6+",
+    "OC": "6",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Annihilator beam",
+        "abilities": [],
+        "range": "24\"",
+        "a": "1",
+        "bs": "2+",
+        "s": "14",
+        "ap": "-4",
+        "d": "6"
+      },
+      {
+        "name": "Sceptre of Eternal Glory",
+        "abilities": [
+          "devastating wounds"
+        ],
+        "range": "24\"",
+        "a": "2",
+        "bs": "2+",
+        "s": "10",
+        "ap": "-3",
+        "d": "3"
+      },
+      {
+        "name": "Staff of Stars",
+        "abilities": [
+          "indirect fire"
+        ],
+        "range": "24\"",
+        "a": "12",
+        "bs": "2+",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Armoured bulk",
+        "abilities": [],
+        "range": "Melee",
+        "a": "1",
+        "ws": "4+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Weapons of the Final Triarch",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "Melee",
+        "a": "12",
+        "ws": "2+",
+        "s": "8",
+        "ap": "-3",
+        "d": "2"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D6+3 (Szarekh model only)"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "At the start of the battle round , select one Triarch ability (see left). Until the start of the next battle round, this unit has that ability.",
+        "name": "Voice of the Triarch"
+      },
+      {
+        "type": "rule",
+        "text": "While a friendly NECRONS unit is within 6\" of this unit\u2019s Szarekh model, improve that unit\u2019s Leadership characteristic by 1.",
+        "name": "The Silent King"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Szarekh \u2013 EPIC HERO"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "2 Triarchal Menhirs"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "Sceptre of Eternal Glory; Staff of Stars; Weapons of the Final Triarch.",
+      "label": "Szarekh is equipped with"
+    },
+    {
+      "type": "statement",
+      "text": "annihilator beam; armoured bulk.",
+      "label": "Every Triarchal Menhir is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "3 models",
+          "points": "400"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "KEYWORDS \u2013 ALL MODELS: VEHICLE",
+    "EPIC HERO",
+    "TRIARCH SZAREKH MODEL: CHARACTER",
+    "THE SILENT KING"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "TRIARCH ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "While a friendly NECRONS unit (excluding MONSTER units) is within 6\" of this unit\u2019s Szarekh model, each time a model in that unit makes an attack, re-roll a Hit roll of 1 and re-roll a Wound roll of 1.",
+          "label": "Phaeron of the Stars (Aura)"
+        },
+        {
+          "type": "statement",
+          "text": "While a friendly NECRONS unit (excluding MONSTER units) is within 6\" of this unit\u2019s Szarekh model, you can re-roll Charge rolls made for that unit and each time a model in that unit makes a melee attack, add 1 to the Strength characteristic of that attack.",
+          "label": "Phaeron of the Blades (Aura)"
+        },
+        {
+          "type": "statement",
+          "text": "While a friendly NECRONS unit (excluding MONSTER units) is within 6\" of this unit\u2019s Szarekh model, add 2\" to the Move characteristic of models in that unit.",
+          "label": "Relentless March (Aura)"
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D6+3 (Szarekh model only)"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "At the start of the battle round , select one Triarch ability (see left). Until the start of the next battle round, this unit has that ability.",
+          "name": "Voice of the Triarch"
+        },
+        {
+          "type": "rule",
+          "text": "While a friendly NECRONS unit is within 6\" of this unit\u2019s Szarekh model, improve that unit\u2019s Leadership characteristic by 1.",
+          "name": "The Silent King"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Szarekh \u2013 EPIC HERO"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "2 Triarchal Menhirs"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "Sceptre of Eternal Glory; Staff of Stars; Weapons of the Final Triarch.",
+          "label": "Szarekh is equipped with"
+        },
+        {
+          "type": "statement",
+          "text": "annihilator beam; armoured bulk.",
+          "label": "Every Triarchal Menhir is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "3 models",
+              "points": "400"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DAMAGED: 1-6 WOUNDS REMAINING",
+      "entries": [
+        {
+          "type": "text",
+          "text": "While this unit\u2019s Szarekh model has 1-6 wounds remaining, halve the Attacks characteristic of that model\u2019s weapons, and each time this unit makes an attack, subtract 1 from the Hit roll ."
+        }
+      ]
+    },
+    {
+      "title": "SUPREME COMMANDER",
+      "entries": [
+        {
+          "type": "text",
+          "text": "If this unit is in your army, it must be your Warlord."
+        }
+      ]
+    },
+    {
+      "title": "TRIARCHAL MENHIRS",
+      "entries": [
+        {
+          "type": "text",
+          "text": "If this unit\u2019s Szarekh model is destroyed, all of this unit\u2019s remaining Triarchal Menhir models are also destroyed."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "TRIARCH ABILITIES",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-6 WOUNDS REMAINING",
+      "SUPREME COMMANDER",
+      "TRIARCHAL MENHIRS"
+    ],
+    "exportedSectionTitles": [
+      "TRIARCH ABILITIES",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-6 WOUNDS REMAINING",
+      "SUPREME COMMANDER",
+      "TRIARCHAL MENHIRS"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Sicarian-Infiltrators",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Sicarian-Infiltrators",
+    "canonicalSourceId": "wahapedia:957cf72d657d6d3762da2b5b78910abc98266b07",
+    "faction_slug": "adeptus-mechanicus",
+    "datasheet_slug": "Sicarian-Infiltrators",
+    "fetchedAt": "2026-07-25T01:18:35+00:00",
+    "contentHash": "ecda3712825504dc55f9f80068807649fcf77e09e682a5732109dbcfab1ca017",
+    "output_slug": "adeptus-mechanicus"
+  },
+  "name": "Sicarian Infiltrators",
+  "base_size": "\u230040mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "4",
+    "Sv": "4+",
+    "W": "2",
+    "Ld": "7+",
+    "OC": "1",
+    "Invulnerable Save": "5+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Flechette blaster",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "5",
+        "bs": "4+",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Stubcarbine",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "3",
+        "bs": "4+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Power weapon",
+        "abilities": [],
+        "range": "Melee",
+        "a": "4",
+        "ws": "4+",
+        "s": "4",
+        "ap": "-2",
+        "d": "1"
+      },
+      {
+        "name": "Taser goad",
+        "abilities": [
+          "sustained hits 2"
+        ],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Infiltrators , Stealth"
+    ],
+    "faction": [
+      "Doctrina Imperatives"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "At the start of the Fight phase , each enemy unit within Engagement Range of one or more units with this ability must take a Battle-shock test .",
+        "name": "Voices in the Code"
+      },
+      {
+        "type": "rule",
+        "text": "While an enemy unit is within 6\" of this unit, each time a Battle-shock or Leadership test is taken for that unit, subtract 1 from that test. While this unit is within 6\" of one or more friendly ADEPTUS MECHANICUS BATTLELINE units, subtract 2 from that test instead.",
+        "name": "Neurostatic Interference (Aura)"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Sicarian Infiltrator Princeps"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "4-9 Sicarian Infiltrators"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "stubcarbine; power weapon.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "5 models",
+          "points": "75"
+        },
+        {
+          "label": "10 models",
+          "points": "155"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "IMPERIUM",
+    "SKITARII",
+    "SICARIAN",
+    "INFILTRATORS"
+  ],
+  "faction_keywords": [
+    "ADEPTUS MECHANICUS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their stubcarbine and power weapon replaced with 1 flechette blaster and 1 taser goad.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Infiltrators , Stealth"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Doctrina Imperatives"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "At the start of the Fight phase , each enemy unit within Engagement Range of one or more units with this ability must take a Battle-shock test .",
+          "name": "Voices in the Code"
+        },
+        {
+          "type": "rule",
+          "text": "While an enemy unit is within 6\" of this unit, each time a Battle-shock or Leadership test is taken for that unit, subtract 1 from that test. While this unit is within 6\" of one or more friendly ADEPTUS MECHANICUS BATTLELINE units, subtract 2 from that test instead.",
+          "name": "Neurostatic Interference (Aura)"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Sicarian Infiltrator Princeps"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "4-9 Sicarian Infiltrators"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "stubcarbine; power weapon.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "5 models",
+              "points": "75"
+            },
+            {
+              "label": "10 models",
+              "points": "155"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

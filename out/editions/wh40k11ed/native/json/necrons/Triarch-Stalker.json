@@ -1,0 +1,218 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Triarch-Stalker",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Triarch-Stalker",
+    "canonicalSourceId": "wahapedia:63a5dea61cf8afb37d659ecd23f2cec8a22c8837",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Triarch-Stalker",
+    "fetchedAt": "2026-07-25T01:20:34+00:00",
+    "contentHash": "0e5b901620539bc0a39b5bb5165ea4496f37f58bb265588b357178ef26becf28",
+    "output_slug": "necrons"
+  },
+  "name": "Triarch Stalker",
+  "base_size": "\u2300Use model",
+  "characteristics": {
+    "M": "8\"",
+    "T": "8",
+    "Sv": "3+",
+    "W": "12",
+    "Ld": "7+",
+    "OC": "4",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Heat ray \u2013 dispersed",
+        "abilities": [
+          "ignores cover",
+          "torrent"
+        ],
+        "range": "12\"",
+        "a": "2D6",
+        "bs": "N/A",
+        "s": "5",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Heat ray \u2013 focused",
+        "abilities": [
+          "melta 4"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "3+",
+        "s": "9",
+        "ap": "-4",
+        "d": "D6"
+      },
+      {
+        "name": "Particle shredder",
+        "abilities": [
+          "blast",
+          "devastating wounds"
+        ],
+        "range": "18\"",
+        "a": "D6+6",
+        "bs": "2+",
+        "s": "7",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Heavy gauss cannon array",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "24\"",
+        "a": "6",
+        "bs": "3+",
+        "s": "8",
+        "ap": "-2",
+        "d": "2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Stalker\u2019s forelimbs",
+        "abilities": [],
+        "range": "Melee",
+        "a": "4",
+        "ws": "3+",
+        "s": "7",
+        "ap": "-1",
+        "d": "3"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D3 , SCOUTS 8\""
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your Shooting phase , each time this model is selected to shoot, after resolving its attacks, select one enemy unit that was hit by one or more of those attacks. Until the end of the phase, that unit cannot have the Benefit of Cover .",
+        "name": "Targeting Relay"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Triarch Stalker"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "heat ray; Stalker\u2019s forelimbs.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "110"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "WALKER",
+    "TRIARCH",
+    "FRAME",
+    "STALKER"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s heat ray can be replaced with one of the following:",
+          "items": [
+            "1 particle shredder",
+            "1 heavy gauss cannon array"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D3 , SCOUTS 8\""
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your Shooting phase , each time this model is selected to shoot, after resolving its attacks, select one enemy unit that was hit by one or more of those attacks. Until the end of the phase, that unit cannot have the Benefit of Cover .",
+          "name": "Targeting Relay"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Triarch Stalker"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "heat ray; Stalker\u2019s forelimbs.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "110"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

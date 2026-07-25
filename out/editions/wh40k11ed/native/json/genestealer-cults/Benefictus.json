@@ -1,0 +1,201 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Benefictus",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/genestealer-cults/Benefictus",
+    "canonicalSourceId": "wahapedia:252a4ed68fde1f8b6c496c3013d8f73da344a0b8",
+    "faction_slug": "genestealer-cults",
+    "datasheet_slug": "Benefictus",
+    "fetchedAt": "2026-07-25T01:19:41+00:00",
+    "contentHash": "f65444cbd7b643c0cabb3d9a182559497b742b03b4fd7823fa70f111b1985cf7",
+    "output_slug": "genestealer-cults"
+  },
+  "name": "Benefictus",
+  "base_size": "\u230032mm",
+  "characteristics": {
+    "M": "6\"",
+    "T": "3",
+    "Sv": "5+",
+    "W": "3",
+    "Ld": "7+",
+    "OC": "1",
+    "Invulnerable Save": "5+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Psionic Cascade - witchfire",
+        "abilities": [
+          "ignores cover",
+          "psychic"
+        ],
+        "range": "18\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "12",
+        "ap": "-3",
+        "d": "D6+1"
+      },
+      {
+        "name": "Psionic Cascade - focused witchfire",
+        "abilities": [
+          "hazardous",
+          "ignores cover",
+          "psychic"
+        ],
+        "range": "18\"",
+        "a": "2",
+        "bs": "3+",
+        "s": "12",
+        "ap": "-3",
+        "d": "D6+1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Close combat weapon",
+        "abilities": [],
+        "range": "Melee",
+        "a": "2",
+        "ws": "3+",
+        "s": "3",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deep Strike , Leader"
+    ],
+    "faction": [],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "While this model is leading a unit, ranged weapons equipped by models in that unit have the [LETHAL HITS] ability.",
+        "name": "Bio-horror Disruption (Psychic)"
+      },
+      {
+        "type": "rule",
+        "text": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 4+ invulnerable save.",
+        "name": "Psionic Shield (Psychic)"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Benefictus"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "Psionic Cascade; close combat weapon.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "70"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "CHARACTER",
+    "PSYKER",
+    "GREAT DEVOURER",
+    "BENEFICTUS"
+  ],
+  "faction_keywords": [
+    "GENESTEALER CULTS"
+  ],
+  "sections": [
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deep Strike , Leader"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "While this model is leading a unit, ranged weapons equipped by models in that unit have the [LETHAL HITS] ability.",
+          "name": "Bio-horror Disruption (Psychic)"
+        },
+        {
+          "type": "rule",
+          "text": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 4+ invulnerable save.",
+          "name": "Psionic Shield (Psychic)"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Benefictus"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "Psionic Cascade; close combat weapon.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LEADER",
+      "entries": [
+        {
+          "type": "text",
+          "text": "This model can be attached to the following units:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Acolyte Hybrids With Autopistols",
+            "Acolyte Hybrids With Hand Flamers",
+            "Hybrid Metamorphs",
+            "Neophyte Hybrids"
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "exportedSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "LEADER"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

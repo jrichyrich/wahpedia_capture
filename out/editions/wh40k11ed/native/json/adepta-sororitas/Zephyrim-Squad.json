@@ -1,0 +1,275 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Zephyrim-Squad",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adepta-sororitas/Zephyrim-Squad",
+    "canonicalSourceId": "wahapedia:e2af006d17dd0ddc4e3d65dc6baa29eea862a45f",
+    "faction_slug": "adepta-sororitas",
+    "datasheet_slug": "Zephyrim-Squad",
+    "fetchedAt": "2026-07-25T01:18:15+00:00",
+    "contentHash": "c4b193ee957e993df21379cee3917fe0074bff6104889a530e279166149e1fb9",
+    "output_slug": "adepta-sororitas"
+  },
+  "name": "Zephyrim Squad",
+  "base_size": "\u230032mm",
+  "characteristics": {
+    "M": "12\"",
+    "T": "3",
+    "Sv": "3+",
+    "W": "1",
+    "Ld": "7+",
+    "OC": "1",
+    "Invulnerable Save": "5+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Bolt pistol",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "4",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Plasma pistol \u2013 standard",
+        "abilities": [
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "7",
+        "ap": "-2",
+        "d": "1"
+      },
+      {
+        "name": "Plasma pistol \u2013 supercharge",
+        "abilities": [
+          "hazardous",
+          "pistol"
+        ],
+        "range": "12\"",
+        "a": "1",
+        "bs": "3+",
+        "s": "8",
+        "ap": "-3",
+        "d": "2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Power weapon",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "3+",
+        "s": "4",
+        "ap": "-2",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deep Strike"
+    ],
+    "faction": [
+      "Acts of Faith"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time this unit is selected to fight, select one of the following abilities to apply to melee weapons equipped by models in this unit until the end of the phase:",
+        "name": "Embodied Prophecy"
+      },
+      {
+        "type": "rule",
+        "text": "this turn, until the end of the phase, select both abilities above to apply to melee weapons equipped by models in this unit instead.",
+        "name": "Charge move"
+      }
+    ],
+    "other": [
+      {
+        "type": "list",
+        "items": [
+          "[SUSTAINED HITS 1]",
+          "[LETHAL HITS]"
+        ]
+      }
+    ]
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Zephyrim Superior"
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        "4-9 Zephyrim"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "bolt pistol; power weapon.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "5 models",
+          "points": "80"
+        },
+        {
+          "label": "10 models",
+          "points": "160"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "INFANTRY",
+    "JUMP PACK",
+    "FLY",
+    "GRENADES",
+    "IMPERIUM",
+    "ZEPHYRIM SQUAD"
+  ],
+  "faction_keywords": [
+    "ADEPTA SORORITAS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "The Zephyrim Superior can be equipped with 1 sacred banner.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "The Zephyrim Superior\u2019s bolt pistol can be replaced with 1 plasma pistol.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deep Strike"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Acts of Faith"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time this unit is selected to fight, select one of the following abilities to apply to melee weapons equipped by models in this unit until the end of the phase:",
+          "name": "Embodied Prophecy"
+        },
+        {
+          "type": "list",
+          "items": [
+            "[SUSTAINED HITS 1]",
+            "[LETHAL HITS]"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "this turn, until the end of the phase, select both abilities above to apply to melee weapons equipped by models in this unit instead.",
+          "name": "Charge move"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "You can re-roll",
+          "label": "Sacred Banner"
+        },
+        {
+          "type": "statement",
+          "text": "and",
+          "label": "Advance"
+        },
+        {
+          "type": "statement",
+          "text": "made for the bearer\u2019s unit.",
+          "label": "Charge rolls"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Zephyrim Superior"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "4-9 Zephyrim"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "bolt pistol; power weapon.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "5 models",
+              "points": "80"
+            },
+            {
+              "label": "10 models",
+              "points": "160"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

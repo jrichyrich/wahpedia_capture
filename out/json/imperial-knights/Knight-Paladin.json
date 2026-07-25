@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:18b555b62373cdf953233132c838c2147e2eab17",
     "faction_slug": "imperial-knights",
     "datasheet_slug": "Knight-Paladin",
-    "fetchedAt": "2026-05-27T17:55:38+00:00",
-    "contentHash": "9e56ce14b060b1a5929ba08df8e87f82f068d351ab21e64f1161aca7ed880f58",
+    "fetchedAt": "2026-07-24T21:57:39+00:00",
+    "contentHash": "2cb7bc50964b5092b0016fd7925bf2663c271ec1646f827e3b93439dc4ff5527",
     "output_slug": "imperial-knights"
   },
   "name": "Knight Paladin",
@@ -28,8 +28,7 @@
         "name": "Ironstorm missile pod",
         "abilities": [
           "blast",
-          "indirect",
-          "fire"
+          "indirect fire"
         ],
         "range": "48\"",
         "a": "D6+1",
@@ -41,8 +40,7 @@
       {
         "name": "Meltagun",
         "abilities": [
-          "melta",
-          "2"
+          "melta 2"
         ],
         "range": "12\"",
         "a": "1",
@@ -54,9 +52,7 @@
       {
         "name": "Questoris heavy stubber",
         "abilities": [
-          "rapid",
-          "fire",
-          "3"
+          "rapid fire 3"
         ],
         "range": "36\"",
         "a": "3",
@@ -69,9 +65,7 @@
         "name": "Rapid-fire battle cannon",
         "abilities": [
           "blast",
-          "rapid",
-          "fire",
-          "d6+3"
+          "rapid fire d6+3"
         ],
         "range": "72\"",
         "a": "D6+3",
@@ -93,8 +87,7 @@
       {
         "name": "Twin Icarus autocannon",
         "abilities": [
-          "anti-fly",
-          "2+",
+          "anti-fly 2+",
           "twin-linked"
         ],
         "range": "48\"",
@@ -153,19 +146,18 @@
       "Deadly Demise D6"
     ],
     "faction": [
-      "Code Chivalric",
-      "Super-heavy Walker"
+      "Code Chivalric , Super-heavy Walker"
     ],
     "datasheet": [
       {
         "type": "rule",
-        "name": "Paladin\u2019s Duty (Bondsman)",
-        "text": "While a model is affected by this ability, weapons equipped by that model have the [LETHAL HITS] ability, and melee weapons equipped by that model have the [LANCE] ability."
+        "text": "While a model is affected by this ability, weapons equipped by that model have the [LETHAL HITS] ability, and melee weapons equipped by that model have the [LANCE] ability.",
+        "name": "Paladin\u2019s Duty (Bondsman)"
       },
       {
         "type": "rule",
-        "name": "Seasoned Noble",
-        "text": "Each time this model makes a ranged attack that targets the closest eligible target, improve the Armour Penetration characteristic of that attack by 1."
+        "text": "Each time this model makes a ranged attack that targets the closest eligible target, improve the Armour Penetration characteristic of that attack by 1.",
+        "name": "Seasoned Noble"
       }
     ],
     "other": []
@@ -179,8 +171,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "meltagun; Questoris heavy stubber; rapid-fire battlecannon; reaper chainsword."
+      "text": "meltagun; Questoris heavy stubber; rapid-fire battlecannon; reaper chainsword.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -210,8 +202,23 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
-          "type": "text",
-          "text": "This model\u2019s meltagun can be replaced with 1 Questoris heavy stubber. This model\u2019s reaper chainsword can be replaced with 1 thunderstrike gauntlet. This model can be equipped with one of the following: 1 ironstorm missile pod 1 stormspear rocket pod 1 twin Icarus autocannon"
+          "type": "option_group",
+          "label": "This model\u2019s meltagun can be replaced with 1 Questoris heavy stubber.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "This model\u2019s reaper chainsword can be replaced with 1 thunderstrike gauntlet.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "This model can be equipped with one of the following:",
+          "items": [
+            "1 ironstorm missile pod",
+            "1 stormspear rocket pod",
+            "1 twin Icarus autocannon"
+          ]
         }
       ]
     },
@@ -229,19 +236,18 @@
           "type": "tagged_list",
           "label": "FACTION",
           "items": [
-            "Code Chivalric",
-            "Super-heavy Walker"
+            "Code Chivalric , Super-heavy Walker"
           ]
         },
         {
           "type": "rule",
-          "name": "Paladin\u2019s Duty (Bondsman)",
-          "text": "While a model is affected by this ability, weapons equipped by that model have the [LETHAL HITS] ability, and melee weapons equipped by that model have the [LANCE] ability."
+          "text": "While a model is affected by this ability, weapons equipped by that model have the [LETHAL HITS] ability, and melee weapons equipped by that model have the [LANCE] ability.",
+          "name": "Paladin\u2019s Duty (Bondsman)"
         },
         {
           "type": "rule",
-          "name": "Seasoned Noble",
-          "text": "Each time this model makes a ranged attack that targets the closest eligible target, improve the Armour Penetration characteristic of that attack by 1."
+          "text": "Each time this model makes a ranged attack that targets the closest eligible target, improve the Armour Penetration characteristic of that attack by 1.",
+          "name": "Seasoned Noble"
         }
       ]
     },
@@ -256,8 +262,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "meltagun; Questoris heavy stubber; rapid-fire battlecannon; reaper chainsword."
+          "text": "meltagun; Questoris heavy stubber; rapid-fire battlecannon; reaper chainsword.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -271,11 +277,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-9 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1\u20119 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1\u20119 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -285,18 +291,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-9 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-9 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }

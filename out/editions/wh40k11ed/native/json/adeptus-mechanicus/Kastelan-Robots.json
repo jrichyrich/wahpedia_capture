@@ -1,0 +1,263 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Kastelan-Robots",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Kastelan-Robots",
+    "canonicalSourceId": "wahapedia:26a986b2a11dbef32682e4eb920cfcda0e194a8f",
+    "faction_slug": "adeptus-mechanicus",
+    "datasheet_slug": "Kastelan-Robots",
+    "fetchedAt": "2026-07-25T01:18:29+00:00",
+    "contentHash": "d05568b0de40c0e69c292d8456c8401605e5d651482a159d4a2c9b93470d6202",
+    "output_slug": "adeptus-mechanicus"
+  },
+  "name": "Kastelan Robots",
+  "base_size": "\u230060mm",
+  "characteristics": {
+    "M": "6\"",
+    "T": "9",
+    "Sv": "2+",
+    "W": "7",
+    "Ld": "7+",
+    "OC": "2",
+    "Invulnerable Save": "5+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Heavy phosphor blaster",
+        "abilities": [
+          "ignores cover"
+        ],
+        "range": "36\"",
+        "a": "3",
+        "bs": "4+",
+        "s": "6",
+        "ap": "-1",
+        "d": "2"
+      },
+      {
+        "name": "Incendine combustor",
+        "abilities": [
+          "ignores cover",
+          "torrent"
+        ],
+        "range": "12\"",
+        "a": "D6",
+        "bs": "N/A",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Kastelan phosphor blaster",
+        "abilities": [
+          "ignores cover"
+        ],
+        "range": "24\"",
+        "a": "3",
+        "bs": "4+",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Twin Kastelan phosphor blaster",
+        "abilities": [
+          "ignores cover",
+          "twin-linked"
+        ],
+        "range": "24\"",
+        "a": "3",
+        "bs": "4+",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Close combat weapon",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Kastelan fist",
+        "abilities": [],
+        "range": "Melee",
+        "a": "4",
+        "ws": "4+",
+        "s": "12",
+        "ap": "-2",
+        "d": "3"
+      },
+      {
+        "name": "Twin Kastelan fist",
+        "abilities": [
+          "twin-linked"
+        ],
+        "range": "Melee",
+        "a": "4",
+        "ws": "4+",
+        "s": "12",
+        "ap": "-2",
+        "d": "3"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1"
+    ],
+    "faction": [
+      "Doctrina Imperatives"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "While a CYBERNETICA DATASMITH model is leading this unit, that model has the Feel No Pain 4+ ability.",
+        "name": "Robotic Bodyguard"
+      },
+      {
+        "type": "rule",
+        "text": "Each time a ranged attack is allocated to a KASTELAN ROBOT model in this unit, on an unmodified saving throw of 6, the attacking unit suffers 1 mortal wound after it has finished making its attacks.",
+        "name": "Repulsor Grid"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "2-4 Kastelan Robots"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "incendine combustor; twin Kastelan fist.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "2 models",
+          "points": "180"
+        },
+        {
+          "label": "4 models",
+          "points": "360"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "WALKER",
+    "IMPERIUM",
+    "LEGIO CYBERNETICA",
+    "KASTELAN ROBOTS"
+  ],
+  "faction_keywords": [
+    "ADEPTUS MECHANICUS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their twin Kastelan fist replaced with one of the following:",
+          "items": [
+            "1 Kastelan phosphor blaster and 1 Kastelan fist",
+            "1 twin Kastelan phosphor blaster and 1 close combat weapon"
+          ]
+        },
+        {
+          "type": "option_group",
+          "label": "Any number of models can each have their incendine combustor replaced with 1 heavy phosphor blaster.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Doctrina Imperatives"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "While a CYBERNETICA DATASMITH model is leading this unit, that model has the Feel No Pain 4+ ability.",
+          "name": "Robotic Bodyguard"
+        },
+        {
+          "type": "rule",
+          "text": "Each time a ranged attack is allocated to a KASTELAN ROBOT model in this unit, on an unmodified saving throw of 6, the attacking unit suffers 1 mortal wound after it has finished making its attacks.",
+          "name": "Repulsor Grid"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "2-4 Kastelan Robots"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "incendine combustor; twin Kastelan fist.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "2 models",
+              "points": "180"
+            },
+            {
+              "label": "4 models",
+              "points": "360"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

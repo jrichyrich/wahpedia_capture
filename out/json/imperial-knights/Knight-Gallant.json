@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:b6b7f8fc4d47b102b8f5d65ab23af5774666a997",
     "faction_slug": "imperial-knights",
     "datasheet_slug": "Knight-Gallant",
-    "fetchedAt": "2026-05-27T17:55:38+00:00",
-    "contentHash": "8fab38601e522aa1ca47c694ce6ac337278e5edc57acaadbc8cb9f7d02429bfd",
+    "fetchedAt": "2026-07-24T21:57:34+00:00",
+    "contentHash": "7bad84ccde50320662a3df3a199c2183b0aa42d238dafb5266b9aacedc0df011",
     "output_slug": "imperial-knights"
   },
   "name": "Knight Gallant",
@@ -28,8 +28,7 @@
         "name": "Ironstorm missile pod",
         "abilities": [
           "blast",
-          "indirect",
-          "fire"
+          "indirect fire"
         ],
         "range": "48\"",
         "a": "D6+1",
@@ -41,8 +40,7 @@
       {
         "name": "Meltagun",
         "abilities": [
-          "melta",
-          "2"
+          "melta 2"
         ],
         "range": "12\"",
         "a": "1",
@@ -54,9 +52,7 @@
       {
         "name": "Questoris heavy stubber",
         "abilities": [
-          "rapid",
-          "fire",
-          "3"
+          "rapid fire 3"
         ],
         "range": "36\"",
         "a": "3",
@@ -78,8 +74,7 @@
       {
         "name": "Twin Icarus autocannon",
         "abilities": [
-          "anti-fly",
-          "2+",
+          "anti-fly 2+",
           "twin-linked"
         ],
         "range": "48\"",
@@ -94,8 +89,7 @@
       {
         "name": "Reaper chainsword \u2013 strike",
         "abilities": [
-          "devastating",
-          "wounds"
+          "devastating wounds"
         ],
         "range": "Melee",
         "a": "6",
@@ -107,8 +101,7 @@
       {
         "name": "Reaper chainsword \u2013 sweep",
         "abilities": [
-          "lethal",
-          "hits"
+          "lethal hits"
         ],
         "range": "Melee",
         "a": "18",
@@ -120,8 +113,7 @@
       {
         "name": "Thunderstrike gauntlet \u2013 strike",
         "abilities": [
-          "devastating",
-          "wounds"
+          "devastating wounds"
         ],
         "range": "Melee",
         "a": "6",
@@ -133,8 +125,7 @@
       {
         "name": "Thunderstrike gauntlet \u2013 sweep",
         "abilities": [
-          "lethal",
-          "hits"
+          "lethal hits"
         ],
         "range": "Melee",
         "a": "12",
@@ -150,19 +141,18 @@
       "Deadly Demise D6"
     ],
     "faction": [
-      "Code Chivalric",
-      "Super-heavy Walker"
+      "Code Chivalric , Super-heavy Walker"
     ],
     "datasheet": [
       {
         "type": "rule",
-        "name": "Gallant\u2019s Duty (Bondsman)",
-        "text": "While a model is affected by this ability, you can re-roll Charge rolls made for that model and each time that model makes a melee attack, you can re-roll the Hit roll."
+        "text": "While a model is affected by this ability, you can re-roll Charge rolls made for that model and each time that model makes a melee attack, you can re-roll the Hit roll .",
+        "name": "Gallant\u2019s Duty (Bondsman)"
       },
       {
         "type": "rule",
-        "name": "Martial Pride",
-        "text": "Each time this unit Consolidates, models in it can move an additional 3\" provided your unit can end that move within Engagement Range of one or more enemy units."
+        "text": "Each time this unit Consolidates , models in it can move an additional 3\" provided your unit can end that move within Engagement Range of one or more enemy units.",
+        "name": "Martial Pride"
       }
     ],
     "other": []
@@ -176,8 +166,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "meltagun; thunderstrike gauntlet; reaper chainsword."
+      "text": "meltagun; thunderstrike gauntlet; reaper chainsword.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -207,8 +197,18 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
-          "type": "text",
-          "text": "This model\u2019s meltagun can be replaced with 1 Questoris heavy stubber. This model can be equipped with one of the following: 1 ironstorm missile pod 1 stormspear rocket pod 1 twin Icarus autocannon"
+          "type": "option_group",
+          "label": "This model\u2019s meltagun can be replaced with 1 Questoris heavy stubber.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "This model can be equipped with one of the following:",
+          "items": [
+            "1 ironstorm missile pod",
+            "1 stormspear rocket pod",
+            "1 twin Icarus autocannon"
+          ]
         }
       ]
     },
@@ -226,19 +226,18 @@
           "type": "tagged_list",
           "label": "FACTION",
           "items": [
-            "Code Chivalric",
-            "Super-heavy Walker"
+            "Code Chivalric , Super-heavy Walker"
           ]
         },
         {
           "type": "rule",
-          "name": "Gallant\u2019s Duty (Bondsman)",
-          "text": "While a model is affected by this ability, you can re-roll Charge rolls made for that model and each time that model makes a melee attack, you can re-roll the Hit roll."
+          "text": "While a model is affected by this ability, you can re-roll Charge rolls made for that model and each time that model makes a melee attack, you can re-roll the Hit roll .",
+          "name": "Gallant\u2019s Duty (Bondsman)"
         },
         {
           "type": "rule",
-          "name": "Martial Pride",
-          "text": "Each time this unit Consolidates, models in it can move an additional 3\" provided your unit can end that move within Engagement Range of one or more enemy units."
+          "text": "Each time this unit Consolidates , models in it can move an additional 3\" provided your unit can end that move within Engagement Range of one or more enemy units.",
+          "name": "Martial Pride"
         }
       ]
     },
@@ -253,8 +252,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "meltagun; thunderstrike gauntlet; reaper chainsword."
+          "text": "meltagun; thunderstrike gauntlet; reaper chainsword.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -268,11 +267,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-9 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1\u20119 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1\u20119 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -282,18 +281,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-9 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-9 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }

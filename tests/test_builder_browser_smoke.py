@@ -107,6 +107,59 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
         self.driver.get(self.base_url)
         self.wait_for_builder()
 
+    def test_dataset_selector_loads_transition_catalogs_and_edition_badges(self):
+        dataset_select = Select(self.driver.find_element(By.ID, "dataset-select"))
+        dataset_select.select_by_value("wh40k11ed-transition")
+        self.wait.until(
+            lambda driver: "Using 11th Edition Transition"
+            in driver.find_element(By.ID, "roster-status").text
+            and any(
+                option.get_attribute("value") == "necrons"
+                for option in Select(driver.find_element(By.ID, "faction-select")).options
+            )
+        )
+        Select(self.driver.find_element(By.ID, "faction-select")).select_by_value("t-au-empire")
+        self.wait.until(
+            lambda driver: "63 native 11th"
+            in driver.find_element(By.ID, "roster-subtitle").text.lower()
+        )
+        self.assertTrue(
+            any(
+                "11th" in element.text.lower()
+                for element in self.driver.find_elements(By.CSS_SELECTOR, "#unit-list .pill")
+            )
+        )
+        native_image_button = self.driver.find_element(
+            By.CSS_SELECTOR,
+            "#unit-list [data-action='open-source-card']",
+        )
+        self.assertIn(
+            "data-11-native-cards",
+            native_image_button.get_attribute("data-source-card-url"),
+        )
+
+        Select(self.driver.find_element(By.ID, "faction-select")).select_by_value("world-eaters")
+        self.wait.until(
+            lambda driver: "carried-forward 10th"
+            in driver.find_element(By.ID, "roster-subtitle").text.lower()
+        )
+        carried_image_button = self.driver.find_element(
+            By.CSS_SELECTOR,
+            "#unit-list [data-action='open-source-card']",
+        )
+        self.assertIn(
+            "./data/source-cards",
+            carried_image_button.get_attribute("data-source-card-url"),
+        )
+
+        Select(self.driver.find_element(By.ID, "dataset-select")).select_by_value("wh40k10ed-stable")
+        self.wait.until(
+            lambda driver: not any(
+                option.get_attribute("value") == "necrons"
+                for option in Select(driver.find_element(By.ID, "faction-select")).options
+            )
+        )
+
     def test_filter_edit_and_save_flow(self):
         Select(self.driver.find_element(By.ID, "faction-select")).select_by_visible_text("Aeldari")
         self.driver.find_element(By.ID, "catalog-health-toggle").click()

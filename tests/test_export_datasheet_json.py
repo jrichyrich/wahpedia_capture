@@ -83,6 +83,54 @@ class ExportDatasheetTests(unittest.TestCase):
             },
         )
 
+    def test_parse_characteristics_normalizes_11th_uppercase_labels(self):
+        soup = BeautifulSoup(
+            """
+            <div class="dsSelection">
+              <div class="dsProfileBaseWrap">
+                <div class="dsCharWrapM">
+                  <div class="dsCharName">SV</div>
+                  <div class="dsCharValue">3+</div>
+                </div>
+                <div class="dsCharWrapM">
+                  <div class="dsCharName">LD</div>
+                  <div class="dsCharValue">6+</div>
+                </div>
+              </div>
+            </div>
+            """,
+            "html.parser",
+        )
+
+        characteristics = export_datasheet_json.parse_characteristics(
+            soup.select_one("div.dsSelection")
+        )
+
+        self.assertEqual(characteristics, {"Sv": "3+", "Ld": "6+"})
+
+    def test_parse_keywords_supports_11th_semicolon_separator(self):
+        soup = BeautifulSoup(
+            """
+            <div class="dsSelection">
+              <div class="ds2colKW">
+                <div>KEYWORDS: INFANTRY; BATTLELINE; BREACHER TEAM</div>
+                <div>FACTION KEYWORDS: T'AU EMPIRE</div>
+              </div>
+            </div>
+            """,
+            "html.parser",
+        )
+
+        result = export_datasheet_json.parse_keywords(
+            soup.select_one("div.dsSelection")
+        )
+
+        self.assertEqual(
+            result["keywords"],
+            ["INFANTRY", "BATTLELINE", "BREACHER TEAM"],
+        )
+        self.assertEqual(result["faction_keywords"], ["T'AU EMPIRE"])
+
     def test_parse_section_block_supports_wargear_options(self):
         soup = BeautifulSoup(
             """

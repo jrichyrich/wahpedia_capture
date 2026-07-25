@@ -1,0 +1,254 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Thulia-Ghuld",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/Thulia-Ghuld",
+    "canonicalSourceId": "wahapedia:3a2c4d7c4eef807f1761c49cb93698308641de5d",
+    "faction_slug": "adeptus-mechanicus",
+    "datasheet_slug": "Thulia-Ghuld",
+    "fetchedAt": "2026-07-25T01:18:40+00:00",
+    "contentHash": "f6b7b36dbc61020079504645658b08bf8f94116462ed99de082602b40e97f79b",
+    "output_slug": "adeptus-mechanicus"
+  },
+  "name": "Thulia Ghuld",
+  "base_size": "\u230080mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "8",
+    "Sv": "2+",
+    "W": "10",
+    "Ld": "6+",
+    "OC": "3",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Jericho-class conversion resonator \u2013 titanic impact",
+        "abilities": [
+          "devastating wounds"
+        ],
+        "range": "24\"",
+        "a": "2",
+        "bs": "2+",
+        "s": "12",
+        "ap": "-3",
+        "d": "D6+2"
+      },
+      {
+        "name": "Jericho-class conversion resonator \u2013 shockwave",
+        "abilities": [
+          "blast",
+          "sustained hits 1"
+        ],
+        "range": "24\"",
+        "a": "D6+2",
+        "bs": "2+",
+        "s": "6",
+        "ap": "-2",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Rod of the War Forge \u2013 strike",
+        "abilities": [],
+        "range": "Melee",
+        "a": "6",
+        "ws": "2+",
+        "s": "10",
+        "ap": "-2",
+        "d": "3"
+      },
+      {
+        "name": "Rod of the War Forge \u2013 sweep",
+        "abilities": [],
+        "range": "Melee",
+        "a": "12",
+        "ws": "2+",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [],
+    "faction": [
+      "Doctrina Imperatives"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your Command phase , select one of the abilities in the Icon of War section (see next page). Until the start of your next Command phase, this model has that ability.",
+        "name": "Rod of the War Forge"
+      },
+      {
+        "type": "rule",
+        "text": "While this model is within 3\" of one or more other friendly ADEPTUS MECHANICUS units, this model has the Lone Operative ability.",
+        "name": "Mechanicus Bodyguard"
+      },
+      {
+        "type": "rule",
+        "text": "This model can move through terrain features , but cannot end a move within a wall, a floor, etc. This model can be set up or end a move on any floor level of RUINS , but if that level is not the ground floor, it can only do so if its base does not overhang the floor at that level.",
+        "name": "Cybernetic Augmentation"
+      },
+      {
+        "type": "rule",
+        "text": "At the start of your Shooting phase , select one enemy VEHICLE unit within 12\" of this model and roll one D6: on a 2+, that enemy unit suffers D3+1",
+        "name": "Secutor of Olympus"
+      },
+      {
+        "type": "rule",
+        "text": ".",
+        "name": "mortal wounds"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Archmagos Terminus Thulia Ghuld \u2013 EPIC HERO"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "Jericho-class conversion resonator; Rod of the War Forge.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "210"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "MONSTER",
+    "CHARACTER",
+    "EPIC HERO",
+    "IMPERIUM",
+    "CULT MECHANICUS",
+    "TECH-PRIEST",
+    "THULIA GHULD"
+  ],
+  "faction_keywords": [
+    "ADEPTUS MECHANICUS"
+  ],
+  "sections": [
+    {
+      "title": "ICON OF WAR",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "You can select one friendly SKITARII or THULIA GHULD unit within 6\" of this model; until the start of your next Command phase , that unit is eligible to shoot and declare a charge in a turn in which it Advanced .",
+          "label": "Fanatical Devotion"
+        },
+        {
+          "type": "statement",
+          "text": "You can select one friendly SKITARII or THULIA GHULD unit within 6\" of this model; until the start of your next Command phase , that unit is eligible to shoot and declare a charge in a turn in which it Fell Back .",
+          "label": "Adaptive Tactics"
+        },
+        {
+          "type": "statement",
+          "text": "You can select one friendly SKITARII or THULIA GHULD unit within 6\" of this model; until the start of your next Command phase , the Conqueror Imperative and Protector Imperative are both active for that unit.",
+          "label": "The Fires of Mars"
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Doctrina Imperatives"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your Command phase , select one of the abilities in the Icon of War section (see next page). Until the start of your next Command phase, this model has that ability.",
+          "name": "Rod of the War Forge"
+        },
+        {
+          "type": "rule",
+          "text": "While this model is within 3\" of one or more other friendly ADEPTUS MECHANICUS units, this model has the Lone Operative ability.",
+          "name": "Mechanicus Bodyguard"
+        },
+        {
+          "type": "rule",
+          "text": "This model can move through terrain features , but cannot end a move within a wall, a floor, etc. This model can be set up or end a move on any floor level of RUINS , but if that level is not the ground floor, it can only do so if its base does not overhang the floor at that level.",
+          "name": "Cybernetic Augmentation"
+        },
+        {
+          "type": "rule",
+          "text": "At the start of your Shooting phase , select one enemy VEHICLE unit within 12\" of this model and roll one D6: on a 2+, that enemy unit suffers D3+1",
+          "name": "Secutor of Olympus"
+        },
+        {
+          "type": "rule",
+          "text": ".",
+          "name": "mortal wounds"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Archmagos Terminus Thulia Ghuld \u2013 EPIC HERO"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "Jericho-class conversion resonator; Rod of the War Forge.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "210"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SUPREME COMMANDER",
+      "entries": [
+        {
+          "type": "text",
+          "text": "If this model is in your army, it must be your Warlord."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "ICON OF WAR",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "SUPREME COMMANDER"
+    ],
+    "exportedSectionTitles": [
+      "ICON OF WAR",
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "SUPREME COMMANDER"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

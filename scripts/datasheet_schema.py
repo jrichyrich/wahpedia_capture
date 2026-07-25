@@ -5,6 +5,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 EXPORT_SCHEMA_VERSION = 1
 PARSER_VERSION = "2026-03-20-builder-fidelity-v2"
+SUPPORTED_WAHAPEDIA_EDITIONS = frozenset({"wh40k10ed", "wh40k11ed"})
 
 
 def normalize_source_url(url: str) -> str:
@@ -24,6 +25,41 @@ def canonical_source_id(url: str) -> str:
         return ""
     digest = hashlib.sha1(normalized.encode("utf-8")).hexdigest()
     return f"wahapedia:{digest}"
+
+
+def wahapedia_datasheet_url_parts(url: str) -> tuple[str, str, str] | None:
+    """Return (edition, faction slug, datasheet slug) for a supported card URL."""
+    normalized = normalize_source_url(url)
+    if not normalized:
+        return None
+    parts = urlsplit(normalized)
+    if parts.netloc not in {"wahapedia.ru", "www.wahapedia.ru"}:
+        return None
+    path_parts = [part for part in parts.path.split("/") if part]
+    if len(path_parts) != 4 or path_parts[1] != "factions":
+        return None
+    edition, _, faction_slug, datasheet_slug = path_parts
+    if edition not in SUPPORTED_WAHAPEDIA_EDITIONS:
+        return None
+    if not faction_slug or not datasheet_slug:
+        return None
+    return edition, faction_slug, datasheet_slug
+
+
+def edition_neutral_source_key(faction_slug: str, datasheet_slug: str) -> str:
+    faction = (faction_slug or "").strip()
+    datasheet = (datasheet_slug or "").strip()
+    if not faction or not datasheet:
+        return ""
+    return f"wahapedia:{faction}:{datasheet}"
+
+
+def edition_neutral_source_key_from_url(url: str) -> str:
+    parts = wahapedia_datasheet_url_parts(url)
+    if parts is None:
+        return ""
+    _, faction_slug, datasheet_slug = parts
+    return edition_neutral_source_key(faction_slug, datasheet_slug)
 
 
 def text_content_hash(value: str) -> str:

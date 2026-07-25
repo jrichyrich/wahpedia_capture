@@ -4433,6 +4433,329 @@
     "exportSchemaVersion": 1,
     "parserVersion": "2026-03-20-builder-fidelity-v2",
     "source": {
+      "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Cadian-Recon-Squad",
+      "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Cadian-Recon-Squad",
+      "canonicalSourceId": "wahapedia:5200336fb2b8c2d395b969c609e1ec81249bae7f",
+      "faction_slug": "astra-militarum",
+      "datasheet_slug": "Cadian-Recon-Squad",
+      "fetchedAt": "2026-07-24T21:53:57+00:00",
+      "contentHash": "371275260a42d5f6993fd29628070913790a4a0473b11d3aa202fe6a1b9a7a11",
+      "output_slug": "astra-militarum"
+    },
+    "name": "Cadian Recon Squad",
+    "base_size": "\u230028.5mm",
+    "characteristics": {
+      "M": "6\"",
+      "T": "3",
+      "Sv": "5+",
+      "W": "1",
+      "Ld": "7+",
+      "OC": "1"
+    },
+    "weapons": {
+      "ranged_weapons": [
+        {
+          "name": "Autostubber",
+          "abilities": [
+            "rapid fire 3"
+          ],
+          "range": "24\"",
+          "a": "3",
+          "bs": "4+",
+          "s": "4",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Lasgun",
+          "abilities": [
+            "assault",
+            "rapid fire 1"
+          ],
+          "range": "24\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "3",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Laspistol",
+          "abilities": [
+            "pistol"
+          ],
+          "range": "12\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "3",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Long-las",
+          "abilities": [
+            "heavy",
+            "precision"
+          ],
+          "range": "36\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "4",
+          "ap": "-2",
+          "d": "2"
+        },
+        {
+          "name": "Meltagun",
+          "abilities": [
+            "melta 2"
+          ],
+          "range": "12\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "9",
+          "ap": "-4",
+          "d": "D6"
+        },
+        {
+          "name": "Missile launcher \u2013 frag",
+          "abilities": [
+            "blast",
+            "heavy"
+          ],
+          "range": "48\"",
+          "a": "D6",
+          "bs": "5+",
+          "s": "4",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Missile launcher \u2013 krak",
+          "abilities": [
+            "heavy"
+          ],
+          "range": "48\"",
+          "a": "1",
+          "bs": "5+",
+          "s": "9",
+          "ap": "-2",
+          "d": "D6"
+        },
+        {
+          "name": "Plasma gun \u2013 standard",
+          "abilities": [
+            "rapid fire 1"
+          ],
+          "range": "24\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "7",
+          "ap": "-2",
+          "d": "1"
+        },
+        {
+          "name": "Plasma gun \u2013 supercharge",
+          "abilities": [
+            "hazardous",
+            "rapid fire 1"
+          ],
+          "range": "24\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "8",
+          "ap": "-3",
+          "d": "2"
+        }
+      ],
+      "melee_weapons": [
+        {
+          "name": "Close combat weapon",
+          "abilities": [],
+          "range": "Melee",
+          "a": "1",
+          "ws": "4+",
+          "s": "3",
+          "ap": "0",
+          "d": "1"
+        }
+      ]
+    },
+    "abilities": {
+      "core": [
+        "Infiltrators , Stealth"
+      ],
+      "faction": [],
+      "datasheet": [
+        {
+          "type": "rule",
+          "text": "Each time an Order is issued to this unit, that Order affects this unit until a new Order is issued to this unit, or until this unit becomes Battle-shocked , or until the battle ends (whichever happens first).",
+          "name": "Independent Operatives"
+        }
+      ],
+      "other": []
+    },
+    "unit_composition": [
+      {
+        "type": "list",
+        "items": [
+          "1 Recon Sergeant model"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "9 Recon Trooper models"
+        ]
+      },
+      {
+        "type": "statement",
+        "text": "lasgun; close combat weapon.",
+        "label": "Each model is equipped with"
+      },
+      {
+        "type": "points",
+        "rows": [
+          {
+            "label": "10 models",
+            "points": "80"
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "INFANTRY",
+      "GRENADES",
+      "SMOKE",
+      "IMPERIUM",
+      "REGIMENT",
+      "CADIAN RECON SQUAD"
+    ],
+    "faction_keywords": [
+      "ASTRA MILITARUM"
+    ],
+    "sections": [
+      {
+        "title": "WARGEAR OPTIONS",
+        "entries": [
+          {
+            "type": "option_group",
+            "label": "One Recon Trooper can replace their lasgun with 1 autostubber.",
+            "items": []
+          },
+          {
+            "type": "option_group",
+            "label": "One Recon Trooper can replace their lasgun with one of the following:",
+            "items": [
+              "1 plasma gun",
+              "1 meltagun"
+            ]
+          },
+          {
+            "type": "option_group",
+            "label": "Up to one Recon Trooper can replace their lasgun with 1 long-las.",
+            "items": []
+          },
+          {
+            "type": "option_group",
+            "label": "One Recon Trooper equipped with 1 lasgun can be equipped with 1 vox-caster and 1 vox-relay beacon (that model\u2019s lasgun cannot be replaced).",
+            "items": []
+          },
+          {
+            "type": "option_group",
+            "label": "You can select one of the following options:",
+            "items": [
+              "Up to one Recon Trooper can replace their lasgun with 1 long-las.",
+              "Up to two Recon Troopers each equipped with a lasgun can form a weapons team. If they do, one model\u2019s lasgun is replaced with 1 laspistol, and one model\u2019s lasgun is replaced with 1 missile launcher and 1 laspistol."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ABILITIES",
+        "entries": [
+          {
+            "type": "tagged_list",
+            "label": "CORE",
+            "items": [
+              "Infiltrators , Stealth"
+            ]
+          },
+          {
+            "type": "rule",
+            "text": "Each time an Order is issued to this unit, that Order affects this unit until a new Order is issued to this unit, or until this unit becomes Battle-shocked , or until the battle ends (whichever happens first).",
+            "name": "Independent Operatives"
+          }
+        ]
+      },
+      {
+        "title": "WARGEAR ABILITIES",
+        "entries": [
+          {
+            "type": "statement",
+            "text": "Each time you target the bearer\u2019s unit with a Stratagem, roll one D6, adding 1 to the result if there are one or more friendly OFFICER models within 6\": on a 5+, you gain 1CP.",
+            "label": "Vox-caster"
+          },
+          {
+            "type": "statement",
+            "text": "At the start of the battle, you can set up one Vox-relay Beacon token for this unit anywhere on the battlefield that is not in your opponent\u2019s deployment zone. While a friendly ASTRA MILITARUM REGIMENT unit is within 6\" of that token, OFFICER units from your army can issue orders to that REGIMENT unit as if the OFFICER unit was within 6\" of it. At the end of every phase, If an enemy unit is within 1\" of a Vox-relay Beacon token you set up, that token is removed from the battlefield.",
+            "label": "Vox-relay Beacon"
+          }
+        ]
+      },
+      {
+        "title": "UNIT COMPOSITION",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "1 Recon Sergeant model"
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              "9 Recon Trooper models"
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "lasgun; close combat weapon.",
+            "label": "Each model is equipped with"
+          },
+          {
+            "type": "points",
+            "rows": [
+              {
+                "label": "10 models",
+                "points": "80"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "quality": {
+      "rawSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ABILITIES",
+        "WARGEAR ABILITIES",
+        "UNIT COMPOSITION"
+      ],
+      "exportedSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ABILITIES",
+        "WARGEAR ABILITIES",
+        "UNIT COMPOSITION"
+      ],
+      "missingExpectedSections": [],
+      "warnings": [],
+      "keywordColumnCount": 2
+    }
+  },
+  {
+    "exportSchemaVersion": 1,
+    "parserVersion": "2026-03-20-builder-fidelity-v2",
+    "source": {
       "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Cadian-Shock-Troops",
       "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Cadian-Shock-Troops",
       "canonicalSourceId": "wahapedia:4d6e402cf8d2028eb8945c588fc6b7ce9e628c1c",
@@ -6279,6 +6602,186 @@
     "exportSchemaVersion": 1,
     "parserVersion": "2026-03-20-builder-fidelity-v2",
     "source": {
+      "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Centaur-RSV",
+      "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Centaur-RSV",
+      "canonicalSourceId": "wahapedia:dc19502dc1b33f2a667cdbe50534bc1b2a126491",
+      "faction_slug": "astra-militarum",
+      "datasheet_slug": "Centaur-RSV",
+      "fetchedAt": "2026-07-24T21:54:02+00:00",
+      "contentHash": "08f4493369fd830cc95b538f3687ae1f147867480198c8c15a7c43fe2444e3a8",
+      "output_slug": "astra-militarum"
+    },
+    "name": "Centaur RSV",
+    "base_size": "\u2300Use model",
+    "characteristics": {
+      "M": "12\"",
+      "T": "7",
+      "Sv": "3+",
+      "W": "10",
+      "Ld": "7+",
+      "OC": "2"
+    },
+    "weapons": {
+      "ranged_weapons": [
+        {
+          "name": "Pintle-mounted heavy stubber",
+          "abilities": [
+            "rapid fire 3"
+          ],
+          "range": "36\"",
+          "a": "3",
+          "bs": "4+",
+          "s": "4",
+          "ap": "0",
+          "d": "1"
+        }
+      ],
+      "melee_weapons": [
+        {
+          "name": "Armoured hull",
+          "abilities": [],
+          "range": "Melee",
+          "a": "3",
+          "ws": "4+",
+          "s": "6",
+          "ap": "0",
+          "d": "1"
+        }
+      ]
+    },
+    "abilities": {
+      "core": [
+        "Deadly Demise D3 , Firing Deck 12"
+      ],
+      "faction": [],
+      "datasheet": [
+        {
+          "type": "rule",
+          "text": "While one or more units are embarked within this model, unless this model is Battle-shocked , add 1 to this model\u2019s Objective Control characteristic for every 3 models (rounding down) embarked within it.",
+          "name": "Rapid Strike Vehicle"
+        }
+      ],
+      "other": []
+    },
+    "unit_composition": [
+      {
+        "type": "list",
+        "items": [
+          "1 Centaur RSV"
+        ]
+      },
+      {
+        "type": "statement",
+        "text": "1 pintle-mounted heavy stubber; 1 armoured hull.",
+        "label": "This model is equipped with"
+      },
+      {
+        "type": "points",
+        "rows": [
+          {
+            "label": "1 model",
+            "points": "85"
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "VEHICLE",
+      "IMPERIUM",
+      "SMOKE",
+      "SQUADRON",
+      "TRANSPORT",
+      "DEDICATED TRANSPORT",
+      "CENTAUR RSV"
+    ],
+    "faction_keywords": [
+      "ASTRA MILITARUM"
+    ],
+    "sections": [
+      {
+        "title": "WARGEAR OPTIONS",
+        "entries": [
+          {
+            "type": "option_group",
+            "label": "None.",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "ABILITIES",
+        "entries": [
+          {
+            "type": "tagged_list",
+            "label": "CORE",
+            "items": [
+              "Deadly Demise D3 , Firing Deck 12"
+            ]
+          },
+          {
+            "type": "rule",
+            "text": "While one or more units are embarked within this model, unless this model is Battle-shocked , add 1 to this model\u2019s Objective Control characteristic for every 3 models (rounding down) embarked within it.",
+            "name": "Rapid Strike Vehicle"
+          }
+        ]
+      },
+      {
+        "title": "UNIT COMPOSITION",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "1 Centaur RSV"
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "1 pintle-mounted heavy stubber; 1 armoured hull.",
+            "label": "This model is equipped with"
+          },
+          {
+            "type": "points",
+            "rows": [
+              {
+                "label": "1 model",
+                "points": "85"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TRANSPORT",
+        "entries": [
+          {
+            "type": "text",
+            "text": "This model has a transport capacity of 12 ASTRA MILITARUM INFANTRY models. Each OGRYN model takes up the space of 3 models. It cannot transport ARTILLERY models."
+          }
+        ]
+      }
+    ],
+    "quality": {
+      "rawSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "TRANSPORT"
+      ],
+      "exportedSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "TRANSPORT"
+      ],
+      "missingExpectedSections": [],
+      "warnings": [],
+      "keywordColumnCount": 2
+    }
+  },
+  {
+    "exportSchemaVersion": 1,
+    "parserVersion": "2026-03-20-builder-fidelity-v2",
+    "source": {
       "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Chimera",
       "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Chimera",
       "canonicalSourceId": "wahapedia:1ccf3f94125a338436a94eb2b4e18e0ecbb2f78f",
@@ -6764,6 +7267,769 @@
         "ABILITIES",
         "UNIT COMPOSITION",
         "DAMAGED: 1-4 WOUNDS REMAINING"
+      ],
+      "missingExpectedSections": [],
+      "warnings": [],
+      "keywordColumnCount": 2
+    }
+  },
+  {
+    "exportSchemaVersion": 1,
+    "parserVersion": "2026-03-20-builder-fidelity-v2",
+    "source": {
+      "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Commissar-Graves-on-Foot",
+      "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Commissar-Graves-on-Foot",
+      "canonicalSourceId": "wahapedia:bb804568aa40b51e44a29c6d0b3100036f168293",
+      "faction_slug": "astra-militarum",
+      "datasheet_slug": "Commissar-Graves-on-Foot",
+      "fetchedAt": "2026-07-24T21:54:16+00:00",
+      "contentHash": "adbf27635be14d8980a2d8188605cf07dba0f70f766759a0278e80142829a5eb",
+      "output_slug": "astra-militarum"
+    },
+    "name": "Commissar Graves on Foot",
+    "base_size": "\u230032mm",
+    "characteristics": {
+      "M": "6\"",
+      "T": "3",
+      "Sv": "4+",
+      "W": "4",
+      "Ld": "6+",
+      "OC": "1",
+      "Invulnerable Save": "5+"
+    },
+    "weapons": {
+      "ranged_weapons": [
+        {
+          "name": "Bolt pistol",
+          "abilities": [
+            "pistol"
+          ],
+          "range": "12\"",
+          "a": "1",
+          "bs": "2+",
+          "s": "4",
+          "ap": "0",
+          "d": "1"
+        }
+      ],
+      "melee_weapons": [
+        {
+          "name": "Power sword and Manus Mortis",
+          "abilities": [],
+          "range": "Melee",
+          "a": "5",
+          "ws": "2+",
+          "s": "6",
+          "ap": "-2",
+          "d": "2"
+        }
+      ]
+    },
+    "abilities": {
+      "core": [
+        "Leader"
+      ],
+      "faction": [
+        "Voice of Command"
+      ],
+      "datasheet": [
+        {
+          "type": "rule",
+          "text": "This model\u2019s unit is eligible to shoot and declare a Charge in a turn in which it Fell Back .",
+          "name": "Icon of Discipline"
+        },
+        {
+          "type": "rule",
+          "text": "Once per turn, at the start of any phase, you can select one friendly ASTRA MILITARUM INFANTRY (excluding units that only contain one model) unit that is Battle-shocked and within 12\" of this model. If you do, one model in that unit is destroyed, and that unit is no longer Battle-shocked.",
+          "name": "Brutal Disciplinarian"
+        }
+      ],
+      "other": []
+    },
+    "unit_composition": [
+      {
+        "type": "list",
+        "items": [
+          "1 Commissar Graves on Foot \u2013 EPIC HERO"
+        ]
+      },
+      {
+        "type": "statement",
+        "text": "1 bolt pistol; 1 power sword and Manus Mortis.",
+        "label": "This model is equipped with"
+      },
+      {
+        "type": "points",
+        "rows": [
+          {
+            "label": "1 model",
+            "points": "65"
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "INFANTRY",
+      "CHARACTER",
+      "EPIC HERO",
+      "IMPERIUM",
+      "COMMISSAR GRAVES ON FOOT"
+    ],
+    "faction_keywords": [
+      "ASTRA MILITARUM"
+    ],
+    "sections": [
+      {
+        "title": "WARGEAR OPTIONS",
+        "entries": [
+          {
+            "type": "option_group",
+            "label": "None.",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "ORDERS",
+        "entries": [
+          {
+            "type": "text",
+            "text": "This OFFICER can issue 1 Order to REGIMENT units. This OFFICER can only issue the Move! Move! Move! , Duty and Honour! and Fix Bayonets! Orders."
+          }
+        ]
+      },
+      {
+        "title": "USING COMMISSAR GRAVES",
+        "entries": [
+          {
+            "type": "text",
+            "text": "Your army can only include one COMMISSAR GRAVES or COMMISSAR GRAVES ON FOOT unit."
+          }
+        ]
+      },
+      {
+        "title": "ABILITIES",
+        "entries": [
+          {
+            "type": "tagged_list",
+            "label": "CORE",
+            "items": [
+              "Leader"
+            ]
+          },
+          {
+            "type": "tagged_list",
+            "label": "FACTION",
+            "items": [
+              "Voice of Command"
+            ]
+          },
+          {
+            "type": "rule",
+            "text": "This model\u2019s unit is eligible to shoot and declare a Charge in a turn in which it Fell Back .",
+            "name": "Icon of Discipline"
+          },
+          {
+            "type": "rule",
+            "text": "Once per turn, at the start of any phase, you can select one friendly ASTRA MILITARUM INFANTRY (excluding units that only contain one model) unit that is Battle-shocked and within 12\" of this model. If you do, one model in that unit is destroyed, and that unit is no longer Battle-shocked.",
+            "name": "Brutal Disciplinarian"
+          }
+        ]
+      },
+      {
+        "title": "UNIT COMPOSITION",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "1 Commissar Graves on Foot \u2013 EPIC HERO"
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "1 bolt pistol; 1 power sword and Manus Mortis.",
+            "label": "This model is equipped with"
+          },
+          {
+            "type": "points",
+            "rows": [
+              {
+                "label": "1 model",
+                "points": "65"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "LEADER",
+        "entries": [
+          {
+            "type": "text",
+            "text": "This model can be attached to the following units:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Cadian Shock Troops",
+              "Catachan Jungle Fighters",
+              "Kasrkin",
+              "Krieg Combat Engineers",
+              "Tempestus Scions",
+              "Death Korps Of Krieg"
+            ]
+          }
+        ]
+      }
+    ],
+    "quality": {
+      "rawSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ORDERS",
+        "USING COMMISSAR GRAVES",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "LEADER"
+      ],
+      "exportedSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ORDERS",
+        "USING COMMISSAR GRAVES",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "LEADER"
+      ],
+      "missingExpectedSections": [],
+      "warnings": [],
+      "keywordColumnCount": 2
+    }
+  },
+  {
+    "exportSchemaVersion": 1,
+    "parserVersion": "2026-03-20-builder-fidelity-v2",
+    "source": {
+      "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Commissar-Graves",
+      "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Commissar-Graves",
+      "canonicalSourceId": "wahapedia:102894afecd385a1342845c5a766d48fec88e603",
+      "faction_slug": "astra-militarum",
+      "datasheet_slug": "Commissar-Graves",
+      "fetchedAt": "2026-07-24T21:54:12+00:00",
+      "contentHash": "12cdbc3906ec66fc4bfc24b2a26decaa83f84fd04b9b984d3ece0865efd4e326",
+      "output_slug": "astra-militarum"
+    },
+    "name": "Commissar Graves",
+    "base_size": "\u2300Use model",
+    "characteristics": {
+      "M": "12\"",
+      "T": "8",
+      "Sv": "3+",
+      "W": "12",
+      "Ld": "6+",
+      "OC": "5",
+      "Invulnerable Save": "4+"
+    },
+    "weapons": {
+      "ranged_weapons": [
+        {
+          "name": "Chiron gatling cannon",
+          "abilities": [],
+          "range": "24\"",
+          "a": "12",
+          "bs": "3+",
+          "s": "5",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Prefectus heavy stubber",
+          "abilities": [
+            "rapid fire 3"
+          ],
+          "range": "36\"",
+          "a": "3",
+          "bs": "3+",
+          "s": "5",
+          "ap": "0",
+          "d": "1"
+        }
+      ],
+      "melee_weapons": [
+        {
+          "name": "Armoured hull",
+          "abilities": [
+            "extra attacks"
+          ],
+          "range": "Melee",
+          "a": "3",
+          "ws": "4+",
+          "s": "6",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Enforcer crew",
+          "abilities": [
+            "extra attacks"
+          ],
+          "range": "Melee",
+          "a": "10",
+          "ws": "4+",
+          "s": "3",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Power sword and Manus Mortis",
+          "abilities": [
+            "lance"
+          ],
+          "range": "Melee",
+          "a": "5",
+          "ws": "2+",
+          "s": "6",
+          "ap": "-2",
+          "d": "2"
+        }
+      ]
+    },
+    "abilities": {
+      "core": [
+        "Deadly Demise D3"
+      ],
+      "faction": [
+        "Voice of Command"
+      ],
+      "datasheet": [
+        {
+          "type": "rule",
+          "text": "In your Movement phase , each time a friendly ASTRA MILITARUM REGIMENT unit disembarks from a TRANSPORT that is within 6\" of this model, after that unit has been set up, this model can issue 1 Order to that Regiment unit, regardless of how many Orders this model has already issued this turn.",
+          "name": "Mechanised Spearhead"
+        },
+        {
+          "type": "rule",
+          "text": "Once per turn, at the start of any phase, you can select one friendly ASTRA MILITARUM INFANTRY unit (excluding units that only contain one model) that is Battle-shocked and within 24\" of and visible to this model. If you do, one model in that unit is destroyed, and that unit is no longer Battle-shocked.",
+          "name": "Brutal Disciplinarian"
+        }
+      ],
+      "other": []
+    },
+    "unit_composition": [
+      {
+        "type": "list",
+        "items": [
+          "1 Commissar Graves \u2013 EPIC HERO"
+        ]
+      },
+      {
+        "type": "statement",
+        "text": "1 chiron gatling cannon; 2 Prefectus heavy stubbers; 1 power sword and Manus Mortis; 1 Enforcer crew; 1 armoured hull; 1 aquiline prow.",
+        "label": "This model is equipped with"
+      },
+      {
+        "type": "points",
+        "rows": [
+          {
+            "label": "1 model",
+            "points": "110"
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "VEHICLE",
+      "CHARACTER",
+      "SQUADRON",
+      "EPIC HERO",
+      "IMPERIUM",
+      "OFFICER",
+      "COMMISSAR GRAVES"
+    ],
+    "faction_keywords": [
+      "ASTRA MILITARUM"
+    ],
+    "sections": [
+      {
+        "title": "WARGEAR OPTIONS",
+        "entries": [
+          {
+            "type": "option_group",
+            "label": "None.",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "ORDERS",
+        "entries": [
+          {
+            "type": "text",
+            "text": "This OFFICER can issue 1 Order to REGIMENT or SQUADRON units. This OFFICER can only issue the Move! Move! Move! , Duty and Honour! and Fix Bayonets! Orders."
+          }
+        ]
+      },
+      {
+        "title": "ABILITIES",
+        "entries": [
+          {
+            "type": "tagged_list",
+            "label": "CORE",
+            "items": [
+              "Deadly Demise D3"
+            ]
+          },
+          {
+            "type": "tagged_list",
+            "label": "FACTION",
+            "items": [
+              "Voice of Command"
+            ]
+          },
+          {
+            "type": "rule",
+            "text": "In your Movement phase , each time a friendly ASTRA MILITARUM REGIMENT unit disembarks from a TRANSPORT that is within 6\" of this model, after that unit has been set up, this model can issue 1 Order to that Regiment unit, regardless of how many Orders this model has already issued this turn.",
+            "name": "Mechanised Spearhead"
+          },
+          {
+            "type": "rule",
+            "text": "Once per turn, at the start of any phase, you can select one friendly ASTRA MILITARUM INFANTRY unit (excluding units that only contain one model) that is Battle-shocked and within 24\" of and visible to this model. If you do, one model in that unit is destroyed, and that unit is no longer Battle-shocked.",
+            "name": "Brutal Disciplinarian"
+          }
+        ]
+      },
+      {
+        "title": "WARGEAR ABILITIES",
+        "entries": [
+          {
+            "type": "statement",
+            "text": "Each time this unit ends a Charge move , you can select one enemy unit within Engagement Range of it, then roll one D6: on a 2-3, that enemy unit suffers D3 mortal wounds ; on a 4-5, that enemy unit suffers 3 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
+            "label": "Aquiline Prow"
+          }
+        ]
+      },
+      {
+        "title": "UNIT COMPOSITION",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "1 Commissar Graves \u2013 EPIC HERO"
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "1 chiron gatling cannon; 2 Prefectus heavy stubbers; 1 power sword and Manus Mortis; 1 Enforcer crew; 1 armoured hull; 1 aquiline prow.",
+            "label": "This model is equipped with"
+          },
+          {
+            "type": "points",
+            "rows": [
+              {
+                "label": "1 model",
+                "points": "110"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "quality": {
+      "rawSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ORDERS",
+        "ABILITIES",
+        "WARGEAR ABILITIES",
+        "UNIT COMPOSITION"
+      ],
+      "exportedSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ORDERS",
+        "ABILITIES",
+        "WARGEAR ABILITIES",
+        "UNIT COMPOSITION"
+      ],
+      "missingExpectedSections": [],
+      "warnings": [],
+      "keywordColumnCount": 2
+    }
+  },
+  {
+    "exportSchemaVersion": 1,
+    "parserVersion": "2026-03-20-builder-fidelity-v2",
+    "source": {
+      "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Commissar-Yarrick",
+      "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Commissar-Yarrick",
+      "canonicalSourceId": "wahapedia:4518119be3d7f816eceeb1952c7c35444e3b7a78",
+      "faction_slug": "astra-militarum",
+      "datasheet_slug": "Commissar-Yarrick",
+      "fetchedAt": "2026-07-24T21:54:22+00:00",
+      "contentHash": "8f3546761837fa073797505c68c04d1ccf60d9511849bcee239ed416c76c0839",
+      "output_slug": "astra-militarum"
+    },
+    "name": "Commissar Yarrick",
+    "base_size": "\u230032mm",
+    "characteristics": {
+      "M": "6\"",
+      "T": "4",
+      "Sv": "4+",
+      "W": "5",
+      "Ld": "6+",
+      "OC": "1",
+      "Invulnerable Save": "4+"
+    },
+    "weapons": {
+      "ranged_weapons": [
+        {
+          "name": "Bale Eye",
+          "abilities": [
+            "precision"
+          ],
+          "range": "12\"",
+          "a": "2",
+          "bs": "2+",
+          "s": "6",
+          "ap": "-2",
+          "d": "D3+1"
+        },
+        {
+          "name": "Laspistol",
+          "abilities": [
+            "pistol"
+          ],
+          "range": "12\"",
+          "a": "1",
+          "bs": "2+",
+          "s": "3",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Storm bolter",
+          "abilities": [
+            "rapid fire 2"
+          ],
+          "range": "24\"",
+          "a": "2",
+          "bs": "2+",
+          "s": "4",
+          "ap": "0",
+          "d": "1"
+        }
+      ],
+      "melee_weapons": [
+        {
+          "name": "Power klaw",
+          "abilities": [],
+          "range": "Melee",
+          "a": "4",
+          "ws": "2+",
+          "s": "8",
+          "ap": "-2",
+          "d": "2"
+        },
+        {
+          "name": "Power sword",
+          "abilities": [],
+          "range": "Melee",
+          "a": "6",
+          "ws": "2+",
+          "s": "4",
+          "ap": "-2",
+          "d": "1"
+        }
+      ]
+    },
+    "abilities": {
+      "core": [
+        "Leader"
+      ],
+      "faction": [
+        "Voice of Command"
+      ],
+      "datasheet": [
+        {
+          "type": "rule",
+          "text": "The first time this model is destroyed, remove it from play, then, at the end of the phase, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed and not within Engagement Range of one or more enemy units, with 3 wounds remaining.",
+          "name": "Will of Iron"
+        },
+        {
+          "type": "rule",
+          "text": "In your Command phase , you can select one of the abilities in the Hero of Hades Hive section (see below). Until the start of your next Command phase, this model has that ability.",
+          "name": "Hero of Hades Hive"
+        }
+      ],
+      "other": []
+    },
+    "unit_composition": [
+      {
+        "type": "list",
+        "items": [
+          "1 Commissar Yarrick \u2013 EPIC HERO"
+        ]
+      },
+      {
+        "type": "statement",
+        "text": "1 storm bolter; 1 laspistol; 1 Bale Eye; 1 power klaw; 1 power sword.",
+        "label": "This model is equipped with"
+      },
+      {
+        "type": "points",
+        "rows": [
+          {
+            "label": "1 model",
+            "points": "150"
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "INFANTRY",
+      "CHARACTER",
+      "EPIC HERO",
+      "IMPERIUM",
+      "OFFICER",
+      "COMMISSAR YARRICK"
+    ],
+    "faction_keywords": [
+      "ASTRA MILITARUM"
+    ],
+    "sections": [
+      {
+        "title": "WARGEAR OPTIONS",
+        "entries": [
+          {
+            "type": "text",
+            "text": "None"
+          }
+        ]
+      },
+      {
+        "title": "HERO OF HADES HIVE",
+        "entries": [
+          {
+            "type": "statement",
+            "text": "At the end of your opponent\u2019s Movement phase , you can select one enemy unit that was set up or ended a move within 9\" of this model, and one friendly REGIMENT unit within 6\" of and visible to this model that has not made a Normal move or been targeted with the Fire Overwatch Stratagem this phase. That REGIMENT unit can then either:",
+            "label": "Counterstrategist"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Make a Normal move of up to D6\".",
+              "Shoot at that enemy unit, but only if it is an eligible target. Until the end of the phase, each time a model in that unit makes a ranged attack, an unmodified Hit roll of 6 is required to score a hit, irrespective of the attacking weapon\u2019s Ballistic Skill or any modifiers.",
+              "Make a Surge move. To do so, roll one D6: models in that unit move a number of inches up to the result, but that unit must end that move as close as possible to the closest enemy unit (excluding AIRCRAFT ). When doing so, those models can be moved within Engagement Range of that enemy unit. That unit cannot make a Surge move while it is Battle-shocked or within Engagement Range of one or more enemy units, and can only make one Surge move per phase."
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "The next Order issued by this model can be issued to one eligible friendly unit within 12\" of this model; if this is the first Order issued by a unit from your army this Command phase , that Order affects not only that eligible unit, but every other eligible friendly unit within 6\" of that eligible unit.",
+            "label": "Decisive Command"
+          },
+          {
+            "type": "statement",
+            "text": "While a friendly ASTRA MILITARUM unit is within 6\" of this model, you can re-roll Battle-shock and Leadership tests taken for that unit.",
+            "label": "Inspiring Hero (Aura)"
+          }
+        ]
+      },
+      {
+        "title": "ORDERS",
+        "entries": [
+          {
+            "type": "text",
+            "text": "This OFFICER can issue up to 2 Orders to REGIMENT , SQUADRON or TITANIC units."
+          }
+        ]
+      },
+      {
+        "title": "ABILITIES",
+        "entries": [
+          {
+            "type": "tagged_list",
+            "label": "CORE",
+            "items": [
+              "Leader"
+            ]
+          },
+          {
+            "type": "tagged_list",
+            "label": "FACTION",
+            "items": [
+              "Voice of Command"
+            ]
+          },
+          {
+            "type": "rule",
+            "text": "The first time this model is destroyed, remove it from play, then, at the end of the phase, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed and not within Engagement Range of one or more enemy units, with 3 wounds remaining.",
+            "name": "Will of Iron"
+          },
+          {
+            "type": "rule",
+            "text": "In your Command phase , you can select one of the abilities in the Hero of Hades Hive section (see below). Until the start of your next Command phase, this model has that ability.",
+            "name": "Hero of Hades Hive"
+          }
+        ]
+      },
+      {
+        "title": "UNIT COMPOSITION",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "1 Commissar Yarrick \u2013 EPIC HERO"
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "1 storm bolter; 1 laspistol; 1 Bale Eye; 1 power klaw; 1 power sword.",
+            "label": "This model is equipped with"
+          },
+          {
+            "type": "points",
+            "rows": [
+              {
+                "label": "1 model",
+                "points": "150"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "LEADER",
+        "entries": [
+          {
+            "type": "text",
+            "text": "This model can be attached to the following units:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Cadian Shock Troops",
+              "Catachan Jungle Fighters",
+              "Kasrkin",
+              "Krieg Combat Engineers",
+              "Tempestus Scions",
+              "Death Korps Of Krieg"
+            ]
+          }
+        ]
+      }
+    ],
+    "quality": {
+      "rawSectionTitles": [
+        "WARGEAR OPTIONS",
+        "HERO OF HADES HIVE",
+        "ORDERS",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "LEADER"
+      ],
+      "exportedSectionTitles": [
+        "WARGEAR OPTIONS",
+        "HERO OF HADES HIVE",
+        "ORDERS",
+        "ABILITIES",
+        "UNIT COMPOSITION",
+        "LEADER"
       ],
       "missingExpectedSections": [],
       "warnings": [],
@@ -12494,6 +13760,254 @@
         "ABILITIES",
         "UNIT COMPOSITION",
         "DAMAGED: 1-4 WOUNDS REMAINING"
+      ],
+      "missingExpectedSections": [],
+      "warnings": [],
+      "keywordColumnCount": 2
+    }
+  },
+  {
+    "exportSchemaVersion": 1,
+    "parserVersion": "2026-03-20-builder-fidelity-v2",
+    "source": {
+      "url": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Hippogriff-AFV",
+      "normalizedUrl": "http://wahapedia.ru/wh40k10ed/factions/astra-militarum/Hippogriff-AFV",
+      "canonicalSourceId": "wahapedia:4957d1d3d4d5056a1cff41213cccf1ea9fe93850",
+      "faction_slug": "astra-militarum",
+      "datasheet_slug": "Hippogriff-AFV",
+      "fetchedAt": "2026-07-24T21:54:27+00:00",
+      "contentHash": "862d7491a1d443f3a08f775af3635c730d9519b63aff083e8f2fa743d3bc0f94",
+      "output_slug": "astra-militarum"
+    },
+    "name": "Hippogriff AFV",
+    "base_size": "\u2300Use model",
+    "characteristics": {
+      "M": "12\"",
+      "T": "8",
+      "Sv": "3+",
+      "W": "7",
+      "Ld": "7+",
+      "OC": "2"
+    },
+    "weapons": {
+      "ranged_weapons": [
+        {
+          "name": "Chiron gatling cannon",
+          "abilities": [
+            "assault"
+          ],
+          "range": "24\"",
+          "a": "12",
+          "bs": "4+",
+          "s": "5",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Heavy stubber",
+          "abilities": [
+            "assault",
+            "rapid fire 3"
+          ],
+          "range": "36\"",
+          "a": "3",
+          "bs": "4+",
+          "s": "4",
+          "ap": "0",
+          "d": "1"
+        },
+        {
+          "name": "Lascannon",
+          "abilities": [
+            "assault"
+          ],
+          "range": "48\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "12",
+          "ap": "-3",
+          "d": "D6+1"
+        },
+        {
+          "name": "Melta cannon",
+          "abilities": [
+            "assault",
+            "melta 2"
+          ],
+          "range": "18\"",
+          "a": "2",
+          "bs": "4+",
+          "s": "9",
+          "ap": "-4",
+          "d": "D6"
+        },
+        {
+          "name": "Meltagun",
+          "abilities": [
+            "assault",
+            "melta 2"
+          ],
+          "range": "12\"",
+          "a": "1",
+          "bs": "4+",
+          "s": "9",
+          "ap": "-4",
+          "d": "D6"
+        },
+        {
+          "name": "Vigilator cannon",
+          "abilities": [
+            "assault",
+            "blast"
+          ],
+          "range": "36\"",
+          "a": "D6",
+          "bs": "4+",
+          "s": "8",
+          "ap": "-1",
+          "d": "2"
+        }
+      ],
+      "melee_weapons": [
+        {
+          "name": "Armoured hull",
+          "abilities": [],
+          "range": "Melee",
+          "a": "3",
+          "ws": "4+",
+          "s": "5",
+          "ap": "0",
+          "d": "1"
+        }
+      ]
+    },
+    "abilities": {
+      "core": [
+        "Deadly Demise 1"
+      ],
+      "faction": [],
+      "datasheet": [
+        {
+          "type": "rule",
+          "text": "In your Shooting phase , after this unit has shot, it can make a Normal move of up to D6\". If it does, until the end of the turn, this unit is not eligible to declare a charge .",
+          "name": "Convoy Escort Vehicle"
+        }
+      ],
+      "other": []
+    },
+    "unit_composition": [
+      {
+        "type": "list",
+        "items": [
+          "1-2 Hippogriff AFV"
+        ]
+      },
+      {
+        "type": "statement",
+        "text": "1 vigilator cannon; 1 heavy stubber; 1 armoured hull.",
+        "label": "Every model is equipped with"
+      },
+      {
+        "type": "points",
+        "rows": [
+          {
+            "label": "1 model",
+            "points": "70"
+          },
+          {
+            "label": "2 models",
+            "points": "140"
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "VEHICLE",
+      "IMPERIUM",
+      "SMOKE",
+      "SQUADRON",
+      "HIPPOGRIFF AFV"
+    ],
+    "faction_keywords": [
+      "ASTRA MILITARUM"
+    ],
+    "sections": [
+      {
+        "title": "WARGEAR OPTIONS",
+        "entries": [
+          {
+            "type": "option_group",
+            "label": "Any number of models can each have their heavy stubber replaced with 1 meltagun.",
+            "items": []
+          },
+          {
+            "type": "option_group",
+            "label": "Any number of models can each have their vigilator cannon replaced with one of the following:",
+            "items": [
+              "1 chiron gatling cannon",
+              "1 lascannon",
+              "1 melta cannon"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ABILITIES",
+        "entries": [
+          {
+            "type": "tagged_list",
+            "label": "CORE",
+            "items": [
+              "Deadly Demise 1"
+            ]
+          },
+          {
+            "type": "rule",
+            "text": "In your Shooting phase , after this unit has shot, it can make a Normal move of up to D6\". If it does, until the end of the turn, this unit is not eligible to declare a charge .",
+            "name": "Convoy Escort Vehicle"
+          }
+        ]
+      },
+      {
+        "title": "UNIT COMPOSITION",
+        "entries": [
+          {
+            "type": "list",
+            "items": [
+              "1-2 Hippogriff AFV"
+            ]
+          },
+          {
+            "type": "statement",
+            "text": "1 vigilator cannon; 1 heavy stubber; 1 armoured hull.",
+            "label": "Every model is equipped with"
+          },
+          {
+            "type": "points",
+            "rows": [
+              {
+                "label": "1 model",
+                "points": "70"
+              },
+              {
+                "label": "2 models",
+                "points": "140"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "quality": {
+      "rawSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ABILITIES",
+        "UNIT COMPOSITION"
+      ],
+      "exportedSectionTitles": [
+        "WARGEAR OPTIONS",
+        "ABILITIES",
+        "UNIT COMPOSITION"
       ],
       "missingExpectedSections": [],
       "warnings": [],

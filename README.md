@@ -164,6 +164,82 @@ removed, missing, and failed records. Exit code `0` means there is nothing
 refreshable, `1` means added or changed cards need review, and `2` means the
 audit was incomplete.
 
+To audit the partial 11th-edition rollout without changing the 10th-edition
+baseline, run:
+
+```bash
+python scripts/refresh_wahapedia_cards.py check-edition \
+  --baseline-edition wh40k10ed \
+  --target-edition wh40k11ed \
+  --report-path out/validation/wahapedia-11th-discovery-report.json
+```
+
+This command treats the 11th-edition sitemap as an overlay. Matching cards are
+content-compared, new cards in managed source factions are reported for review,
+and local cards absent from the partial sitemap are marked `carried-forward`
+rather than removed. Target cards from factions this repository does not manage
+are counted by faction but are not fetched. The command is audit-only: the
+existing production `apply` command rejects its report and no JSON, PNG,
+manifest, or builder data is changed.
+
+After reviewing a cross-edition report, pull its changed and added JSON/PNG
+pairs into a separate complete edition overlay:
+
+```bash
+.venv/bin/python scripts/refresh_wahapedia_cards.py apply-edition \
+  --report-path out/validation/wahapedia-11th-discovery-report.json \
+  --edition-root out/editions/wh40k11ed
+```
+
+`apply-edition` copies the current baseline into staging, re-fetches and
+revalidates every reviewed target payload, and captures a fresh selected-card
+PNG. It promotes the overlay only when every JSON and PNG succeeds. Direct
+changes are written under `json/` and `factions/`; uncertain filtered-subfaction
+additions are retained under `candidates/` without being assigned to a catalog.
+The command does not modify the current `out/json`, `out/factions`, builder, or
+published documentation data.
+
+To pull every datasheet published on the target edition route, including
+factions not managed by the current production catalogs, run:
+
+```bash
+.venv/bin/python scripts/refresh_wahapedia_cards.py pull-edition \
+  --target-edition wh40k11ed \
+  --scope all \
+  --output-root out/editions/wh40k11ed/native \
+  --screenshot-backend browser \
+  --workers 8 \
+  --resume
+```
+
+The native pull refreshes the sitemap, validates every datasheet-shaped page,
+and captures one JSON/PNG pair per exact source URL. Completed JSON and PNG
+files are checkpointed under `out/refresh-staging/`, so an interrupted browser
+run can continue with `--resume`. The final native directory is promoted only
+after its sitemap URLs, JSON identities, PNG readability, and exact file counts
+all reconcile.
+
+Build and publish the selectable transition dataset after a successful native
+pull:
+
+```bash
+python scripts/build_transition_builder.py
+```
+
+This command deterministically composes a target-first dataset. A matching
+11th-edition identity replaces its 10th-edition baseline card, a local card not
+yet present on the 11th route is carried forward from 10th, and a new
+11th-edition faction/card is added when catalog membership is unambiguous.
+Filtered-subfaction additions that cannot be assigned safely are retained as
+review candidates and are not exposed to the builder.
+
+The generated composite and intermediate builder directories under
+`out/editions/<edition>/` are intentionally ignored because they are
+reproducible. The reviewed native snapshot remains the source of truth, while
+the static app receives compact published catalogs under
+`docs/builder/data-11-transition/` and native PNGs under
+`docs/builder/data-11-native-cards/`.
+
 After reviewing the report, stage and apply every approved added or changed card:
 
 ```bash
@@ -275,7 +351,19 @@ Then visit:
 
 - `http://127.0.0.1:8000/docs/builder/index.html`
 
-The builder reads `docs/builder/data/manifest.json`, lets you browse a faction catalog, add units to a roster, choose points/config options, total the roster, and print the rendered datacards.
+The builder starts with the stable 10th-edition dataset and lets the user switch
+to **11th Edition Transition**. In transition mode each unit is resolved
+independently: native 11th cards take precedence and 10th cards remain available
+as carried-forward fallbacks. Unit badges and the faction summary state which
+edition supplied each card. Faction rules remain explicitly marked as
+carried-forward from 10th until native 11th rules are imported.
+
+The dataset choice is stored locally. Saved rosters record the selected dataset
+and a stable catalog fingerprint; loading a roster against different or changed
+data opens the existing review flow instead of silently treating it as current.
+The builder otherwise works as before: browse a faction catalog, add units,
+choose points/config options, total the roster, and print the rendered
+datacards.
 
 The static builder now also:
 

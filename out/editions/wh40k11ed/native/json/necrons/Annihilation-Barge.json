@@ -1,0 +1,201 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Annihilation-Barge",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Annihilation-Barge",
+    "canonicalSourceId": "wahapedia:01c993d31c9e26946f2b45ac2a31099280eb8442",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Annihilation-Barge",
+    "fetchedAt": "2026-07-25T01:19:56+00:00",
+    "contentHash": "11caadd4f712ad65ea49a99d8e1f80dd69100fd974bb3dfeac422c6212339770",
+    "output_slug": "necrons"
+  },
+  "name": "Annihilation Barge",
+  "base_size": "\u2300Use model",
+  "characteristics": {
+    "M": "10\"",
+    "T": "8",
+    "Sv": "3+",
+    "W": "9",
+    "Ld": "7+",
+    "OC": "3",
+    "Invulnerable Save": "4+"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Gauss cannon",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "24\"",
+        "a": "3",
+        "bs": "3+",
+        "s": "5",
+        "ap": "-2",
+        "d": "2"
+      },
+      {
+        "name": "Tesla cannon",
+        "abilities": [
+          "sustained hits 2"
+        ],
+        "range": "24\"",
+        "a": "4",
+        "bs": "3+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      },
+      {
+        "name": "Twin tesla destructor",
+        "abilities": [
+          "sustained hits 2",
+          "twin-linked"
+        ],
+        "range": "36\"",
+        "a": "6",
+        "bs": "3+",
+        "s": "8",
+        "ap": "0",
+        "d": "2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Armoured bulk",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise 1"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "In your Shooting phase , each time you select a target for this model\u2019s twin tesla destructor, roll one D6 for the target unit and one D6 for every other enemy unit within 3\" of the target unit. On a 5+, the unit being rolled for is struck by arcing energies; after resolving all of this model\u2019s attacks against the target unit, each unit struck by arcing energies suffers D3 mortal wounds .",
+        "name": "Malevolent Arcing"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Annihilation Barge"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "gauss cannon; twin tesla destructor; armoured bulk.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "105"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "FLY",
+    "FRAME",
+    "ANNIHILATION BARGE"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "This model\u2019s gauss cannon can be replaced with 1 tesla cannon.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise 1"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "In your Shooting phase , each time you select a target for this model\u2019s twin tesla destructor, roll one D6 for the target unit and one D6 for every other enemy unit within 3\" of the target unit. On a 5+, the unit being rolled for is struck by arcing energies; after resolving all of this model\u2019s attacks against the target unit, each unit struck by arcing energies suffers D3 mortal wounds .",
+          "name": "Malevolent Arcing"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Annihilation Barge"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "gauss cannon; twin tesla destructor; armoured bulk.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "105"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

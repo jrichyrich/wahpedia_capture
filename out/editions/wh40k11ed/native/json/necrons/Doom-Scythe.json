@@ -1,0 +1,202 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Doom-Scythe",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Doom-Scythe",
+    "canonicalSourceId": "wahapedia:02588eb719361d757d70c8c2b1e5c1511f1d29bc",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Doom-Scythe",
+    "fetchedAt": "2026-07-25T01:20:12+00:00",
+    "contentHash": "cb06809e23dc2d1a11b132eff7e964ad1e85c5a8eacfcad9892ab76804f2bfa3",
+    "output_slug": "necrons"
+  },
+  "name": "Doom Scythe",
+  "base_size": "\u2300120 x 92mm flying base",
+  "characteristics": {
+    "M": "-",
+    "T": "9",
+    "Sv": "3+",
+    "W": "12",
+    "Ld": "7+",
+    "OC": "-"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Heavy death ray",
+        "abilities": [
+          "sustained hits d3"
+        ],
+        "range": "36\"",
+        "a": "3",
+        "bs": "3+",
+        "s": "16",
+        "ap": "-4",
+        "d": "D6+1"
+      },
+      {
+        "name": "Twin tesla destructor",
+        "abilities": [
+          "sustained hits 2",
+          "twin-linked"
+        ],
+        "range": "36\"",
+        "a": "6",
+        "bs": "3+",
+        "s": "8",
+        "ap": "0",
+        "d": "2"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Armoured bulk",
+        "abilities": [],
+        "range": "Melee",
+        "a": "3",
+        "ws": "4+",
+        "s": "6",
+        "ap": "0",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "Deadly Demise D3"
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "Each time this model targets an enemy unit with its heavy death ray, your opponent must declare if that unit will stand firm or duck for cover:",
+        "name": "Atavistic Instigation"
+      }
+    ],
+    "other": [
+      {
+        "type": "list",
+        "items": [
+          "If it stands firm, when resolving ranged attacks against that unit this phase, a successful unmodified Hit roll of 5+ scores a Critical Hit .",
+          "If it ducks for cover, until the start of your next Shooting phase , each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+        ]
+      }
+    ]
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "1 Doom Scythe"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "heavy death ray; twin tesla destructor; armoured bulk.",
+      "label": "This model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "1 model",
+          "points": "230"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "VEHICLE",
+    "AIRCRAFT",
+    "FLY",
+    "DOOM SCYTHE"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "Deadly Demise D3"
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "Each time this model targets an enemy unit with its heavy death ray, your opponent must declare if that unit will stand firm or duck for cover:",
+          "name": "Atavistic Instigation"
+        },
+        {
+          "type": "list",
+          "items": [
+            "If it stands firm, when resolving ranged attacks against that unit this phase, a successful unmodified Hit roll of 5+ scores a Critical Hit .",
+            "If it ducks for cover, until the start of your next Shooting phase , each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "1 Doom Scythe"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "heavy death ray; twin tesla destructor; armoured bulk.",
+          "label": "This model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "1 model",
+              "points": "230"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DAMAGED: 1-4 WOUNDS REMAINING",
+      "entries": [
+        {
+          "type": "text",
+          "text": "While this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll ."
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-4 WOUNDS REMAINING"
+    ],
+    "exportedSectionTitles": [
+      "ABILITIES",
+      "UNIT COMPOSITION",
+      "DAMAGED: 1-4 WOUNDS REMAINING"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

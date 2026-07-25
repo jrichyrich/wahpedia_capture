@@ -1,0 +1,230 @@
+{
+  "exportSchemaVersion": 1,
+  "parserVersion": "2026-03-20-builder-fidelity-v2",
+  "source": {
+    "url": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Macrocytes",
+    "normalizedUrl": "http://wahapedia.ru/wh40k11ed/factions/necrons/Canoptek-Macrocytes",
+    "canonicalSourceId": "wahapedia:74baf9698368198b8e91269685d342b71397f805",
+    "faction_slug": "necrons",
+    "datasheet_slug": "Canoptek-Macrocytes",
+    "fetchedAt": "2026-07-25T01:20:02+00:00",
+    "contentHash": "d85881e6230b7e12695ad6791940bc65bd241908c314eab52b0ded5e9f494e69",
+    "output_slug": "necrons"
+  },
+  "name": "Canoptek Macrocytes",
+  "base_size": "\u230028.5mm",
+  "characteristics": {
+    "M": "8\"",
+    "T": "3",
+    "Sv": "4+",
+    "W": "1",
+    "Ld": "8+",
+    "OC": "1"
+  },
+  "weapons": {
+    "ranged_weapons": [
+      {
+        "name": "Atomiser beam",
+        "abilities": [],
+        "range": "12\"",
+        "a": "1",
+        "bs": "4+",
+        "s": "6",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Gauss scalpel",
+        "abilities": [
+          "lethal hits"
+        ],
+        "range": "18\"",
+        "a": "1",
+        "bs": "4+",
+        "s": "4",
+        "ap": "-1",
+        "d": "1"
+      },
+      {
+        "name": "Tesla caster",
+        "abilities": [
+          "assault",
+          "sustained hits 1"
+        ],
+        "range": "18\"",
+        "a": "1",
+        "bs": "4+",
+        "s": "5",
+        "ap": "0",
+        "d": "1"
+      }
+    ],
+    "melee_weapons": [
+      {
+        "name": "Claws",
+        "abilities": [],
+        "range": "Melee",
+        "a": "2",
+        "ws": "4+",
+        "s": "4",
+        "ap": "-1",
+        "d": "1"
+      }
+    ]
+  },
+  "abilities": {
+    "core": [
+      "SCOUTS 8\""
+    ],
+    "faction": [
+      "Reanimation Protocols"
+    ],
+    "datasheet": [
+      {
+        "type": "rule",
+        "text": "While an enemy unit (excluding MONSTERS and VEHICLES ) is within 3\" of this unit, each time a model in that unit makes an attack, subtract 1 from the Hit roll .",
+        "name": "Harassment Swarm (Aura)"
+      }
+    ],
+    "other": []
+  },
+  "unit_composition": [
+    {
+      "type": "list",
+      "items": [
+        "5 Canoptek Macrocytes"
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "gauss scalpel; claws.",
+      "label": "Every model is equipped with"
+    },
+    {
+      "type": "points",
+      "rows": [
+        {
+          "label": "5 models",
+          "points": "85"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "BEASTS",
+    "FLY",
+    "CANOPTEK",
+    "MACROCYTES"
+  ],
+  "faction_keywords": [
+    "NECRONS"
+  ],
+  "sections": [
+    {
+      "title": "WARGEAR OPTIONS",
+      "entries": [
+        {
+          "type": "option_group",
+          "label": "All models in this unit can each have their gauss scalpel replaced with 1 tesla caster.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "1 model\u2019s gauss scalpel or tesla caster can be replaced with 1 atomiser beam and 1 nanoscarab projector.",
+          "items": []
+        },
+        {
+          "type": "option_group",
+          "label": "1 model\u2019s gauss scalpel or tesla caster can be replaced with 1 accelerator mandible.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "ABILITIES",
+      "entries": [
+        {
+          "type": "tagged_list",
+          "label": "CORE",
+          "items": [
+            "SCOUTS 8\""
+          ]
+        },
+        {
+          "type": "tagged_list",
+          "label": "FACTION",
+          "items": [
+            "Reanimation Protocols"
+          ]
+        },
+        {
+          "type": "rule",
+          "text": "While an enemy unit (excluding MONSTERS and VEHICLES ) is within 3\" of this unit, each time a model in that unit makes an attack, subtract 1 from the Hit roll .",
+          "name": "Harassment Swarm (Aura)"
+        }
+      ]
+    },
+    {
+      "title": "WARGEAR ABILITIES",
+      "entries": [
+        {
+          "type": "statement",
+          "text": "At the start of the Fight phase , select one friendly CANOPTEK unit within 3\" of the bearer\u2019s unit. Until the end of the phase, improve the Weapon Skill characteristic of weapons equipped by models in that unit by 1.",
+          "label": "Accelerator Mandible"
+        },
+        {
+          "type": "statement",
+          "text": "Once per battle round , when a friendly NECRONS unit within 3\" of the bearer activates its",
+          "label": "Nanoscarab Projector"
+        },
+        {
+          "type": "statement",
+          "text": ", the bearer can use this ability. If it does, that unit reanimates 1 additional wound.",
+          "label": "Reanimation Protocols"
+        }
+      ]
+    },
+    {
+      "title": "UNIT COMPOSITION",
+      "entries": [
+        {
+          "type": "list",
+          "items": [
+            "5 Canoptek Macrocytes"
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "gauss scalpel; claws.",
+          "label": "Every model is equipped with"
+        },
+        {
+          "type": "points",
+          "rows": [
+            {
+              "label": "5 models",
+              "points": "85"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "rawSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "exportedSectionTitles": [
+      "WARGEAR OPTIONS",
+      "ABILITIES",
+      "WARGEAR ABILITIES",
+      "UNIT COMPOSITION"
+    ],
+    "missingExpectedSections": [],
+    "warnings": [],
+    "keywordColumnCount": 2
+  }
+}

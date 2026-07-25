@@ -7,8 +7,8 @@
     "canonicalSourceId": "wahapedia:d68520cab928e7b51417144372207a95a1a9586a",
     "faction_slug": "imperial-knights",
     "datasheet_slug": "Knight-Castellan",
-    "fetchedAt": "2026-05-27T17:55:38+00:00",
-    "contentHash": "6e888a26715129878d6cc0adeeef84548ed3beef576eb998d5020777f1e2a7d6",
+    "fetchedAt": "2026-07-24T21:57:10+00:00",
+    "contentHash": "35b236b5065a683fb7b94aeca8a327c277ecac115e7934386f336f34be77e931",
     "output_slug": "imperial-knights"
   },
   "name": "Knight Castellan",
@@ -52,10 +52,8 @@
       {
         "name": "Shieldbreaker missile launcher",
         "abilities": [
-          "anti-titanic",
-          "4+",
-          "devastating",
-          "wounds"
+          "anti-titanic 4+",
+          "devastating wounds"
         ],
         "range": "72\"",
         "a": "1",
@@ -67,8 +65,7 @@
       {
         "name": "Twin meltagun",
         "abilities": [
-          "melta",
-          "2",
+          "melta 2",
           "twin-linked"
         ],
         "range": "12\"",
@@ -122,19 +119,18 @@
       "Deadly Demise D6+2"
     ],
     "faction": [
-      "Code Chivalric",
-      "Super-heavy Walker"
+      "Code Chivalric , Super-heavy Walker"
     ],
     "datasheet": [
       {
         "type": "rule",
-        "name": "Ion Aegis (Aura)",
-        "text": "While a friendly ARMIGER model is within 6\" of this model, each time a ranged attack targets that model, it has the Benefit of Cover against that attack."
+        "text": "While a friendly ARMIGER model is within 6\" of this model, each time a ranged attack targets that model, it has the Benefit of Cover against that attack.",
+        "name": "Ion Aegis (Aura)"
       },
       {
         "type": "rule",
-        "name": "Titan Hunter",
-        "text": "Each time a ranged attack made by this model is allocated to a MONSTER or VEHICLE model, you can re-roll the Damage roll."
+        "text": "Each time a ranged attack made by this model is allocated to a MONSTER or VEHICLE model, you can re-roll the Damage roll.",
+        "name": "Titan Hunter"
       }
     ],
     "other": []
@@ -148,8 +144,8 @@
     },
     {
       "type": "statement",
-      "label": "This model is equipped with",
-      "text": "plasma decimator; 2 shieldbreaker missile launchers; 2 twin meltaguns; twin siegebreaker cannon; volcano lance; titanic feet."
+      "text": "plasma decimator; 2 shieldbreaker missile launchers; 2 twin meltaguns; twin siegebreaker cannon; volcano lance; titanic feet.",
+      "label": "This model is equipped with"
     },
     {
       "type": "points",
@@ -179,8 +175,9 @@
       "title": "WARGEAR OPTIONS",
       "entries": [
         {
-          "type": "text",
-          "text": "This model\u2019s 2 shieldbreaker missile launchers and twin siegebreaker cannon can be replaced with 1 shieldbreaker missile launcher and 2 twin siegebreaker cannons."
+          "type": "option_group",
+          "label": "This model\u2019s 2 shieldbreaker missile launchers and twin siegebreaker cannon can be replaced with 1 shieldbreaker missile launcher and 2 twin siegebreaker cannons.",
+          "items": []
         }
       ]
     },
@@ -198,19 +195,18 @@
           "type": "tagged_list",
           "label": "FACTION",
           "items": [
-            "Code Chivalric",
-            "Super-heavy Walker"
+            "Code Chivalric , Super-heavy Walker"
           ]
         },
         {
           "type": "rule",
-          "name": "Ion Aegis (Aura)",
-          "text": "While a friendly ARMIGER model is within 6\" of this model, each time a ranged attack targets that model, it has the Benefit of Cover against that attack."
+          "text": "While a friendly ARMIGER model is within 6\" of this model, each time a ranged attack targets that model, it has the Benefit of Cover against that attack.",
+          "name": "Ion Aegis (Aura)"
         },
         {
           "type": "rule",
-          "name": "Titan Hunter",
-          "text": "Each time a ranged attack made by this model is allocated to a MONSTER or VEHICLE model, you can re-roll the Damage roll."
+          "text": "Each time a ranged attack made by this model is allocated to a MONSTER or VEHICLE model, you can re-roll the Damage roll.",
+          "name": "Titan Hunter"
         }
       ]
     },
@@ -225,8 +221,8 @@
         },
         {
           "type": "statement",
-          "label": "This model is equipped with",
-          "text": "plasma decimator; 2 shieldbreaker missile launchers; 2 twin meltaguns; twin siegebreaker cannon; volcano lance; titanic feet."
+          "text": "plasma decimator; 2 shieldbreaker missile launchers; 2 twin meltaguns; twin siegebreaker cannon; volcano lance; titanic feet.",
+          "label": "This model is equipped with"
         },
         {
           "type": "points",
@@ -240,11 +236,11 @@
       ]
     },
     {
-      "title": "DAMAGED: WOUNDS REMAINING",
+      "title": "DAMAGED: 1-10 WOUNDS REMAINING",
       "entries": [
         {
           "type": "text",
-          "text": "While this model has 1\u201110 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll."
+          "text": "While this model has 1\u201110 wounds remaining, subtract 5 from this model\u2019s Objective Control characteristic and each time this model makes an attack, subtract 1 from the Hit roll ."
         }
       ]
     }
@@ -254,18 +250,16 @@
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-10 WOUNDS REMAINING"
     ],
     "exportedSectionTitles": [
       "WARGEAR OPTIONS",
       "ABILITIES",
       "UNIT COMPOSITION",
-      "DAMAGED: WOUNDS REMAINING"
+      "DAMAGED: 1-10 WOUNDS REMAINING"
     ],
     "missingExpectedSections": [],
-    "warnings": [
-      "reader-markdown-fallback"
-    ],
+    "warnings": [],
     "keywordColumnCount": 2
   }
 }
