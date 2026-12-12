@@ -203,9 +203,11 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
 
         self.save_roster()
         self.wait.until(lambda driver: "Saved" in driver.find_element(By.ID, "roster-status").text)
-        self.wait.until(
-            lambda driver: "compatible" in driver.find_element(By.CSS_SELECTOR, "#saved-roster-select option").text
-        )
+        # Autosave replaces the options. Re-locate the selected one if it
+        # changes between lookup and reading its compatibility label.
+        self.wait.until(EC.text_to_be_present_in_element(
+            (By.CSS_SELECTOR, "#saved-roster-select option:checked"), " | compatible | "
+        ))
 
     def test_catalog_details_open_without_mutating_roster(self):
         Select(self.driver.find_element(By.ID, "faction-select")).select_by_visible_text("Aeldari")
