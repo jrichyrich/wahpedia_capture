@@ -10,7 +10,7 @@ This project is a multi-stage toolkit for archiving and interacting with Warhamm
 4. **Army Builder (`docs/builder/`):** A static, client-side web application (HTML/JS) that consumes the generated catalogs. It features roster management, points totaling, and a printable datacard renderer.
 
 ## Tech Stack
-- **Backend/Tooling:** Python 3.9+, Selenium, BeautifulSoup4, Requests.
+- **Backend/Tooling:** Python 3.11+, Selenium, BeautifulSoup4, Requests.
 - **Frontend:** Vanilla JavaScript (ES6), HTML5, CSS3.
 - **Data Formats:** JSON (structured datasheets and builder catalogs).
 

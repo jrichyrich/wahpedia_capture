@@ -1,6 +1,7 @@
 import functools
 import http.server
 import json
+import os
 import socketserver
 import threading
 import unittest
@@ -13,6 +14,8 @@ try:
     from selenium.webdriver.support import expected_conditions as EC
     from selenium.webdriver.support.ui import Select, WebDriverWait
 except ImportError:  # pragma: no cover - handled with a module-level skip
+    if os.getenv("REQUIRE_CHROME") == "1":
+        raise
     webdriver = None
     WebDriverException = Exception
     By = None
@@ -54,6 +57,8 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
 
     def setUp(self):
         options = webdriver.ChromeOptions()
+        if os.getenv("CHROME_BINARY"):
+            options.binary_location = os.environ["CHROME_BINARY"]
         options.add_argument("--headless=new")
         options.add_argument("--window-size=1440,1800")
         options.add_argument("--no-sandbox")
@@ -62,6 +67,8 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
         try:
             self.driver = webdriver.Chrome(options=options)
         except WebDriverException as error:  # pragma: no cover - depends on host browser availability
+            if os.getenv("REQUIRE_CHROME") == "1":
+                raise
             raise unittest.SkipTest(f"Chrome webdriver is unavailable: {error}") from error
         self.wait = WebDriverWait(self.driver, 20)
         self.driver.get(self.base_url)
@@ -79,6 +86,20 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
         self.wait.until(lambda driver: driver.find_element(By.ID, "faction-select").is_enabled())
         self.wait.until(lambda driver: "Coverage summary will appear" not in driver.find_element(By.ID, "data-confidence").text)
         self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#unit-list [data-action='add-unit']")))
+
+    def save_roster(self):
+        # Center the control below the sticky workflow bar before a real click.
+        button = self.driver.find_element(By.ID, "save-roster")
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", button
+        )
+        button.click()
+
+    def inline_editor(self):
+        # The detached editor is a clipped template. Interact with its visible copy.
+        return self.wait.until(EC.visibility_of_element_located(
+            (By.CSS_SELECTOR, "#roster-body .entry-editor-inline-shell")
+        ))
 
     def seed_saved_roster(self, roster):
         self.driver.execute_script(
@@ -178,10 +199,9 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
         self.driver.find_element(By.CSS_SELECTOR, "#unit-list [data-action='add-unit']").click()
         self.wait.until(lambda driver: len(driver.find_elements(By.CSS_SELECTOR, "#roster-body .roster-entry")) > 0)
         self.driver.find_element(By.CSS_SELECTOR, "#roster-body [data-action='edit-entry']").click()
-        self.wait.until(lambda driver: not driver.find_element(By.ID, "entry-editor").get_attribute("hidden"))
-        self.assertIn("CONFIGURATION", self.driver.find_element(By.ID, "entry-editor").text)
+        self.assertIn("CONFIGURATION", self.inline_editor().text)
 
-        self.driver.find_element(By.ID, "save-roster").click()
+        self.save_roster()
         self.wait.until(lambda driver: "Saved" in driver.find_element(By.ID, "roster-status").text)
         self.wait.until(
             lambda driver: "compatible" in driver.find_element(By.CSS_SELECTOR, "#saved-roster-select option").text
@@ -194,9 +214,13 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
 
         self.driver.find_element(By.CSS_SELECTOR, "#unit-list [data-action='focus-unit']").click()
         self.wait.until(lambda driver: not driver.find_element(By.ID, "entry-editor").get_attribute("hidden"))
-        self.assertIn("Browse only", self.driver.find_element(By.ID, "entry-editor").text)
-        self.assertIn("Add to roster", self.driver.find_element(By.ID, "entry-editor").text)
-        self.assertIn("datasheet-card", self.driver.find_element(By.ID, "entry-editor").get_attribute("innerHTML"))
+        preview = self.driver.find_element(By.ID, "entry-editor")
+        self.assertIn("read-only unit preview", preview.text.lower())
+        self.assertIn("add to roster", preview.text.lower())
+        self.assertTrue(preview.find_element(By.CSS_SELECTOR, ".source-card-image").is_displayed())
+        self.assertIn("datasheet-card", preview.get_attribute("innerHTML"))
+        self.driver.find_element(By.ID, "preview-mode-configured").click()
+        self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#preview-body .datasheet-card")))
         self.assertEqual([], self.driver.find_elements(By.CSS_SELECTOR, "#entry-editor [data-action='option-select']"))
         self.assertEqual([], self.driver.find_elements(By.CSS_SELECTOR, "#entry-editor [data-action='warlord-select']"))
         self.assertEqual(starting_points, self.driver.find_element(By.ID, "total-points").text)
@@ -213,6 +237,9 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
         self.wait.until(lambda driver: len(driver.find_elements(By.CSS_SELECTOR, "#unit-list [data-action='add-unit']")) > 0)
 
         self.driver.find_element(By.CSS_SELECTOR, "#unit-list [data-action='add-unit']").click()
+        # Adding a unit now opens its editor. Close it before exercising card-only edits.
+        self.inline_editor().find_element(By.CSS_SELECTOR, "[data-action='close-editor']").click()
+        self.assertTrue(self.driver.find_element(By.ID, "entry-editor").get_attribute("hidden"))
         self.wait.until(lambda driver: len(driver.find_elements(By.CSS_SELECTOR, "#preview-body [data-action='card-inline-select']")) > 0)
         self.driver.find_element(By.CSS_SELECTOR, "#preview-body [data-action='card-inline-select']").click()
 
@@ -228,8 +255,7 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
         self.assertTrue(self.driver.find_element(By.ID, "entry-editor").get_attribute("hidden"))
 
         self.driver.find_element(By.CSS_SELECTOR, "#preview-body [data-action='open-entry-editor']").click()
-        self.wait.until(lambda driver: not driver.find_element(By.ID, "entry-editor").get_attribute("hidden"))
-        self.assertIn("CONFIGURATION", self.driver.find_element(By.ID, "entry-editor").text)
+        self.assertIn("CONFIGURATION", self.inline_editor().text)
 
     def test_mobile_workspace_tabs_and_summary(self):
         self.driver.set_window_size(430, 1200)
@@ -341,9 +367,8 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
             in driver.find_element(By.ID, "legality-summary").text.lower()
         )
         self.driver.find_element(By.CSS_SELECTOR, "#legality-summary [data-action='open-entry-issue']").click()
-        self.wait.until(lambda driver: not driver.find_element(By.ID, "entry-editor").get_attribute("hidden"))
-        self.assertIn("Psychic Destroyer requires ASURYANI PSYKER", self.driver.find_element(By.ID, "entry-editor").text)
-        self.driver.find_element(By.ID, "save-roster").click()
+        self.assertIn("Psychic Destroyer requires ASURYANI PSYKER", self.inline_editor().text)
+        self.save_roster()
         self.wait.until(lambda driver: "Saved" in driver.find_element(By.ID, "roster-status").text)
 
     def test_leader_composition_summary_surfaces_extra_leader_issue(self):
@@ -370,8 +395,9 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
             lambda driver: "allowed leader combination" in driver.find_element(By.ID, "legality-summary").text.lower()
         )
         self.driver.find_element(By.CSS_SELECTOR, "#legality-summary [data-action='open-entry-issue']").click()
-        self.wait.until(lambda driver: "apothecary" in driver.find_element(By.ID, "entry-editor").text.lower())
-        self.assertIn("allowed Leader combination", self.driver.find_element(By.ID, "entry-editor").text)
+        editor = self.inline_editor()
+        self.assertIn("apothecary", editor.text.lower())
+        self.assertIn("allowed Leader combination", editor.text)
 
     def test_transport_assignment_summary_surfaces_allowlist_issue(self):
         roster = {
@@ -396,8 +422,9 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
             lambda driver: "named-unit allowlist" in driver.find_element(By.ID, "legality-summary").text.lower()
         )
         self.driver.find_element(By.CSS_SELECTOR, "#legality-summary [data-action='open-entry-issue']").click()
-        self.wait.until(lambda driver: "guardian defenders" in driver.find_element(By.ID, "entry-editor").text.lower())
-        self.assertIn("named-unit allowlist", self.driver.find_element(By.ID, "entry-editor").text)
+        editor = self.inline_editor()
+        self.assertIn("guardian defenders", editor.text.lower())
+        self.assertIn("named-unit allowlist", editor.text)
 
     def test_print_pack_summary_persists_across_preview_modes(self):
         roster = {
@@ -420,20 +447,21 @@ class BuilderBrowserSmokeTests(unittest.TestCase):
         self.wait.until(
             lambda driver: "print pack ui" in driver.find_element(By.CSS_SELECTOR, ".print-pack-summary").text.lower()
         )
-        configured_status = self.driver.find_element(By.CSS_SELECTOR, ".print-pack-status-line").text
+        configured_status = self.driver.find_element(By.CSS_SELECTOR, ".preview-print-summary .inline-note").text
         configured_summary = self.driver.find_element(By.CSS_SELECTOR, ".print-pack-summary").text
-        self.assertIn("Configured card mode", configured_status)
+        self.assertIn("Builder card mode", configured_status)
         self.assertIn("Guardian Defenders", configured_summary)
 
         self.driver.find_element(By.ID, "preview-mode-source").click()
         self.wait.until(
-            lambda driver: "original wahapedia mode"
-            in driver.find_element(By.CSS_SELECTOR, ".print-pack-status-line").text.lower()
+            lambda driver: "source image mode"
+            in driver.find_element(By.CSS_SELECTOR, ".preview-print-summary .inline-note").text.lower()
         )
-        source_status = self.driver.find_element(By.CSS_SELECTOR, ".print-pack-status-line").text
+        source_status = self.driver.find_element(By.CSS_SELECTOR, ".preview-print-summary .inline-note").text
         source_summary = self.driver.find_element(By.CSS_SELECTOR, ".print-pack-summary").text
-        self.assertIn("Original Wahapedia mode", source_status)
+        self.assertIn("Source image mode", source_status)
         self.assertIn("PRINT PACK UI", source_summary)
+        self.assertIn("Guardian Defenders", source_summary)
 
 
 if __name__ == "__main__":

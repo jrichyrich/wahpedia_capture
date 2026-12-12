@@ -39,7 +39,7 @@ Once you setup the tool locally, an `/out` directory will be created. This direc
 
 #### Prerequisites
 
-- Python 3.9 or higher
+- Python 3.11 or higher (required by Pillow 13)
 - Git
 - Firefox
 
